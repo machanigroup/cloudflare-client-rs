@@ -70,3 +70,7 @@ pub mod zone_settings;
 #[cfg(feature = "cache")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod cache;
+
+#[cfg(feature = "registrar")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod registrar;
