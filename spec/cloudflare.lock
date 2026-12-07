@@ -1,0 +1,11 @@
+# Copyright 2026 Machani Group
+# SPDX-License-Identifier: Apache-2.0
+
+# The Cloudflare OpenAPI spec this client is generated from, pinned by commit
+# and SHA-256. `just regenerate` downloads it and refuses it unless the
+# digest matches. To move to a newer spec, change both deliberately.
+url = "https://raw.githubusercontent.com/cloudflare/api-schemas/4f22ea7c0d279a3b0e4903c04b851d383fc10771/openapi.json"
+commit = "4f22ea7c0d279a3b0e4903c04b851d383fc10771"
+sha256 = "0ecfc4dd90c885d6dcf5d4b9125d23a03e16dfac7e24f248e50fcf277c3b0898"
+fetched = "2026-12-07"
+# OpenAPI 3.0.3, info.version 4.0.0: 3976 operations, 7286 component schemas.

@@ -1,0 +1,160 @@
+// Copyright 2026 Machani Group
+// SPDX-License-Identifier: Apache-2.0
+
+//! Cloudflare's response envelope: `{success, errors, messages, result, result_info}`.
+
+use serde::Deserialize;
+use serde::de::{DeserializeOwned, Deserializer};
+
+/// One error or message in the envelope.
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct ApiError {
+    /// Cloudflare's error code.
+    #[serde(default)]
+    pub code: i64,
+    /// Human-readable text.
+    #[serde(default)]
+    pub message: String,
+}
+
+impl std::fmt::Display for ApiError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}: {}", self.code, self.message)
+    }
+}
+
+/// Pagination info: page-based or cursor-based.
+#[derive(Debug, Clone, Default, Deserialize, PartialEq, Eq)]
+pub struct ResultInfo {
+    /// Current page.
+    pub page: Option<u64>,
+    /// Items per page.
+    pub per_page: Option<u64>,
+    /// Items on this page.
+    pub count: Option<u64>,
+    /// Items across all pages.
+    pub total_count: Option<u64>,
+    /// Number of pages.
+    pub total_pages: Option<u64>,
+    /// Cursor for the next page, when the endpoint is cursor-based.
+    pub cursor: Option<String>,
+}
+
+/// Where the next page is.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Page {
+    /// Request this page number.
+    Number(u64),
+    /// Request with this cursor.
+    Cursor(String),
+}
+
+impl ResultInfo {
+    /// The next page to request, or `None` at the end.
+    #[must_use]
+    pub fn next(&self) -> Option<Page> {
+        if let Some(c) = self.cursor.as_deref().filter(|c| !c.is_empty()) {
+            return Some(Page::Cursor(c.to_owned()));
+        }
+        let page = self.page?;
+        match (self.total_pages, self.count, self.per_page) {
+            (Some(total), _, _) if page < total => Some(Page::Number(page + 1)),
+            (None, Some(count), Some(per)) if count >= per && count > 0 => {
+                Some(Page::Number(page + 1))
+            }
+            _ => None,
+        }
+    }
+}
+
+/// The envelope. Null `errors` or `messages` read as empty.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(bound = "T: DeserializeOwned")]
+pub struct Envelope<T> {
+    /// Whether the call succeeded.
+    pub success: bool,
+    /// Errors, empty on success.
+    #[serde(default, deserialize_with = "null_as_empty")]
+    pub errors: Vec<ApiError>,
+    /// Informational messages.
+    #[serde(default, deserialize_with = "null_as_empty")]
+    pub messages: Vec<ApiError>,
+    /// The payload.
+    pub result: Option<T>,
+    /// Pagination, on list calls.
+    pub result_info: Option<ResultInfo>,
+}
+
+fn null_as_empty<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<ApiError>, D::Error> {
+    Ok(Option::<Vec<ApiError>>::deserialize(d)?.unwrap_or_default())
+}
+
+impl<T> Envelope<T> {
+    /// The result and pagination, or the errors when `success` is false.
+    ///
+    /// # Errors
+    /// The envelope's errors when it reports failure.
+    pub fn into_result(self) -> Result<(Option<T>, Option<ResultInfo>), Vec<ApiError>> {
+        if self.success {
+            Ok((self.result, self.result_info))
+        } else {
+            Err(self.errors)
+        }
+    }
+}
+
+/// Parses a response body and unwraps the envelope to its result.
+///
+/// # Errors
+/// A JSON error, or the API's errors when `success` is false.
+pub fn unwrap<T: DeserializeOwned>(body: &[u8]) -> Result<(Option<T>, Option<ResultInfo>), String> {
+    let env: Envelope<T> = serde_json::from_slice(body).map_err(|e| e.to_string())?;
+    env.into_result().map_err(|errs| {
+        errs.iter()
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+            .join("; ")
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tolerates_null_messages() {
+        let body = br#"{"success":true,"errors":[],"messages":null,"result":{"id":"x"}}"#;
+        let (r, info) = unwrap::<serde_json::Value>(body).unwrap();
+        assert_eq!(r.unwrap()["id"], "x");
+        assert!(info.is_none());
+    }
+
+    #[test]
+    fn reports_errors() {
+        let body = br#"{"success":false,"errors":[{"code":10000,"message":"Authentication error"}],"messages":[],"result":null}"#;
+        let err = unwrap::<serde_json::Value>(body).unwrap_err();
+        assert_eq!(err, "10000: Authentication error");
+    }
+
+    #[test]
+    fn page_and_cursor_pagination() {
+        let p = ResultInfo {
+            page: Some(1),
+            per_page: Some(20),
+            total_pages: Some(3),
+            ..Default::default()
+        };
+        assert_eq!(p.next(), Some(Page::Number(2)));
+        let last = ResultInfo {
+            page: Some(3),
+            total_pages: Some(3),
+            ..Default::default()
+        };
+        assert_eq!(last.next(), None);
+        let c = ResultInfo {
+            cursor: Some("abc".into()),
+            ..Default::default()
+        };
+        assert_eq!(c.next(), Some(Page::Cursor("abc".into())));
+    }
+}
