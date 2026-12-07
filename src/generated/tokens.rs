@@ -1701,8 +1701,8 @@ impl Client {
         account_id: &'a types::IamAccountIdentifier,
         direction: Option<types::AccountApiTokensListTokensDirection>,
         include_expired: Option<bool>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::IamCollectionTokensResponse>,
         Error<types::IamApiResponseCommonFailure>,
@@ -2116,8 +2116,8 @@ impl Client {
         &'a self,
         direction: Option<types::UserApiTokensListTokensDirection>,
         include_expired: Option<bool>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::IamCollectionTokensResponse>,
         Error<types::IamApiResponseCommonFailure>,
