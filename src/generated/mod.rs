@@ -126,3 +126,7 @@ pub mod containers;
 #[cfg(feature = "secrets-store")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod secrets_store;
+
+#[cfg(feature = "alerting")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod alerting;

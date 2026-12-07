@@ -48,6 +48,7 @@ workflows = []
 pipelines = []
 containers = []
 secrets-store = []
+alerting = []
 # END area features
 
 [dependencies]
