@@ -39,6 +39,7 @@ email-routing = []
 waf = []
 api-shield = []
 load-balancers = []
+tunnels = []
 # END area features
 
 [dependencies]
