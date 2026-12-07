@@ -13843,8 +13843,8 @@ impl Client {
         mode: Option<types::FirewallSchemasMode>,
         notes: Option<&'a str>,
         order: Option<types::IpAccessRulesForAnAccountListIpAccessRulesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::FirewallResponseCollection>,
         Error<types::FirewallApiResponseCommonFailure>,
@@ -14262,8 +14262,8 @@ impl Client {
         mode: Option<types::FirewallSchemasMode>,
         notes: Option<&'a str>,
         order: Option<types::IpAccessRulesForAUserListIpAccessRulesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::FirewallRuleCollectionResponse>,
         Error<types::FirewallApiResponseCommonFailure>,
@@ -15118,9 +15118,9 @@ impl Client {
         description: Option<&'a str>,
         expression: Option<&'a str>,
         id: Option<&'a types::FiltersListFiltersId>,
-        page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
         paused: Option<&'a types::FirewallFiltersComponentsSchemasPaused>,
-        per_page: Option<f64>,
+        per_page: Option<i64>,
         ref_: Option<&'a str>,
     ) -> Result<
         ResponseValue<types::FirewallFilterResponseCollection>,
@@ -15481,8 +15481,8 @@ impl Client {
         mode: Option<types::FirewallSchemasMode>,
         notes: Option<&'a str>,
         order: Option<types::IpAccessRulesForAZoneListIpAccessRulesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::FirewallRuleCollectionResponse>,
         Error<types::FirewallApiResponseCommonFailure>,
@@ -15707,8 +15707,8 @@ impl Client {
         ip_range_search: Option<&'a types::FirewallIpRangeSearch>,
         ip_search: Option<&'a str>,
         modified_on: Option<&'a types::FirewallModifiedOn>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
         priority: Option<&'a types::FirewallSchemasPriority>,
         uri_search: Option<&'a types::FirewallUriSearch>,
     ) -> Result<
@@ -16116,9 +16116,9 @@ impl Client {
         action: Option<&'a str>,
         description: Option<&'a str>,
         id: Option<&'a types::FirewallRulesListFirewallRulesId>,
-        page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
         paused: Option<bool>,
-        per_page: Option<f64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::FirewallFilterRulesResponseCollection>,
         Error<types::FirewallApiResponseCommonFailure>,
@@ -16598,8 +16598,8 @@ impl Client {
     pub async fn waf_overrides_list_waf_overrides<'a>(
         &'a self,
         zone_id: &'a types::FirewallIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<ResponseValue<ByteStream>, Error<types::FirewallApiResponseDeprecated>> {
         let url = format!(
             "{}/zones/{}/firewall/waf/overrides",
@@ -16818,8 +16818,8 @@ impl Client {
         match_: Option<types::WafPackagesListWafPackagesMatch>,
         name: Option<&'a str>,
         order: Option<types::WafPackagesListWafPackagesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::FirewallPackageResponseCollection>,
         Error<types::FirewallApiResponseCommonFailure>,
@@ -16985,8 +16985,8 @@ impl Client {
         mode: Option<types::WafManagedRulesMode>,
         name: Option<&'a str>,
         order: Option<types::WafRuleGroupsListWafRuleGroupsOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         rules_count: Option<f64>,
     ) -> Result<
         ResponseValue<types::WafManagedRulesRuleGroupResponseCollection>,
@@ -17161,8 +17161,8 @@ impl Client {
         match_: Option<types::WafRulesListWafRulesMatch>,
         mode: Option<types::WafRulesListWafRulesMode>,
         order: Option<types::WafRulesListWafRulesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         priority: Option<&'a str>,
     ) -> Result<
         ResponseValue<types::WafManagedRulesRuleResponseCollection>,
@@ -18094,8 +18094,8 @@ impl Client {
     pub async fn rate_limits_for_a_zone_list_rate_limits<'a>(
         &'a self,
         zone_id: &'a types::FirewallIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<ResponseValue<ByteStream>, Error<types::FirewallApiResponseDeprecated>> {
         let url = format!(
             "{}/zones/{}/rate_limits",
@@ -18329,8 +18329,8 @@ impl Client {
         mode: Option<types::FirewallSchemasMode>,
         notes: Option<&'a str>,
         order: Option<types::GeneratedGetAccountOrZoneAccountOrZoneIdFirewallAccessRulesRulesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::FirewallResponseCollection>,
         Error<types::FirewallApiResponseCommonFailure>,
