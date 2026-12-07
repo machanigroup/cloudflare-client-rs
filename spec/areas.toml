@@ -187,7 +187,10 @@ paths = [
 
 [[area]]
 name = "cloudforce_one"
-generate = true
+# Not generated: the generator ran for over 20 minutes on this area without
+# finishing (one of its schemas is pathological for typify). Revisit with a
+# narrower cut or a newer progenitor.
+generate = false
 paths = [
   '^/accounts/{}/(cloudforce-one)(/|$)',
 ]
