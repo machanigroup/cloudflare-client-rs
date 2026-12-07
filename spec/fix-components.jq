@@ -86,3 +86,29 @@
       if (.required | type) == "array" and (.allOf | type) == "array"
       then write_only as $w | .required |= map(select(IN($w[]) | not))
       else . end)
+
+  # 9. A path parameter is never null: a parameter schema that is nullable
+  #    (directly or through its reference) is used without "nullable", or the
+  #    generated type cannot be written into the URL.
+  | .components.schemas as $S2
+  | walk(
+      if type == "object" and .in? == "path" and (.schema? | type) == "object" then
+        .schema |= (
+          if has("$ref") then
+            ($S2[.["$ref"] | sub("^#/components/schemas/"; "")] // null) as $t
+            | if ($t != null and ($t.nullable // false)) then $t | del(.nullable) else . end
+          else del(.nullable) end)
+      else . end)
+
+  # 10. Component names that differ only in case or separators
+  #     (stream_liveInput and stream_live_input) become the same Rust type
+  #     name: the later ones get a numeric suffix, and their references follow.
+  | ([.components.schemas | keys[] | {k: ., n: (ascii_downcase | gsub("[^a-z0-9]"; ""))}]
+     | group_by(.n) | map(select(length > 1) | .[1:] | to_entries[] | {(.value.k): "\(.value.k)_\(.key + 2)"}) | add // {}) as $rename
+  | if ($rename | length) > 0 then
+      .components.schemas |= with_entries(.key = ($rename[.key] // .key))
+      | walk(if type == "object" and (.["$ref"]? | type) == "string" and (.["$ref"] | startswith("#/components/schemas/"))
+             then (.["$ref"] | sub("^#/components/schemas/"; "")) as $n
+                  | if $rename[$n] then .["$ref"] = "#/components/schemas/\($rename[$n])" else . end
+             else . end)
+    else . end
