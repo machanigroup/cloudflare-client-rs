@@ -14,6 +14,34 @@ publish = false
 [lib]
 name = "cloudflare_client"
 
+[features]
+default = ["accounts", "zones", "dns", "workers", "r2", "kv", "hyperdrive", "rulesets", "pages"]
+accounts = []
+members = []
+tokens = []
+zones = []
+dns = []
+workers = []
+r2 = []
+kv = []
+hyperdrive = []
+rulesets = []
+pages = []
+
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# The runtime of the generated clients. MPL-2.0, see deny.toml.
+progenitor-client = "0.17"
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "stream", "rustls"] }
+# What the generated code names.
+bytes = "1"
+chrono = { version = "0.4", default-features = false, features = ["serde", "std"] }
+regress = "0.12"
+uuid = { version = "1", features = ["serde"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[workspace]
+members = ["xtask"]

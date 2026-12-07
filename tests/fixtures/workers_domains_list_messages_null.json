@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "errors": [],
+  "messages": null,
+  "result": [
+    {
+      "id": "dbe10b4bc17c295377eabd600e1787fd",
+      "environment": "production",
+      "hostname": "app.example.com",
+      "service": "my-worker",
+      "zone_id": "593c9c94de529bbbfaac7c53ced0447d",
+      "zone_name": "example.com",
+      "cert_id": "9fdf8e1d4b9e4b52b0d6c1f2e3a4b5c6",
+      "enabled": true,
+      "previews_enabled": false
+    }
+  ]
+}

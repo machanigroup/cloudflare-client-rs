@@ -1,0 +1,71 @@
+# Copyright 2026 Machani Group
+# SPDX-License-Identifier: Apache-2.0
+
+# Which operations go into which module. Each operation goes to the first area
+# whose pattern matches its path; in patterns every path parameter is written
+# as {}. An area with generate = true is generated into src/generated/.
+# Areas listed in the README as default are the crate's default features.
+
+[[area]]
+name = "tokens"
+generate = true
+paths = ['^/accounts/{}/tokens(/|$)', '^/user/tokens(/|$)']
+
+[[area]]
+name = "members"
+generate = true
+paths = ['^/accounts/{}/members(/|$)']
+
+[[area]]
+name = "accounts"
+generate = true
+paths = ['^/accounts/?$', '^/accounts/{}$', '^/accounts/{}/(roles|profile|move|settings)(/|$)', '^/user/?$']
+
+[[area]]
+name = "dns"
+generate = true
+paths = [
+  '^/zones/{}/(dns_records|dns_settings|dnssec|dns_analytics|secondary_dns|custom_ns)(/|$)',
+  '^/accounts/{}/(dns_records|dns_settings|secondary_dns|dns_firewall|custom_ns)(/|$)',
+  '^/{}/{}/(dns_records|dns_settings|custom_ns)(/|$)',
+]
+
+[[area]]
+name = "zones"
+generate = true
+paths = ['^/zones/?$', '^/zones/{}$', '^/zones/{}/(activation_check|hold|available_plans|available_rate_plans|subscription|entitlements)(/|$)']
+
+[[area]]
+name = "workers_builds"
+generate = false
+paths = ['^/accounts/{}/builds(/|$)', '^/workers/builds(/|$)']
+
+[[area]]
+name = "workers"
+generate = true
+paths = ['^/accounts/{}/workers(/|$)', '^/zones/{}/workers(/|$)']
+
+[[area]]
+name = "r2"
+generate = true
+paths = ['^/accounts/{}/r2(/|$)']
+
+[[area]]
+name = "kv"
+generate = true
+paths = ['^/accounts/{}/storage/kv(/|$)']
+
+[[area]]
+name = "hyperdrive"
+generate = true
+paths = ['^/accounts/{}/hyperdrive(/|$)']
+
+[[area]]
+name = "rulesets"
+generate = true
+paths = ['^/(accounts|zones)/{}/rulesets(/|$)', '^/{}/{}/rulesets(/|$)']
+
+[[area]]
+name = "pages"
+generate = true
+paths = ['^/accounts/{}/pages(/|$)', '^/pages/']

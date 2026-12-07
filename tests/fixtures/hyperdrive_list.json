@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "id": "7b0b2d4e1f7a4c3e8d9a6b5c4d3e2f1a",
+      "name": "example-hyperdrive",
+      "origin": {
+        "database": "postgres",
+        "host": "database.example.com",
+        "port": 5432,
+        "scheme": "postgres",
+        "user": "postgres"
+      },
+      "caching": {
+        "disabled": false
+      },
+      "created_on": "2026-01-01T00:00:00.000000Z",
+      "modified_on": "2026-01-01T00:00:00.000000Z",
+      "origin_connection_limit": 60
+    }
+  ],
+  "result_info": {
+    "page": 1,
+    "per_page": 20,
+    "count": 1,
+    "total_count": 1,
+    "total_pages": 1
+  }
+}
