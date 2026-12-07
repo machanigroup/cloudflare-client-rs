@@ -35,6 +35,25 @@ impl std::fmt::Debug for Auth {
     }
 }
 
+/// A reqwest client that sends `auth` on every request, for a generated
+/// area's `Client::new_with_client(base_url, http)`. The base URL is the
+/// caller's: [`DEFAULT_BASE_URL`] or any other (a mock server, say).
+///
+/// # Errors
+/// When the token is not a valid header value, or the client cannot be built.
+pub fn http_client(
+    auth: &Auth,
+) -> Result<reqwest::Client, Box<dyn std::error::Error + Send + Sync>> {
+    let mut value = reqwest::header::HeaderValue::from_str(&auth.header_value())?;
+    value.set_sensitive(true);
+    let mut headers = reqwest::header::HeaderMap::new();
+    headers.insert(reqwest::header::AUTHORIZATION, value);
+    Ok(reqwest::Client::builder()
+        .default_headers(headers)
+        .user_agent(concat!("cloudflare-client-rs/", env!("CARGO_PKG_VERSION")))
+        .build()?)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

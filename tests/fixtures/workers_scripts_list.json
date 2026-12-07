@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "id": "my-worker",
+      "created_on": "2026-01-01T00:00:00.000000Z",
+      "modified_on": "2026-01-01T00:00:00.000000Z",
+      "etag": "ea95132c15732412d22c1476fa83f27a",
+      "handlers": [
+        "fetch",
+        "scheduled"
+      ],
+      "has_assets": false,
+      "has_modules": true,
+      "logpush": false,
+      "usage_model": "standard",
+      "compatibility_date": "2026-01-01",
+      "compatibility_flags": [
+        "nodejs_compat"
+      ],
+      "placement_mode": "smart",
+      "tail_consumers": null
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+// Copyright 2026 Machani Group
+// SPDX-License-Identifier: Apache-2.0
+
+//! The generated clients, one module per area. Written by `cargo xtask generate`.
+
+#[cfg(feature = "tokens")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod tokens;
+
+#[cfg(feature = "members")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod members;
+
+#[cfg(feature = "accounts")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod accounts;
+
+#[cfg(feature = "dns")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod dns;
+
+#[cfg(feature = "zones")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod zones;
+
+#[cfg(feature = "workers")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod workers;
+
+#[cfg(feature = "r2")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod r2;
+
+#[cfg(feature = "kv")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod kv;
+
+#[cfg(feature = "hyperdrive")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod hyperdrive;
+
+#[cfg(feature = "rulesets")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod rulesets;
+
+#[cfg(feature = "pages")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod pages;

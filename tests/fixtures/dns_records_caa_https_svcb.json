@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result": [
+    {
+      "id": "372e67954025e0ba6aaa6d586b9e0b59",
+      "name": "example.com",
+      "type": "CAA",
+      "content": "0 issue \"letsencrypt.org\"",
+      "data": {
+        "flags": 0,
+        "tag": "issue",
+        "value": "letsencrypt.org"
+      },
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-01-01T00:00:00.000000Z",
+      "modified_on": "2026-01-01T00:00:00.000000Z"
+    },
+    {
+      "id": "372e67954025e0ba6aaa6d586b9e0b59",
+      "name": "example.com",
+      "type": "HTTPS",
+      "content": "1 . alpn=\"h3,h2\"",
+      "data": {
+        "priority": 1,
+        "target": ".",
+        "value": "alpn=\"h3,h2\""
+      },
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-01-01T00:00:00.000000Z",
+      "modified_on": "2026-01-01T00:00:00.000000Z"
+    },
+    {
+      "id": "372e67954025e0ba6aaa6d586b9e0b59",
+      "name": "example.com",
+      "type": "SVCB",
+      "content": "1 svc.example.com. alpn=\"h2\"",
+      "data": {
+        "priority": 1,
+        "target": "svc.example.com.",
+        "value": "alpn=\"h2\""
+      },
+      "proxiable": false,
+      "proxied": false,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-01-01T00:00:00.000000Z",
+      "modified_on": "2026-01-01T00:00:00.000000Z"
+    },
+    {
+      "id": "372e67954025e0ba6aaa6d586b9e0b5a",
+      "name": "www.example.com",
+      "type": "A",
+      "content": "198.51.100.4",
+      "proxiable": true,
+      "proxied": true,
+      "ttl": 1,
+      "settings": {},
+      "meta": {},
+      "comment": null,
+      "tags": [],
+      "created_on": "2026-01-01T00:00:00.000000Z",
+      "modified_on": "2026-01-01T00:00:00.000000Z"
+    }
+  ],
+  "result_info": {
+    "page": 1,
+    "per_page": 100,
+    "count": 4,
+    "total_count": 4,
+    "total_pages": 1
+  }
+}

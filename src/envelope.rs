@@ -27,14 +27,19 @@ impl std::fmt::Display for ApiError {
 #[derive(Debug, Clone, Default, Deserialize, PartialEq, Eq)]
 pub struct ResultInfo {
     /// Current page.
+    #[serde(default, deserialize_with = "count")]
     pub page: Option<u64>,
     /// Items per page.
+    #[serde(default, deserialize_with = "count")]
     pub per_page: Option<u64>,
     /// Items on this page.
+    #[serde(default, deserialize_with = "count")]
     pub count: Option<u64>,
     /// Items across all pages.
+    #[serde(default, deserialize_with = "count")]
     pub total_count: Option<u64>,
     /// Number of pages.
+    #[serde(default, deserialize_with = "count")]
     pub total_pages: Option<u64>,
     /// Cursor for the next page, when the endpoint is cursor-based.
     pub cursor: Option<String>,
@@ -83,6 +88,14 @@ pub struct Envelope<T> {
     pub result: Option<T>,
     /// Pagination, on list calls.
     pub result_info: Option<ResultInfo>,
+}
+
+/// A count, written by Cloudflare (and by the spec's number types) as `20`
+/// or `20.0`.
+fn count<'de, D: Deserializer<'de>>(d: D) -> Result<Option<u64>, D::Error> {
+    Ok(Option::<f64>::deserialize(d)?
+        .filter(|n| n.is_finite() && *n >= 0.0)
+        .map(|n| n as u64))
 }
 
 fn null_as_empty<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<ApiError>, D::Error> {
@@ -134,6 +147,13 @@ mod tests {
         let body = br#"{"success":false,"errors":[{"code":10000,"message":"Authentication error"}],"messages":[],"result":null}"#;
         let err = unwrap::<serde_json::Value>(body).unwrap_err();
         assert_eq!(err, "10000: Authentication error");
+    }
+
+    #[test]
+    fn counts_as_floats() {
+        let info: ResultInfo =
+            serde_json::from_str(r#"{"page":1.0,"per_page":20.0,"total_pages":2.0}"#).unwrap();
+        assert_eq!(info.next(), Some(Page::Number(2)));
     }
 
     #[test]
