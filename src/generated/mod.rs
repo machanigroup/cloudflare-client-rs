@@ -102,3 +102,7 @@ pub mod ai_gateway;
 #[cfg(feature = "email-security")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod email_security;
+
+#[cfg(feature = "realtime")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod realtime;

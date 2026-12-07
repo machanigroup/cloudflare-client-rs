@@ -1,0 +1,78 @@
+{
+  "operations": 81,
+  "generated": 69,
+  "dropped": [
+    {
+      "id": "calls-apps-delete-app",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/calls/apps/{app_id}",
+      "reason": "generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, }"
+    },
+    {
+      "id": "calls-delete-turn-key",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/calls/turn_keys/{key_id}",
+      "reason": "generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, }"
+    },
+    {
+      "id": "get_all_meetings",
+      "method": "GET",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/meetings",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "create_meeting",
+      "method": "POST",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/meetings",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "get_meeting",
+      "method": "GET",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "update_meeting",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "replace_meeting",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "get_all_recordings",
+      "method": "GET",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/recordings",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "start_recording",
+      "method": "POST",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/recordings",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "get_one_recording",
+      "method": "GET",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "pause_resume_stop_recording",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3"
+    },
+    {
+      "id": "getAllWebhooks",
+      "method": "GET",
+      "path": "/accounts/{account_id}/realtime/kit/{app_id}/webhooks",
+      "reason": "generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {         \"default\": Item(             Example {                 summary: None,                 description: None,                 value: Some(                     "
+    }
+  ]
+}

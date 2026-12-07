@@ -83,3 +83,20 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `token-validation-config-create` | POST `/zones/{zone_id}/token_validation/config` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `token-validation-config-get` | GET `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `token-validation-config-edit` | PATCH `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+
+## realtime
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `calls-apps-delete-app` | DELETE `/accounts/{account_id}/calls/apps/{app_id}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `calls-delete-turn-key` | DELETE `/accounts/{account_id}/calls/turn_keys/{key_id}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `get_all_meetings` | GET `/accounts/{account_id}/realtime/kit/{app_id}/meetings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `create_meeting` | POST `/accounts/{account_id}/realtime/kit/{app_id}/meetings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `get_meeting` | GET `/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `update_meeting` | PATCH `/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `replace_meeting` | PUT `/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `get_all_recordings` | GET `/accounts/{account_id}/realtime/kit/{app_id}/recordings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `start_recording` | POST `/accounts/{account_id}/realtime/kit/{app_id}/recordings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `get_one_recording` | GET `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `pause_resume_stop_recording` | PUT `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `getAllWebhooks` | GET `/accounts/{account_id}/realtime/kit/{app_id}/webhooks` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {         "default": Item(             Example {                 summary: None,                 description: None,                 value: Some(                      |

@@ -42,6 +42,7 @@ load-balancers = []
 tunnels = []
 ai-gateway = []
 email-security = []
+realtime = []
 # END area features
 
 [dependencies]
