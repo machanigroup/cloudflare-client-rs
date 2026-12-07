@@ -7,45 +7,86 @@ BSD-3-Clause), plus hand-written helpers for the response envelope,
 pagination and authentication.
 
 > [!IMPORTANT]
-> Work in progress: this release has the default areas. The other areas,
-> GraphQL analytics and mock-server tests come in the next releases.
+> Work in progress: 2,549 of 3,976 operations are generated. The five
+> largest areas (access, gateway, cloudforce_one, magic, radar) and GraphQL
+> analytics come in the next releases.
 
 ## Coverage
 
 Spec: cloudflare/api-schemas commit `4f22ea7c0d279a3b0e4903c04b851d383fc10771`
 (`spec/cloudflare.lock`, SHA-256 pinned): 3,976 operations.
 
-| Area | Operations | Generated | Dropped |
-| --- | ---: | ---: | ---: |
-| tokens | 16 | 16 | 0 |
-| members | 5 | 5 | 0 |
-| accounts | 18 | 18 | 0 |
-| dns | 82 | 80 | 2 |
-| zones | 18 | 17 | 1 |
-| workers_builds | 41 | not yet | - |
-| workers | 148 | 128 | 20 |
-| r2 | 39 | 39 | 0 |
-| kv | 14 | 13 | 1 |
-| hyperdrive | 9 | 9 | 0 |
-| rulesets | 48 | 48 | 0 |
-| pages | 27 | 26 | 1 |
-| (no area yet) | 3511 | not yet | - |
+| Area | Feature | Operations | Generated | Dropped |
+| --- | --- | ---: | ---: | ---: |
+| tokens | `tokens` | 16 | 16 | 0 |
+| members | `members` | 5 | 5 | 0 |
+| accounts | `accounts` | 18 | 18 | 0 |
+| dns | `dns` | 82 | 80 | 2 |
+| zones | `zones` | 18 | 17 | 1 |
+| workers_builds | `workers-builds` | 41 | 40 | 1 |
+| workers | `workers` | 148 | 128 | 20 |
+| r2 | `r2` | 39 | 39 | 0 |
+| kv | `kv` | 14 | 13 | 1 |
+| hyperdrive | `hyperdrive` | 9 | 9 | 0 |
+| rulesets | `rulesets` | 48 | 48 | 0 |
+| pages | `pages` | 27 | 26 | 1 |
+| d1 | `d1` | 18 | 18 | 0 |
+| queues | `queues` | 28 | 28 | 0 |
+| ssl | `ssl` | 88 | 88 | 0 |
+| zone_settings | `zone-settings` | 82 | 81 | 1 |
+| cache | `cache` | 31 | 31 | 0 |
+| registrar | `registrar` | 23 | 23 | 0 |
+| email_routing | `email-routing` | 49 | 49 | 0 |
+| waf | `waf` | 100 | 95 | 5 |
+| api_shield | `api-shield` | 74 | 69 | 5 |
+| load_balancers | `load-balancers` | 78 | 78 | 0 |
+| access | - | 231 | not yet | - |
+| gateway | - | 231 | not yet | - |
+| devices | `devices` | 152 | 152 | 0 |
+| tunnels | `tunnels` | 49 | 49 | 0 |
+| cloudforce_one | - | 301 | not yet | - |
+| intel | `intel` | 234 | 193 | 41 |
+| magic | - | 197 | not yet | - |
+| addressing | `addressing` | 46 | 45 | 1 |
+| ai | `ai` | 138 | 112 | 26 |
+| ai_gateway | `ai-gateway` | 80 | 80 | 0 |
+| email_security | `email-security` | 75 | 75 | 0 |
+| realtime | `realtime` | 81 | 69 | 12 |
+| stream | `stream` | 56 | 49 | 7 |
+| images | `images` | 39 | 32 | 7 |
+| workflows | `workflows` | 27 | 27 | 0 |
+| pipelines | `pipelines` | 73 | 72 | 1 |
+| containers | `containers` | 55 | 55 | 0 |
+| secrets_store | `secrets-store` | 12 | 12 | 0 |
+| logs | `logs` | 94 | 90 | 4 |
+| alerting | `alerting` | 29 | 29 | 0 |
+| analytics | `analytics` | 32 | 26 | 6 |
+| billing | `billing` | 123 | 106 | 17 |
+| radar | - | 279 | not yet | - |
+| spectrum | `spectrum` | 10 | 10 | 0 |
+| waiting_rooms | `waiting-rooms` | 25 | 25 | 0 |
+| page_shield | `page-shield` | 13 | 13 | 0 |
+| bot_management | `bot-management` | 14 | 14 | 0 |
+| rules | `rules` | 40 | 39 | 1 |
+| custom_pages | `custom-pages` | 27 | 27 | 0 |
+| iam | `iam` | 140 | 121 | 19 |
+| web3 | `web3` | 12 | 4 | 8 |
+| other | `other` | 25 | 24 | 1 |
 
-**399 of 3976 operations generated**; 3552 are in areas not generated yet.
+**2549 of 3976 operations generated**; 1239 are in areas not generated yet.
 
 Every operation in a generated area is generated unless progenitor cannot
 take it. Those are listed with the reason in [spec/dropped.md](spec/dropped.md).
 Most are multipart uploads (Worker script and version uploads) and
 endpoints that return several media types (script content downloads).
 
-Each area is a module behind a cargo feature of the same name (`workers_builds`
-is `workers-builds`). Default features: `accounts`, `zones`, `dns`, `workers`,
-`r2`, `kv`, `hyperdrive`, `rulesets`, `pages`. Also available: `members`, `tokens`.
+Each area is a module behind the cargo feature in the table (an area's name
+with `-` for `_`). Default features: `accounts`, `zones`, `dns`, `workers`, `r2`,
+`kv`, `hyperdrive`, `rulesets`, `pages`. Every other area is opt-in.
 
 > [!NOTE]
-> The generated code is large (rulesets and workers are about 1.5 MB each),
-> so a first build with all default features takes a few minutes. Turn off
-> default features and enable only the areas you use.
+> The generated code is large (25 MB across all areas), so enable only the
+> areas you use: turn off default features and list them.
 
 ## Verified covered
 
@@ -61,9 +102,9 @@ recorded response for each into the generated type.
 | workers.dev subdomain | `workers::Client::worker_subdomain_get_subdomain` | |
 | Hyperdrive configs | `hyperdrive::Client::list_hyperdrive` | the origin reads without its write-only password |
 | Zones | `zones::Client::zones_get` | |
+| Workers Builds triggers | `workers_builds::Client::list_triggers_by_script` (feature `workers-builds`) | Builds' string `messages` read in the envelope too |
 | DNS records, including CAA, HTTPS and SVCB | `dns::Client::dns_records_for_a_zone_list_dns_records` | one record type with `type` as a string and typed `data`, so new record types still read |
 
-Pending: Workers Builds triggers (`workers-builds` area, next release).
 
 ## Install
 

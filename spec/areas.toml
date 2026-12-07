@@ -5,6 +5,8 @@
 # whose pattern matches its path; in patterns every path parameter is written
 # as {}. An area with generate = true is generated into src/generated/.
 # Areas listed in the README as default are the crate's default features.
+# generate = false: not generated yet (the largest areas come in a later
+# release).
 
 [[area]]
 name = "tokens"
@@ -37,7 +39,7 @@ paths = ['^/zones/?$', '^/zones/{}$', '^/zones/{}/(activation_check|hold|availab
 
 [[area]]
 name = "workers_builds"
-generate = false
+generate = true
 paths = ['^/accounts/{}/builds(/|$)', '^/workers/builds(/|$)']
 
 [[area]]
@@ -69,3 +71,347 @@ paths = ['^/(accounts|zones)/{}/rulesets(/|$)', '^/{}/{}/rulesets(/|$)']
 name = "pages"
 generate = true
 paths = ['^/accounts/{}/pages(/|$)', '^/pages/']
+
+[[area]]
+name = "d1"
+generate = true
+paths = [
+  '^/accounts/{}/(d1)(/|$)',
+]
+
+[[area]]
+name = "queues"
+generate = true
+paths = [
+  '^/accounts/{}/(queues|event_subscriptions)(/|$)',
+]
+
+[[area]]
+name = "ssl"
+generate = true
+paths = [
+  '^/zones/{}/(ssl|custom_certificates|custom_hostnames|origin_tls_client_auth|acm|certificate_authorities|keyless_certificates|client_certificates|dcv_delegation|hostnames|custom_csrs|ct)(/|$)',
+  '^/accounts/{}/(mtls_certificates|custom_csrs)(/|$)',
+  '^/{}/{}/(custom_csrs)(/|$)',
+  '^/certificates(/|$)',
+]
+
+[[area]]
+name = "zone_settings"
+generate = true
+paths = [
+  '^/zones/{}/(settings|managed_headers|url_normalization|speed_api|environments)(/|$)',
+]
+
+[[area]]
+name = "cache"
+generate = true
+paths = [
+  '^/zones/{}/(purge_cache|cache|invalidate_cache|argo)(/|$)',
+  '^/user/argo(/|$)',
+  '^/accounts/{}/(argo)(/|$)',
+]
+
+[[area]]
+name = "registrar"
+generate = true
+paths = [
+  '^/accounts/{}/(registrar|registrar-sandbox)(/|$)',
+]
+
+[[area]]
+name = "email_routing"
+generate = true
+paths = [
+  '^/zones/{}/(email)(/|$)',
+  '^/accounts/{}/(email)(/|$)',
+  '^/{}/{}/(email)(/|$)',
+]
+
+[[area]]
+name = "waf"
+generate = true
+paths = [
+  '^/zones/{}/(firewall|filters|rate_limits|rate_limit_analytics|pagerules|leaked-credential-checks|content-upload-scan|ai-security)(/|$)',
+  '^/accounts/{}/(firewall)(/|$)',
+  '^/{}/{}/(firewall)(/|$)',
+  '^/user/firewall(/|$)',
+]
+
+[[area]]
+name = "api_shield"
+generate = true
+paths = [
+  '^/zones/{}/(api_gateway|token_validation|schema_validation)(/|$)',
+]
+
+[[area]]
+name = "load_balancers"
+generate = true
+paths = [
+  '^/accounts/{}/(load_balancers)(/|$)',
+  '^/zones/{}/(load_balancers|healthchecks)(/|$)',
+  '^/{}/{}/(load_balancers)(/|$)',
+  '^/user/load_balanc',
+]
+
+[[area]]
+name = "access"
+generate = false
+paths = [
+  '^/accounts/{}/(access)(/|$)',
+  '^/zones/{}/(access)(/|$)',
+  '^/{}/{}/(access)(/|$)',
+]
+
+[[area]]
+name = "gateway"
+generate = false
+paths = [
+  '^/accounts/{}/(gateway|dlp|data-security|zt_risk_scoring|browser-extension)(/|$)',
+]
+
+[[area]]
+name = "devices"
+generate = true
+paths = [
+  '^/accounts/{}/(devices|dex|warp|one|zerotrust|diagnostics)(/|$)',
+  '^/zones/{}/(devices)(/|$)',
+]
+
+[[area]]
+name = "tunnels"
+generate = true
+paths = [
+  '^/accounts/{}/(cfd_tunnel|tunnels|warp_connector|teamnet|connectivity)(/|$)',
+]
+
+[[area]]
+name = "cloudforce_one"
+generate = false
+paths = [
+  '^/accounts/{}/(cloudforce-one)(/|$)',
+]
+
+[[area]]
+name = "intel"
+generate = true
+paths = [
+  '^/accounts/{}/(intel|brand-protection|botnet_feed|urlscanner|vuln_scanner|abuse-reports|security-center)(/|$)',
+  '^/zones/{}/(intel|security-center)(/|$)',
+  '^/{}/{}/(intel|security-center)(/|$)',
+  '^/cws(/|$)',
+  '^/accounts/{}/(cws)(/|$)',
+]
+
+[[area]]
+name = "magic"
+generate = false
+paths = [
+  '^/accounts/{}/(magic|cni|mnm|pcaps|networkquality|infrastructure)(/|$)',
+]
+
+[[area]]
+name = "addressing"
+generate = true
+paths = [
+  '^/accounts/{}/(addressing)(/|$)',
+  '^/zones/{}/(addressing)(/|$)',
+]
+
+[[area]]
+name = "ai"
+generate = true
+paths = [
+  '^/accounts/{}/(ai|autorag|ai-search|agent-memory|vectorize|browser-rendering)(/|$)',
+]
+
+[[area]]
+name = "ai_gateway"
+generate = true
+paths = [
+  '^/accounts/{}/(ai-gateway)(/|$)',
+]
+
+[[area]]
+name = "email_security"
+generate = true
+paths = [
+  '^/accounts/{}/(email-security)(/|$)',
+]
+
+[[area]]
+name = "realtime"
+generate = true
+paths = [
+  '^/accounts/{}/(realtime|calls|moq)(/|$)',
+]
+
+[[area]]
+name = "stream"
+generate = true
+paths = [
+  '^/accounts/{}/(stream|media)(/|$)',
+  '^/zones/{}/(stream|media)(/|$)',
+  '^/{}/{}/(stream|media)(/|$)',
+  '^/live(/|$)',
+  '^/signed-url(/|$)',
+]
+
+[[area]]
+name = "images"
+generate = true
+paths = [
+  '^/accounts/{}/(images)(/|$)',
+  '^/zones/{}/(images)(/|$)',
+]
+
+[[area]]
+name = "workflows"
+generate = true
+paths = [
+  '^/accounts/{}/(workflows)(/|$)',
+]
+
+[[area]]
+name = "pipelines"
+generate = true
+paths = [
+  '^/accounts/{}/(pipelines|basin-catalog|slurper|r2-catalog|k2)(/|$)',
+  '^/produce(/|$)',
+  '^/ready(/|$)',
+]
+
+[[area]]
+name = "containers"
+generate = true
+paths = [
+  '^/accounts/{}/(containers|artifacts|flagship)(/|$)',
+]
+
+[[area]]
+name = "secrets_store"
+generate = true
+paths = [
+  '^/accounts/{}/(secrets_store)(/|$)',
+]
+
+[[area]]
+name = "logs"
+generate = true
+paths = [
+  '^/accounts/{}/(logpush|logs|field_extractors|request-tracer)(/|$)',
+  '^/zones/{}/(logpush|logs|observability)(/|$)',
+  '^/{}/{}/(logpush|logs)(/|$)',
+  '^/accounts/{}/(observability)(/|$)',
+]
+
+[[area]]
+name = "alerting"
+generate = true
+paths = [
+  '^/accounts/{}/(alerting|event_notifications)(/|$)',
+]
+
+[[area]]
+name = "analytics"
+generate = true
+paths = [
+  '^/accounts/{}/(analytics|analytics_engine|rum)(/|$)',
+  '^/zones/{}/(analytics)(/|$)',
+  '^/user/analytics',
+  '^/analytics(/|$)',
+]
+
+[[area]]
+name = "billing"
+generate = true
+paths = [
+  '^/accounts/{}/(billing|payment-methods|pay-invoice|invoices|receipts|billable|billable-usage|subscriptions|pay-per-use|pay-per-crawl|monetization|entitlements)(/|$)',
+  '^/zones/{}/(subscriptions|pay-per-use|pay-per-crawl|monetization)(/|$)',
+  '^/{}/{}/(subscriptions|pay-per-use|monetization|entitlements)(/|$)',
+  '^/user/(billing|subscriptions)(/|$)',
+  '^/billing(/|$)',
+  '^/subscriptions(/|$)',
+]
+
+[[area]]
+name = "radar"
+generate = false
+paths = [
+  '^/radar(/|$)',
+]
+
+[[area]]
+name = "spectrum"
+generate = true
+paths = [
+  '^/zones/{}/(spectrum)(/|$)',
+  '^/user/spectrum',
+]
+
+[[area]]
+name = "waiting_rooms"
+generate = true
+paths = [
+  '^/zones/{}/(waiting_rooms)(/|$)',
+  '^/accounts/{}/(waiting_rooms)(/|$)',
+  '^/{}/{}/(waiting_rooms)(/|$)',
+]
+
+[[area]]
+name = "page_shield"
+generate = true
+paths = [
+  '^/zones/{}/(page_shield)(/|$)',
+]
+
+[[area]]
+name = "bot_management"
+generate = true
+paths = [
+  '^/zones/{}/(bot_management|fraud_detection|ai-audit)(/|$)',
+  '^/accounts/{}/(challenges)(/|$)',
+]
+
+[[area]]
+name = "rules"
+generate = true
+paths = [
+  '^/accounts/{}/(rules)(/|$)',
+  '^/zones/{}/(snippets|cloud_connector|smart_shield|precursor|origin)(/|$)',
+]
+
+[[area]]
+name = "custom_pages"
+generate = true
+paths = [
+  '^/accounts/{}/(custom_pages)(/|$)',
+  '^/zones/{}/(custom_pages)(/|$)',
+  '^/{}/{}/(custom_pages)(/|$)',
+]
+
+[[area]]
+name = "iam"
+generate = true
+paths = [
+  '^/accounts/{}/(iam|scim|sso_connectors|oauth_clients|client-secret|organizations|audit_logs|resource-library|shares|tags|managed-defense|bulk)(/|$)',
+  '^/zones/{}/(tags)(/|$)',
+  '^/{}/{}/(tags)(/|$)',
+  '^/(organizations|tenants|memberships|user|oauth)(/|$)',
+  '^/accounts/{}/(invites)',
+]
+
+[[area]]
+name = "web3"
+generate = true
+paths = [
+  '^/zones/{}/(web3)(/|$)',
+]
+
+[[area]]
+name = "other"
+generate = true
+paths = [
+  '.',
+]

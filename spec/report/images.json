@@ -1,0 +1,48 @@
+{
+  "operations": 39,
+  "generated": 32,
+  "dropped": [
+    {
+      "id": "cloudflare-images-list-images",
+      "method": "GET",
+      "path": "/accounts/{account_id}/images/v1",
+      "reason": "type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "cloudflare-images-upload-an-image-via-url",
+      "method": "POST",
+      "path": "/accounts/{account_id}/images/v1",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "cloudflare-images-image-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/images/v1/{image_id}",
+      "reason": "type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "cloudflare-images-update-image",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/images/v1/{image_id}",
+      "reason": "type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "cloudflare-images-base-image",
+      "method": "GET",
+      "path": "/accounts/{account_id}/images/v1/{image_id}/blob",
+      "reason": "type error `CloudflareImagesBaseImageResponse` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "cloudflare-images-list-images-v2",
+      "method": "GET",
+      "path": "/accounts/{account_id}/images/v2",
+      "reason": "type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "cloudflare-images-create-authenticated-direct-upload-url-v-2",
+      "method": "POST",
+      "path": "/accounts/{account_id}/images/v2/direct_upload",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    }
+  ]
+}

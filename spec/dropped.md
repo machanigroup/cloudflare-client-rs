@@ -15,6 +15,12 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | --- | --- | --- |
 | `entitlements-get-zone-entitlements` | GET `/zones/{zone_id}/entitlements` | generator panicked: assertion failed: response_types.len() <= 1 |
 
+## workers_builds
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `deleteWorkerBuild` | DELETE `/accounts/{account_id}/builds/workers/{script_tag}` | the schema makes a type with no values (a contradictory allOf): DeleteWorkerBuildResponse |
+
 ## workers
 
 | Operation | Method and path | Reason |
@@ -51,3 +57,250 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | Operation | Method and path | Reason |
 | --- | --- | --- |
 | `pages-deployment-create-deployment` | POST `/accounts/{account_id}/pages/projects/{project_name}/deployments` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
+## zone_settings
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `put-zones-zone_identifier-zaraz-workflow` | PUT `/zones/{zone_id}/settings/zaraz/workflow` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Reference { reference: "#/components/schemas/zaraz_zaraz-workflow" } |
+
+## waf
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `user-agent-blocking-rules-list-user-agent-blocking-rules` | GET `/zones/{zone_id}/firewall/ua_rules` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-create-a-user-agent-blocking-rule` | POST `/zones/{zone_id}/firewall/ua_rules` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-delete-a-user-agent-blocking-rule` | DELETE `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-get-a-user-agent-blocking-rule` | GET `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-update-a-user-agent-blocking-rule` | PUT `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+
+## api_shield
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `api-shield-schema-validation-post-schema` | POST `/zones/{zone_id}/api_gateway/user_schemas` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `token-validation-config-list` | GET `/zones/{zone_id}/token_validation/config` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `token-validation-config-create` | POST `/zones/{zone_id}/token_validation/config` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `token-validation-config-get` | GET `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `token-validation-config-edit` | PATCH `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+
+## intel
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `getAccountsAccountIdBrandProtectionAlerts` | GET `/accounts/{account_id}/brand-protection/alerts` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlerts` | PATCH `/accounts/{account_id}/brand-protection/alerts` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlertsClear` | PATCH `/accounts/{account_id}/brand-protection/alerts/clear` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlertsRefute` | PATCH `/accounts/{account_id}/brand-protection/alerts/refute` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlertsVerify` | PATCH `/accounts/{account_id}/brand-protection/alerts/verify` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionBrands` | DELETE `/accounts/{account_id}/brand-protection/brands` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionBrands` | GET `/accounts/{account_id}/brand-protection/brands` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionBrands` | POST `/accounts/{account_id}/brand-protection/brands` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionBrandsPatterns` | DELETE `/accounts/{account_id}/brand-protection/brands/patterns` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionBrandsPatterns` | GET `/accounts/{account_id}/brand-protection/brands/patterns` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionBrandsPatterns` | POST `/accounts/{account_id}/brand-protection/brands/patterns` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionClear` | PATCH `/accounts/{account_id}/brand-protection/clear` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionDomainInfo` | GET `/accounts/{account_id}/brand-protection/domain-info` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogoMatches` | GET `/accounts/{account_id}/brand-protection/logo-matches` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogoMatchesDownload` | GET `/accounts/{account_id}/brand-protection/logo-matches/download` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogos` | GET `/accounts/{account_id}/brand-protection/logos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionLogos` | POST `/accounts/{account_id}/brand-protection/logos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionLogosLogoId` | DELETE `/accounts/{account_id}/brand-protection/logos/{logo_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogosLogoId` | GET `/accounts/{account_id}/brand-protection/logos/{logo_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionMatches` | GET `/accounts/{account_id}/brand-protection/matches` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionMatchesDownload` | GET `/accounts/{account_id}/brand-protection/matches/download` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionQueries` | DELETE `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionQueries` | GET `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionQueries` | PATCH `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueries` | POST `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueriesBulk` | POST `/accounts/{account_id}/brand-protection/queries/bulk` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdDismiss` | POST `/accounts/{account_id}/brand-protection/queries/{query_id}/matches/{domain_id}/dismiss` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdUndismiss` | POST `/accounts/{account_id}/brand-protection/queries/{query_id}/matches/{domain_id}/undismiss` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionRecentSubmissions` | GET `/accounts/{account_id}/brand-protection/recent-submissions` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionRefute` | PATCH `/accounts/{account_id}/brand-protection/refute` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionScanLogo` | POST `/accounts/{account_id}/brand-protection/scan-logo` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionScanPage` | POST `/accounts/{account_id}/brand-protection/scan-page` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionSearch` | POST `/accounts/{account_id}/brand-protection/search` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionSubmissionInfo` | GET `/accounts/{account_id}/brand-protection/submission-info` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionSubmit` | POST `/accounts/{account_id}/brand-protection/submit` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionTotalQueries` | GET `/accounts/{account_id}/brand-protection/total-queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionTrackedDomains` | GET `/accounts/{account_id}/brand-protection/tracked-domains` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionUrlInfo` | GET `/accounts/{account_id}/brand-protection/url-info` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionVerify` | PATCH `/accounts/{account_id}/brand-protection/verify` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `custom-indicator-feeds-update-indicator-feed-data` | PUT `/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `urlscanner-get-scan-screenshot` | GET `/accounts/{account_id}/urlscanner/scan/{scan_id}/screenshot` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## addressing
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `ip-address-management-prefixes-upload-loa-document` | POST `/accounts/{account_id}/addressing/loa_documents` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
+## ai
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `ai-search-instance-chat-completion` | POST `/accounts/{account_id}/ai-search/instances/{id}/chat/completions` | type error `AiSearchInstanceChatCompletionBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `ai-search-instance-search` | POST `/accounts/{account_id}/ai-search/instances/{id}/search` | type error `AiSearchInstanceSearchBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `ai-search-namespace-instance-chat-completion` | POST `/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/chat/completions` | type error `AiSearchNamespaceInstanceChatCompletionBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `ai-search-namespace-instance-upload-item` | POST `/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `ai-search-namespace-instance-search` | POST `/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/search` | type error `AiSearchNamespaceInstanceSearchBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `ai-search-namespace-multi-instance-chat-completion` | POST `/accounts/{account_id}/ai-search/namespaces/{name}/chat/completions` | type error `AiSearchNamespaceMultiInstanceChatCompletionBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `ai-search-namespace-multi-instance-search` | POST `/accounts/{account_id}/ai-search/namespaces/{name}/search` | type error `AiSearchNamespaceMultiInstanceSearchBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `workers-ai-upload-finetune-asset` | POST `/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `workers-ai-post-to-markdown` | POST `/accounts/{account_id}/ai/tomarkdown` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `brapi-post_AccessibilityTree` | POST `/accounts/{account_id}/browser-rendering/accessibilityTree` | type error `BrapiPostAccessibilityTreeBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Content` | POST `/accounts/{account_id}/browser-rendering/content` | type error `BrapiPostContentBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Crawl` | POST `/accounts/{account_id}/browser-rendering/crawl` | type error `BrapiPostCrawlBodySubtype0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-get_CrawlResult` | GET `/accounts/{account_id}/browser-rendering/crawl/{job_id}` | type error `BrapiCrawlJsonValue` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Json` | POST `/accounts/{account_id}/browser-rendering/json` | type error `BrapiPostJsonBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Links` | POST `/accounts/{account_id}/browser-rendering/links` | type error `BrapiPostLinksBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Markdown` | POST `/accounts/{account_id}/browser-rendering/markdown` | type error `BrapiPostMarkdownBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Pdf` | POST `/accounts/{account_id}/browser-rendering/pdf` | type error `BrapiPostPdfBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Scrape` | POST `/accounts/{account_id}/browser-rendering/scrape` | type error `BrapiPostScrapeBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Screenshot` | POST `/accounts/{account_id}/browser-rendering/screenshot` | type error `BrapiPostScreenshotBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Script` | POST `/accounts/{account_id}/browser-rendering/script` | type error `BrapiPostScriptResponseResultSubtype4Item` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_ScriptSessionExecute` | POST `/accounts/{account_id}/browser-rendering/script/{session_id}` | type error `BrapiPostScriptSessionExecuteResponseResultSubtype4Item` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `brapi-post_Snapshot` | POST `/accounts/{account_id}/browser-rendering/snapshot` | type error `BrapiPostSnapshotBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `vectorize-(-deprecated)-insert-vector` | POST `/accounts/{account_id}/vectorize/indexes/{index_name}/insert` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson |
+| `vectorize-(-deprecated)-upsert-vector` | POST `/accounts/{account_id}/vectorize/indexes/{index_name}/upsert` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson |
+| `vectorize-insert-vector` | POST `/accounts/{account_id}/vectorize/v2/indexes/{index_name}/insert` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson |
+| `vectorize-upsert-vector` | POST `/accounts/{account_id}/vectorize/v2/indexes/{index_name}/upsert` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson |
+
+## realtime
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `calls-apps-delete-app` | DELETE `/accounts/{account_id}/calls/apps/{app_id}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `calls-delete-turn-key` | DELETE `/accounts/{account_id}/calls/turn_keys/{key_id}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `get_all_meetings` | GET `/accounts/{account_id}/realtime/kit/{app_id}/meetings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `create_meeting` | POST `/accounts/{account_id}/realtime/kit/{app_id}/meetings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `get_meeting` | GET `/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `update_meeting` | PATCH `/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `replace_meeting` | PUT `/accounts/{account_id}/realtime/kit/{app_id}/meetings/{meeting_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `get_all_recordings` | GET `/accounts/{account_id}/realtime/kit/{app_id}/recordings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `start_recording` | POST `/accounts/{account_id}/realtime/kit/{app_id}/recordings` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `get_one_recording` | GET `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `pause_resume_stop_recording` | PUT `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
+| `getAllWebhooks` | GET `/accounts/{account_id}/realtime/kit/{app_id}/webhooks` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {         "default": Item(             Example {                 summary: None,                 description: None,                 value: Some(                      |
+
+## stream
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `stream-live-inputs-delete-a-live-input` | DELETE `/accounts/{account_id}/stream/live_inputs/{live_input_identifier}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `stream-live-inputs-delete-an-output` | DELETE `/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs/{output_identifier}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `stream-webhook-view-webhooks` | GET `/accounts/{account_id}/stream/webhook` | type error in `StreamWebhookResponseSingleResult`, the Rust name `notification_url` is used by more than one property |
+| `stream-webhook-create-webhooks` | PUT `/accounts/{account_id}/stream/webhook` | type error in `StreamWebhookResponseSingleResult`, the Rust name `notification_url` is used by more than one property |
+| `stream-subtitles/-captions-upload-captions-or-subtitles` | PUT `/accounts/{account_id}/stream/{identifier}/captions/{language}` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `getLive` | GET `/live` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getSignedUrl` | GET `/signed-url` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## images
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `cloudflare-images-list-images` | GET `/accounts/{account_id}/images/v1` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-upload-an-image-via-url` | POST `/accounts/{account_id}/images/v1` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `cloudflare-images-image-details` | GET `/accounts/{account_id}/images/v1/{image_id}` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-update-image` | PATCH `/accounts/{account_id}/images/v1/{image_id}` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-base-image` | GET `/accounts/{account_id}/images/v1/{image_id}/blob` | type error `CloudflareImagesBaseImageResponse` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-list-images-v2` | GET `/accounts/{account_id}/images/v2` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-create-authenticated-direct-upload-url-v-2` | POST `/accounts/{account_id}/images/v2/direct_upload` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
+## pipelines
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `getReady` | GET `/ready` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## logs
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `accounts-logs-explorer-query-post` | POST `/accounts/{account_id}/logs/explorer/query/sql` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some("SQL query to execute."), discrimi |
+| `logpull-retrieve-logs` | GET `/accounts/{account_id}/logs/retrieve` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: Some(         String("{\"ClientIP\":\"1.1.1.1\",\"ClientRequestHost\":\"example.com\",\"ClientRequestMethod\":\"GET\",\"ClientRequestURI\":\"/\",\"EdgeEndTimestamp\":\"2022-05-11T09:59 |
+| `zones-logs-explorer-query-post` | POST `/zones/{zone_id}/logs/explorer/query/sql` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some("SQL query to execute."), discrimi |
+| `generated:post:/account_or_zone/account_or_zone_id/logs/explorer/query/sql` | POST `/{account_or_zone}/{account_or_zone_id}/logs/explorer/query/sql` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some("SQL query to execute."), discrimi |
+
+## analytics
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `sql-api-query-get-account-scoped` | GET `/accounts/{account_id}/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-query-post-account-scoped` | POST `/accounts/{account_id}/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-introspection-account-scoped` | GET `/accounts/{account_id}/analytics/sql/introspection` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-query-get` | GET `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-query-post` | POST `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-introspection` | GET `/analytics/sql/introspection` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## billing
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `spend-policies-activity` | GET `/accounts/{account_id}/billing/spend-policies/activity` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `entitlements-get-account-entitlements` | GET `/accounts/{account_id}/entitlements` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUBuyerUsageStats` | GET `/accounts/{account_id}/pay-per-use/buyer/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherBalance` | GET `/accounts/{account_id}/pay-per-use/publisher/balance` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherConfiguration` | GET `/accounts/{account_id}/pay-per-use/publisher/configuration` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherSuggestedPricing` | GET `/accounts/{account_id}/pay-per-use/publisher/suggested-pricing` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.putPPUPublisherSuggestedPricing` | PUT `/accounts/{account_id}/pay-per-use/publisher/suggested-pricing` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherUsageStats` | GET `/accounts/{account_id}/pay-per-use/publisher/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.listPPUPublisherCatalog` | GET `/accounts/{account_id}/pay-per-use/publishers` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-use.submitUsageReport` | POST `/accounts/{account_id}/pay-per-use/usage-reports` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/jsonl |
+| `pay-per-crawl.getPPUUsageStats` | GET `/accounts/{account_id}/pay-per-use/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `account-billing-delete-payment-method` | DELETE `/accounts/{account_id}/payment-methods/{payment_method_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `account-billing-set-default-payment-method` | POST `/accounts/{account_id}/payment-methods/{payment_method_id}/set-as-default` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `account-subscriptions-cancel-delayed-downgrade` | POST `/accounts/{account_id}/subscriptions/cancel-downgrade` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUZoneUsageStats` | GET `/zones/{zone_id}/pay-per-use/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `generated:get:/account_or_zone/account_or_zone_id/entitlements` | GET `/{account_or_zone}/{account_or_zone_id}/entitlements` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `generated:get:/account_or_zone/account_or_zone_id/pay-per-use/usage-stats` | GET `/{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## rules
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `updateZoneSnippet` | PUT `/zones/{zone_id}/snippets/{snippet_name}` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
+## iam
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `listAccountVulnerabilityDiscoveryRepositories` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createAccountVulnerabilityDiscoveryRepository` | POST `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountVulnerabilityDiscoveryRepository` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountRepositoryVulnerabilityDiscoveryReport` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/scans/{scan_id}/report` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createAccountVulnerabilityDiscoveryRepositoryToken` | POST `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/token` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `listAccountVulnerabilityDiscoveryScans` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createAccountVulnerabilityDiscoveryScan` | POST `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountVulnerabilityDiscoveryScan` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountVulnerabilityDiscoveryConsolidatedReport` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}/report` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createResourceLibraryApplication` | POST `/accounts/{account_id}/resource-library/applications` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteResourceLibraryApplication` | DELETE `/accounts/{account_id}/resource-library/applications/{id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `updateResourceLibraryApplication` | PATCH `/accounts/{account_id}/resource-library/applications/{id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `scim-groups-create` | POST `/accounts/{account_id}/scim/v2/Groups` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-groups-patch` | PATCH `/accounts/{account_id}/scim/v2/Groups/{group_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-groups-put` | PUT `/accounts/{account_id}/scim/v2/Groups/{group_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-users-create` | POST `/accounts/{account_id}/scim/v2/Users` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-users-patch` | PATCH `/accounts/{account_id}/scim/v2/Users/{user_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-users-put` | PUT `/accounts/{account_id}/scim/v2/Users/{user_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `Organization_listOrganizations` | GET `/organizations` | type error `OrganizationListOrganizationsParentId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+
+## web3
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `web3-hostname-create-web3-hostname` | POST `/zones/{zone_id}/web3/hostnames` | type error `Web3SingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-web3-hostname-details` | GET `/zones/{zone_id}/web3/hostnames/{identifier}` | type error `Web3SingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-edit-web3-hostname` | PATCH `/zones/{zone_id}/web3/hostnames/{identifier}` | type error `Web3SingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-ipfs-universal-path-gateway-content-list-details` | GET `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list` | type error `Web3ContentListDetailsResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-update-ipfs-universal-path-gateway-content-list` | PUT `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list` | type error `Web3ContentListDetailsResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-create-ipfs-universal-path-gateway-content-list-entry` | POST `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries` | type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-ipfs-universal-path-gateway-content-list-entry-details` | GET `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}` | type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `web3-hostname-edit-ipfs-universal-path-gateway-content-list-entry` | PUT `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}` | type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+
+## other
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `postInternalSubmit` | POST `/internal/submit` | generator panicked: assertion failed: response_types.len() <= 1 |

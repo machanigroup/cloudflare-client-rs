@@ -1,0 +1,36 @@
+{
+  "operations": 74,
+  "generated": 69,
+  "dropped": [
+    {
+      "id": "api-shield-schema-validation-post-schema",
+      "method": "POST",
+      "path": "/zones/{zone_id}/api_gateway/user_schemas",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "token-validation-config-list",
+      "method": "GET",
+      "path": "/zones/{zone_id}/token_validation/config",
+      "reason": "type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "token-validation-config-create",
+      "method": "POST",
+      "path": "/zones/{zone_id}/token_validation/config",
+      "reason": "type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "token-validation-config-get",
+      "method": "GET",
+      "path": "/zones/{zone_id}/token_validation/config/{config_id}",
+      "reason": "type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "token-validation-config-edit",
+      "method": "PATCH",
+      "path": "/zones/{zone_id}/token_validation/config/{config_id}",
+      "reason": "type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    }
+  ]
+}

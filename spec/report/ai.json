@@ -1,0 +1,162 @@
+{
+  "operations": 138,
+  "generated": 112,
+  "dropped": [
+    {
+      "id": "ai-search-instance-chat-completion",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/instances/{id}/chat/completions",
+      "reason": "type error `AiSearchInstanceChatCompletionBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "ai-search-instance-search",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/instances/{id}/search",
+      "reason": "type error `AiSearchInstanceSearchBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "ai-search-namespace-instance-chat-completion",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/chat/completions",
+      "reason": "type error `AiSearchNamespaceInstanceChatCompletionBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "ai-search-namespace-instance-upload-item",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "ai-search-namespace-instance-search",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/search",
+      "reason": "type error `AiSearchNamespaceInstanceSearchBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "ai-search-namespace-multi-instance-chat-completion",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/namespaces/{name}/chat/completions",
+      "reason": "type error `AiSearchNamespaceMultiInstanceChatCompletionBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "ai-search-namespace-multi-instance-search",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai-search/namespaces/{name}/search",
+      "reason": "type error `AiSearchNamespaceMultiInstanceSearchBodyMessagesItemContent` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "workers-ai-upload-finetune-asset",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "workers-ai-post-to-markdown",
+      "method": "POST",
+      "path": "/accounts/{account_id}/ai/tomarkdown",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "brapi-post_AccessibilityTree",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/accessibilityTree",
+      "reason": "type error `BrapiPostAccessibilityTreeBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Content",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/content",
+      "reason": "type error `BrapiPostContentBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Crawl",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/crawl",
+      "reason": "type error `BrapiPostCrawlBodySubtype0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-get_CrawlResult",
+      "method": "GET",
+      "path": "/accounts/{account_id}/browser-rendering/crawl/{job_id}",
+      "reason": "type error `BrapiCrawlJsonValue` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Json",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/json",
+      "reason": "type error `BrapiPostJsonBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Links",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/links",
+      "reason": "type error `BrapiPostLinksBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Markdown",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/markdown",
+      "reason": "type error `BrapiPostMarkdownBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Pdf",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/pdf",
+      "reason": "type error `BrapiPostPdfBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Scrape",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/scrape",
+      "reason": "type error `BrapiPostScrapeBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Screenshot",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/screenshot",
+      "reason": "type error `BrapiPostScreenshotBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Script",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/script",
+      "reason": "type error `BrapiPostScriptResponseResultSubtype4Item` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_ScriptSessionExecute",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/script/{session_id}",
+      "reason": "type error `BrapiPostScriptSessionExecuteResponseResultSubtype4Item` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "brapi-post_Snapshot",
+      "method": "POST",
+      "path": "/accounts/{account_id}/browser-rendering/snapshot",
+      "reason": "type error `BrapiPostSnapshotBodyVariant0GotoOptionsWaitUntil` flattens the property `subtype_4`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "vectorize-(-deprecated)-insert-vector",
+      "method": "POST",
+      "path": "/accounts/{account_id}/vectorize/indexes/{index_name}/insert",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson"
+    },
+    {
+      "id": "vectorize-(-deprecated)-upsert-vector",
+      "method": "POST",
+      "path": "/accounts/{account_id}/vectorize/indexes/{index_name}/upsert",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson"
+    },
+    {
+      "id": "vectorize-insert-vector",
+      "method": "POST",
+      "path": "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/insert",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson"
+    },
+    {
+      "id": "vectorize-upsert-vector",
+      "method": "POST",
+      "path": "/accounts/{account_id}/vectorize/v2/indexes/{index_name}/upsert",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/x-ndjson"
+    }
+  ]
+}

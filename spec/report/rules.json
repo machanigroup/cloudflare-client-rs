@@ -1,0 +1,12 @@
+{
+  "operations": 40,
+  "generated": 39,
+  "dropped": [
+    {
+      "id": "updateZoneSnippet",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/snippets/{snippet_name}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    }
+  ]
+}

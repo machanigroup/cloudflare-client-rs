@@ -1,12 +1,16 @@
 // Copyright 2026 Machani Group
 // SPDX-License-Identifier: Apache-2.0
 
-//! `cargo xtask generate --spec <fixed openapi.json>`
+//! `cargo xtask generate --spec <fixed openapi.json> [--only a,b] [--jobs N]`
 //!
 //! Splits the spec into the areas in `spec/areas.toml`, tries every operation
-//! on its own (drops what progenitor cannot take, with the reason), generates
-//! one client per area into `src/generated/<area>.rs`, and writes
-//! `spec/dropped.md` and `spec/coverage.md`.
+//! on its own (drops what progenitor cannot take, with the reason), and
+//! generates one client per area into `src/generated/<area>.rs`, with its
+//! report in `spec/report/<area>.json`. Then, from the reports on disk, it
+//! writes `spec/dropped.md`, `spec/coverage.md`, `src/generated/mod.rs`
+//! and the area features in `Cargo.toml`. `--only` regenerates just those
+//! areas; `--jobs` caps the threads (default 2: the generator is memory
+//! hungry).
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write as _;
@@ -16,10 +20,12 @@ use std::process::ExitCode;
 
 use progenitor::{GenerationSettings, Generator, InterfaceStyle};
 use regex::Regex;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
+const STACK: usize = 512 << 20;
 const METHODS: [&str; 7] = ["get", "put", "post", "delete", "patch", "head", "options"];
+const HEADER: &str = "// Copyright 2026 Machani Group\n// SPDX-License-Identifier: Apache-2.0\n";
 
 #[derive(Deserialize)]
 struct Areas {
@@ -39,17 +45,52 @@ struct Op {
     id: String,
 }
 
-fn main() -> ExitCode {
+#[derive(Serialize, Deserialize)]
+struct Report {
+    operations: usize,
+    generated: usize,
+    dropped: Vec<Dropped>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct Dropped {
+    id: String,
+    method: String,
+    path: String,
+    reason: String,
+}
+
+struct Args {
+    spec: PathBuf,
+    only: Option<Vec<String>>,
+    jobs: usize,
+}
+
+fn parse_args() -> Result<Args, String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    let (Some("generate"), Some("--spec"), Some(spec)) = (
-        args.first().map(String::as_str),
-        args.get(1).map(String::as_str),
-        args.get(2),
-    ) else {
-        eprintln!("usage: cargo xtask generate --spec <fixed openapi.json>");
-        return ExitCode::FAILURE;
+    if args.first().map(String::as_str) != Some("generate") {
+        return Err(
+            "usage: cargo xtask generate --spec <fixed openapi.json> [--only a,b] [--jobs N]"
+                .into(),
+        );
+    }
+    let value = |flag: &str| {
+        args.iter()
+            .position(|a| a == flag)
+            .and_then(|i| args.get(i + 1))
+            .cloned()
     };
-    match generate(Path::new(spec)) {
+    Ok(Args {
+        spec: value("--spec").ok_or("--spec is required")?.into(),
+        only: value("--only").map(|s| s.split(',').map(str::to_string).collect()),
+        jobs: value("--jobs")
+            .map_or(Ok(2), |j| j.parse().map_err(|_| "--jobs takes a number"))?
+            .max(1),
+    })
+}
+
+fn main() -> ExitCode {
+    match parse_args().and_then(|a| generate(&a)) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("error: {e}");
@@ -62,14 +103,23 @@ fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
-fn generate(spec_path: &Path) -> Result<(), String> {
+fn io<T>(r: std::io::Result<T>) -> Result<T, String> {
+    r.map_err(|e| e.to_string())
+}
+
+fn generate(args: &Args) -> Result<(), String> {
     let root = root();
-    let areas: Areas = toml::from_str(
-        &std::fs::read_to_string(root.join("spec/areas.toml")).map_err(|e| e.to_string())?,
-    )
-    .map_err(|e| e.to_string())?;
-    let spec: Value = serde_json::from_slice(&std::fs::read(spec_path).map_err(|e| e.to_string())?)
+    let areas: Areas = toml::from_str(&io(std::fs::read_to_string(root.join("spec/areas.toml")))?)
         .map_err(|e| e.to_string())?;
+    if let Some(only) = &args.only {
+        for name in only {
+            if !areas.area.iter().any(|a| &a.name == name) {
+                return Err(format!("no area named {name} in spec/areas.toml"));
+            }
+        }
+    }
+    let spec: Value =
+        serde_json::from_slice(&io(std::fs::read(&args.spec))?).map_err(|e| e.to_string())?;
     let param = Regex::new(r"\{[^}]*\}").unwrap();
     let rules: Vec<(usize, Regex)> = areas
         .area
@@ -79,13 +129,13 @@ fn generate(spec_path: &Path) -> Result<(), String> {
             a.paths.iter().map(move |p| {
                 (
                     i,
-                    Regex::new(&regex::escape_braces(p)).expect("area pattern"),
+                    Regex::new(&p.replace("{}", r"\{\}")).expect("area pattern"),
                 )
             })
         })
         .collect();
 
-    // Every operation, by area (None: no area yet).
+    // Every operation, by area (None: no area).
     let mut by_area: BTreeMap<Option<usize>, Vec<Op>> = BTreeMap::new();
     let mut total = 0usize;
     let paths = spec["paths"].as_object().ok_or("spec has no paths")?;
@@ -109,45 +159,42 @@ fn generate(spec_path: &Path) -> Result<(), String> {
     }
 
     let out_dir = root.join("src/generated");
-    std::fs::create_dir_all(&out_dir).map_err(|e| e.to_string())?;
-    let mut dropped = String::from(
-        "# Dropped operations\n\nOperations in the generated areas that progenitor cannot take, with the reason. Generated by `cargo xtask generate`; do not edit.\n",
-    );
-    let mut coverage = String::from(
-        "# Coverage\n\nGenerated by `cargo xtask generate`; do not edit.\n\n| Area | Operations | Generated | Dropped |\n| --- | ---: | ---: | ---: |\n",
-    );
-    let mut generated_total = 0usize;
-    let mut pending = 0usize;
-
+    let report_dir = root.join("spec/report");
+    io(std::fs::create_dir_all(&out_dir))?;
+    io(std::fs::create_dir_all(&report_dir))?;
     let empty_enum = Regex::new(r"pub enum (\w+) \{\}").unwrap();
+    let empty_ops = Vec::new();
+
     for (i, def) in areas.area.iter().enumerate() {
-        let ops = by_area.remove(&Some(i)).unwrap_or_default();
-        if !def.generate {
-            pending += ops.len();
-            let _ = writeln!(coverage, "| {} | {} | not yet | - |", def.name, ops.len());
+        let wanted = args.only.as_ref().is_none_or(|o| o.contains(&def.name));
+        if !def.generate || !wanted {
             continue;
         }
+        let ops = by_area.get(&Some(i)).unwrap_or(&empty_ops);
+        let started = std::time::Instant::now();
         eprintln!("{}: {} operations", def.name, ops.len());
-        // Try each operation alone, in parallel.
-        let results: Vec<(usize, Result<(), String>)> = std::thread::scope(|s| {
-            let chunks: Vec<Vec<(usize, &Op)>> = {
-                let n = std::thread::available_parallelism().map_or(4, |n| n.get());
-                let mut c: Vec<Vec<(usize, &Op)>> = vec![Vec::new(); n];
-                for (k, op) in ops.iter().enumerate() {
-                    c[k % n].push((k, op));
-                }
-                c
-            };
+        // Try each operation alone, on at most `jobs` threads.
+        let mut results: Vec<(usize, Result<(), String>)> = std::thread::scope(|s| {
+            let mut chunks: Vec<Vec<(usize, &Op)>> = vec![Vec::new(); args.jobs];
+            for (k, op) in ops.iter().enumerate() {
+                chunks[k % args.jobs].push((k, op));
+            }
             let handles: Vec<_> = chunks
                 .into_iter()
                 .map(|chunk| {
                     let spec = &spec;
-                    s.spawn(move || {
-                        chunk
-                            .into_iter()
-                            .map(|(k, op)| (k, try_generate(&sub_spec(spec, &[op])).map(|_| ())))
-                            .collect::<Vec<_>>()
-                    })
+                    // typify recurses deeply on some schemas: a large stack.
+                    std::thread::Builder::new()
+                        .stack_size(STACK)
+                        .spawn_scoped(s, move || {
+                            chunk
+                                .into_iter()
+                                .map(|(k, op)| {
+                                    (k, try_generate(&sub_spec(spec, &[op])).map(|_| ()))
+                                })
+                                .collect::<Vec<_>>()
+                        })
+                        .expect("spawn")
                 })
                 .collect();
             handles
@@ -155,36 +202,43 @@ fn generate(spec_path: &Path) -> Result<(), String> {
                 .flat_map(|h| h.join().unwrap())
                 .collect()
         });
+        results.sort_by_key(|(k, _)| *k);
         let mut ok: Vec<&Op> = Vec::new();
         let mut bad: Vec<(&Op, String)> = Vec::new();
-        let mut res: Vec<_> = results;
-        res.sort_by_key(|(k, _)| *k);
-        for (k, r) in res {
+        for (k, r) in results {
             match r {
                 Ok(()) => ok.push(&ops[k]),
                 Err(e) => bad.push((&ops[k], e)),
             }
         }
+        eprintln!("  {} pass alone ({:.0?})", ok.len(), started.elapsed());
         // Then the area as a whole; an operation that only fails in company
-        // (a duplicate name, say) is found by dropping one at a time.
+        // (a duplicate name, say) is found by its id in the error and dropped.
         let code = loop {
-            match try_generate(&sub_spec(&spec, &ok)) {
+            let area_spec = sub_spec(&spec, &ok);
+            let attempt = std::thread::scope(|s| {
+                std::thread::Builder::new()
+                    .stack_size(STACK)
+                    .spawn_scoped(s, || try_generate(&area_spec))
+                    .expect("spawn")
+                    .join()
+                    .unwrap()
+            });
+            match attempt {
                 Ok(code) => break code,
-                Err(e) => {
-                    let culprit = ok
-                        .iter()
-                        .position(|op| e.contains(&op.id) && !op.id.is_empty());
-                    match culprit {
-                        Some(p) => {
-                            let op = ok.remove(p);
-                            bad.push((
-                                op,
-                                format!("conflicts with another operation in the area: {e}"),
-                            ));
-                        }
-                        None => return Err(format!("{}: area does not generate: {e}", def.name)),
+                Err(e) => match ok
+                    .iter()
+                    .position(|op| !op.id.is_empty() && e.contains(&op.id))
+                {
+                    Some(p) => {
+                        let op = ok.remove(p);
+                        bad.push((
+                            op,
+                            format!("conflicts with another operation in the area: {e}"),
+                        ));
                     }
-                }
+                    None => return Err(format!("{}: area does not generate: {e}", def.name)),
+                },
             }
         };
         // A type with no values (typify's answer to a contradictory schema)
@@ -201,75 +255,146 @@ fn generate(spec_path: &Path) -> Result<(), String> {
             ));
         }
         let file = format!(
-            "// Copyright 2026 Machani Group\n// SPDX-License-Identifier: Apache-2.0\n\n//! Generated by `cargo xtask generate` from Cloudflare's OpenAPI spec\n//! (spec/cloudflare.lock). Do not edit: change spec/ and regenerate.\n\n{code}"
+            "{HEADER}\n//! Generated by `cargo xtask generate` from Cloudflare's OpenAPI spec\n//! (spec/cloudflare.lock). Do not edit: change spec/ and regenerate.\n\n{code}"
         );
-        std::fs::write(out_dir.join(format!("{}.rs", def.name)), file)
-            .map_err(|e| e.to_string())?;
-        generated_total += ok.len();
+        io(std::fs::write(
+            out_dir.join(format!("{}.rs", def.name)),
+            file,
+        ))?;
+        bad.sort_by(|a, b| (&a.0.path, &a.0.method).cmp(&(&b.0.path, &b.0.method)));
+        let report = Report {
+            operations: ops.len(),
+            generated: ok.len(),
+            dropped: bad
+                .into_iter()
+                .map(|(op, why)| Dropped {
+                    id: op.id.clone(),
+                    method: op.method.to_uppercase(),
+                    path: op.path.clone(),
+                    reason: why.replace('\n', " ").chars().take(300).collect(),
+                })
+                .collect(),
+        };
+        let json = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())? + "\n";
+        io(std::fs::write(
+            report_dir.join(format!("{}.json", def.name)),
+            json,
+        ))?;
+        eprintln!(
+            "  {}: {} generated, {} dropped ({:.0?})",
+            def.name,
+            report.generated,
+            report.dropped.len(),
+            started.elapsed()
+        );
+    }
+
+    finish(&root, &areas, &by_area, total)
+}
+
+/// Feature name of an area.
+fn feature(area: &str) -> String {
+    area.replace('_', "-")
+}
+
+/// dropped.md, coverage.md, mod.rs and the Cargo features, from the reports
+/// and generated files on disk.
+fn finish(
+    root: &Path,
+    areas: &Areas,
+    by_area: &BTreeMap<Option<usize>, Vec<Op>>,
+    total: usize,
+) -> Result<(), String> {
+    let mut dropped = String::from(
+        "# Dropped operations\n\nOperations in the generated areas that progenitor cannot take, with the reason. Generated by `cargo xtask generate`; do not edit.\n",
+    );
+    let mut coverage = String::from(
+        "# Coverage\n\nGenerated by `cargo xtask generate`; do not edit.\n\n| Area | Feature | Operations | Generated | Dropped |\n| --- | --- | ---: | ---: | ---: |\n",
+    );
+    let mut modrs = format!(
+        "{HEADER}\n//! The generated clients, one module per area. Written by `cargo xtask generate`.\n"
+    );
+    let mut features = String::new();
+    let (mut generated, mut pending) = (0usize, 0usize);
+    for (i, def) in areas.area.iter().enumerate() {
+        let ops = by_area.get(&Some(i)).map_or(0, Vec::len);
+        let file = root.join(format!("src/generated/{}.rs", def.name));
+        let report = root.join(format!("spec/report/{}.json", def.name));
+        if !(def.generate && file.exists()) {
+            pending += ops;
+            let _ = writeln!(coverage, "| {} | - | {ops} | not yet | - |", def.name);
+            continue;
+        }
+        let f = feature(&def.name);
+        let _ = writeln!(
+            modrs,
+            "\n#[cfg(feature = \"{f}\")]\n#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]\npub mod {};",
+            def.name
+        );
+        let _ = writeln!(features, "{f} = []");
+        let report: Option<Report> = std::fs::read(&report)
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok());
+        let Some(report) = report else {
+            return Err(format!(
+                "{}: generated, but spec/report/{}.json is missing: regenerate it",
+                def.name, def.name
+            ));
+        };
+        generated += report.generated;
         let _ = writeln!(
             coverage,
-            "| {} | {} | {} | {} |",
+            "| {} | `{f}` | {} | {} | {} |",
             def.name,
-            ops.len(),
-            ok.len(),
-            bad.len()
+            report.operations,
+            report.generated,
+            report.dropped.len()
         );
-        if !bad.is_empty() {
-            bad.sort_by(|a, b| (&a.0.path, &a.0.method).cmp(&(&b.0.path, &b.0.method)));
+        if !report.dropped.is_empty() {
             let _ = writeln!(
                 dropped,
                 "\n## {}\n\n| Operation | Method and path | Reason |\n| --- | --- | --- |",
                 def.name
             );
-            for (op, why) in bad {
-                let why: String = why
-                    .replace('|', "\\|")
-                    .replace('\n', " ")
-                    .chars()
-                    .take(300)
-                    .collect();
+            for d in &report.dropped {
                 let _ = writeln!(
                     dropped,
                     "| `{}` | {} `{}` | {} |",
-                    op.id,
-                    op.method.to_uppercase(),
-                    op.path,
-                    why
+                    d.id,
+                    d.method,
+                    d.path,
+                    d.reason.replace('|', "\\|")
                 );
             }
         }
     }
-    let mut modrs = String::from(
-        "// Copyright 2026 Machani Group\n// SPDX-License-Identifier: Apache-2.0\n\n//! The generated clients, one module per area. Written by `cargo xtask generate`.\n",
-    );
-    for def in areas.area.iter().filter(|a| a.generate) {
-        let feature = def.name.replace('_', "-");
-        let _ = writeln!(
-            modrs,
-            "\n#[cfg(feature = \"{feature}\")]\n#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]\npub mod {};",
-            def.name
-        );
-    }
-    std::fs::write(out_dir.join("mod.rs"), modrs).map_err(|e| e.to_string())?;
-    let unassigned = by_area.remove(&None).map_or(0, |v| v.len());
+    let unassigned = by_area.get(&None).map_or(0, Vec::len);
     pending += unassigned;
-    let _ = writeln!(coverage, "| (no area yet) | {unassigned} | not yet | - |");
+    if unassigned > 0 {
+        let _ = writeln!(coverage, "| (no area) | - | {unassigned} | not yet | - |");
+    }
     let _ = writeln!(
         coverage,
-        "\n**{generated_total} of {total} operations generated**; {pending} are in areas not generated yet.",
+        "\n**{generated} of {total} operations generated**; {pending} are in areas not generated yet."
     );
-    std::fs::write(root.join("spec/dropped.md"), dropped).map_err(|e| e.to_string())?;
-    std::fs::write(root.join("spec/coverage.md"), &coverage).map_err(|e| e.to_string())?;
+    io(std::fs::write(root.join("spec/dropped.md"), dropped))?;
+    io(std::fs::write(root.join("spec/coverage.md"), &coverage))?;
+    io(std::fs::write(root.join("src/generated/mod.rs"), modrs))?;
+
+    // The area features, between the markers in Cargo.toml.
+    let cargo_path = root.join("Cargo.toml");
+    let cargo = io(std::fs::read_to_string(&cargo_path))?;
+    let (begin, end) = (
+        "# BEGIN area features (cargo xtask generate)\n",
+        "# END area features\n",
+    );
+    let (Some(b), Some(e)) = (cargo.find(begin), cargo.find(end)) else {
+        return Err("Cargo.toml has no area feature markers".into());
+    };
+    let cargo = format!("{}{begin}{features}{}", &cargo[..b], &cargo[e..]);
+    io(std::fs::write(cargo_path, cargo))?;
     eprintln!("{coverage}");
     Ok(())
-}
-
-mod regex {
-    pub use ::regex::*;
-    /// Patterns write a path parameter as `{}`: match it literally.
-    pub fn escape_braces(p: &str) -> String {
-        p.replace("{}", r"\{\}")
-    }
 }
 
 /// The spec cut to these operations and every component they reach.
@@ -363,7 +488,19 @@ fn try_generate(spec: &Value) -> Result<String, String> {
     let mut file =
         syn::parse_file(&tokens).map_err(|e| format!("generated code does not parse: {e}"))?;
     syn::visit_mut::VisitMut::visit_file_mut(&mut PlainDocs, &mut file);
-    Ok(line_docs(&prettyplease::unparse(&file)))
+    let code = line_docs(&prettyplease::unparse(&file));
+    let empty: Vec<String> = Regex::new(r"pub enum (\w+) \{\}")
+        .unwrap()
+        .captures_iter(&code)
+        .map(|c| c[1].to_string())
+        .collect();
+    if !empty.is_empty() {
+        return Err(format!(
+            "the schema makes a type with no values (a contradictory allOf): {}",
+            empty.join(", ")
+        ));
+    }
+    Ok(code)
 }
 
 /// `/** ... */` doc blocks as `///` lines, which rustfmt does not re-indent

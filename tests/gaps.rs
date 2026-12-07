@@ -155,3 +155,39 @@ fn methods_exist() {
     let z = zones::Client::new_with_client("http://127.0.0.1:1", http.clone());
     let _ = z.zones_get(None, None, None, None, None, None, None, None, None, None);
 }
+
+/// Workers Builds triggers (feature `workers-builds`).
+#[cfg(feature = "workers-builds")]
+mod workers_builds_triggers {
+    use cloudflare_client::workers_builds;
+
+    #[test]
+    fn triggers_by_script() {
+        let r: workers_builds::types::ListTriggersByScriptResponse =
+            super::fixture("workers_builds_triggers_by_script.json");
+        let v = super::json(&r);
+        assert_eq!(v["result"][0]["trigger_name"], "Deploy production");
+        assert_eq!(v["result"][0]["repo_connection"]["provider_type"], "github");
+        // Builds reports its messages as strings; the envelope reads them.
+        let body = std::fs::read(format!(
+            "{}/tests/fixtures/workers_builds_triggers_by_script.json",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap();
+        let env: cloudflare_client::Envelope<serde_json::Value> =
+            serde_json::from_slice(&body).unwrap();
+        assert_eq!(env.messages[0].message, "Successful request");
+    }
+
+    #[allow(dead_code, clippy::let_underscore_future)]
+    fn method_exists() {
+        let http =
+            cloudflare_client::http_client(&cloudflare_client::Auth::ApiToken("t".into())).unwrap();
+        let c = workers_builds::Client::new_with_client("http://127.0.0.1:1", http);
+        let acc: workers_builds::types::BuildsAccountId =
+            "023e105f4ecef8ad9ca31a8372d0c353".parse().unwrap();
+        let script: workers_builds::types::BuildsExternalScriptId =
+            "2f3c9b1e6d4a4f0e8b7c5a9d1e2f3a4b".parse().unwrap();
+        let _ = c.list_triggers_by_script(&acc, &script);
+    }
+}

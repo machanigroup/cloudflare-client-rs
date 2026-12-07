@@ -6,8 +6,11 @@
 use serde::Deserialize;
 use serde::de::{DeserializeOwned, Deserializer};
 
-/// One error or message in the envelope.
+/// One error or message in the envelope. Some APIs (Workers Builds) send
+/// messages as plain strings: those read as `code` 0 with the string as
+/// `message`.
 #[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+#[serde(from = "ApiErrorRepr")]
 pub struct ApiError {
     /// Cloudflare's error code.
     #[serde(default)]
@@ -15,6 +18,27 @@ pub struct ApiError {
     /// Human-readable text.
     #[serde(default)]
     pub message: String,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum ApiErrorRepr {
+    Text(String),
+    Object {
+        #[serde(default)]
+        code: i64,
+        #[serde(default)]
+        message: String,
+    },
+}
+
+impl From<ApiErrorRepr> for ApiError {
+    fn from(r: ApiErrorRepr) -> Self {
+        match r {
+            ApiErrorRepr::Text(message) => Self { code: 0, message },
+            ApiErrorRepr::Object { code, message } => Self { code, message },
+        }
+    }
 }
 
 impl std::fmt::Display for ApiError {
@@ -147,6 +171,14 @@ mod tests {
         let body = br#"{"success":false,"errors":[{"code":10000,"message":"Authentication error"}],"messages":[],"result":null}"#;
         let err = unwrap::<serde_json::Value>(body).unwrap_err();
         assert_eq!(err, "10000: Authentication error");
+    }
+
+    #[test]
+    fn string_messages() {
+        let env: Envelope<serde_json::Value> =
+            serde_json::from_str(r#"{"success":true,"errors":[],"messages":["ok"],"result":null}"#)
+                .unwrap();
+        assert_eq!(env.messages[0].message, "ok");
     }
 
     #[test]

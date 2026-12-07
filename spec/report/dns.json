@@ -1,0 +1,18 @@
+{
+  "operations": 82,
+  "generated": 80,
+  "dropped": [
+    {
+      "id": "dns-views-for-an-account-list-internal-dns-views",
+      "method": "GET",
+      "path": "/accounts/{account_id}/dns_settings/views",
+      "reason": "type error the value `\"type\"` does not fit the type `14`: variant type not found in enum"
+    },
+    {
+      "id": "dns-records-for-a-zone-import-dns-records",
+      "method": "POST",
+      "path": "/zones/{zone_id}/dns_records/import",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    }
+  ]
+}

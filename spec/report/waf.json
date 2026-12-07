@@ -1,0 +1,36 @@
+{
+  "operations": 100,
+  "generated": 95,
+  "dropped": [
+    {
+      "id": "user-agent-blocking-rules-list-user-agent-blocking-rules",
+      "method": "GET",
+      "path": "/zones/{zone_id}/firewall/ua_rules",
+      "reason": "generator panicked: not yet implemented: invalid (or unexpected) schema: {   \"description\": \"The action to apply to a matched request.\",   \"examples\": [     \"js_challenge\"   ],   \"enum\": [     \"block\",     \"challenge\",     \"js_challenge\",     \"managed_challenge\"   ],   \"maxLength\": 12 }"
+    },
+    {
+      "id": "user-agent-blocking-rules-create-a-user-agent-blocking-rule",
+      "method": "POST",
+      "path": "/zones/{zone_id}/firewall/ua_rules",
+      "reason": "generator panicked: not yet implemented: invalid (or unexpected) schema: {   \"description\": \"The action to apply to a matched request.\",   \"examples\": [     \"js_challenge\"   ],   \"enum\": [     \"block\",     \"challenge\",     \"js_challenge\",     \"managed_challenge\"   ],   \"maxLength\": 12 }"
+    },
+    {
+      "id": "user-agent-blocking-rules-delete-a-user-agent-blocking-rule",
+      "method": "DELETE",
+      "path": "/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}",
+      "reason": "generator panicked: not yet implemented: invalid (or unexpected) schema: {   \"description\": \"The action to apply to a matched request.\",   \"examples\": [     \"js_challenge\"   ],   \"enum\": [     \"block\",     \"challenge\",     \"js_challenge\",     \"managed_challenge\"   ],   \"maxLength\": 12 }"
+    },
+    {
+      "id": "user-agent-blocking-rules-get-a-user-agent-blocking-rule",
+      "method": "GET",
+      "path": "/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}",
+      "reason": "generator panicked: not yet implemented: invalid (or unexpected) schema: {   \"description\": \"The action to apply to a matched request.\",   \"examples\": [     \"js_challenge\"   ],   \"enum\": [     \"block\",     \"challenge\",     \"js_challenge\",     \"managed_challenge\"   ],   \"maxLength\": 12 }"
+    },
+    {
+      "id": "user-agent-blocking-rules-update-a-user-agent-blocking-rule",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}",
+      "reason": "generator panicked: not yet implemented: invalid (or unexpected) schema: {   \"description\": \"The action to apply to a matched request.\",   \"examples\": [     \"js_challenge\"   ],   \"enum\": [     \"block\",     \"challenge\",     \"js_challenge\",     \"managed_challenge\"   ],   \"maxLength\": 12 }"
+    }
+  ]
+}

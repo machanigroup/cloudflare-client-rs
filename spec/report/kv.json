@@ -1,0 +1,12 @@
+{
+  "operations": 14,
+  "generated": 13,
+  "dropped": [
+    {
+      "id": "workers-kv-namespace-write-key-value-pair-with-metadata",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}",
+      "reason": "generator panicked: not yet implemented: more media types than expected for workers-kv-namespace-write-key-value-pair-with-metadata: 2"
+    }
+  ]
+}

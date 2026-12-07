@@ -9,11 +9,22 @@ default:
 fmt:
     cargo fmt --all
 
+# The default areas and Workers Builds, with the tests. Checking every area
+# in one build needs a lot of memory: clippy-areas checks them one by one.
 clippy:
-    cargo clippy --workspace --all-targets --all-features -- -D warnings
+    cargo clippy --workspace --all-targets --features workers-builds -- -D warnings
+
+# Each generated area alone (library only), two jobs at a time.
+clippy-areas:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    for f in $(sed -n '/# BEGIN area features/,/# END area features/s/^\([a-z0-9-]*\) = \[\]$/\1/p' Cargo.toml); do
+      echo "== $f"
+      CARGO_BUILD_JOBS=2 cargo clippy -q --no-default-features --features "$f" -- -D warnings
+    done
 
 test:
-    cargo test --workspace --all-features
+    cargo test --workspace --features workers-builds
 
 deny:
     cargo deny check

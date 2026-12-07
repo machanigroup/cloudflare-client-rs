@@ -1,0 +1,252 @@
+{
+  "operations": 234,
+  "generated": 193,
+  "dropped": [
+    {
+      "id": "getAccountsAccountIdBrandProtectionAlerts",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/alerts",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionAlerts",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/alerts",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionAlertsClear",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/alerts/clear",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionAlertsRefute",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/alerts/refute",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionAlertsVerify",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/alerts/verify",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "deleteAccountsAccountIdBrandProtectionBrands",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/brand-protection/brands",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionBrands",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/brands",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionBrands",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/brands",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "deleteAccountsAccountIdBrandProtectionBrandsPatterns",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/brand-protection/brands/patterns",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionBrandsPatterns",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/brands/patterns",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionBrandsPatterns",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/brands/patterns",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionClear",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/clear",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionDomainInfo",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/domain-info",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionLogoMatches",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/logo-matches",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionLogoMatchesDownload",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/logo-matches/download",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionLogos",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/logos",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionLogos",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/logos",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "deleteAccountsAccountIdBrandProtectionLogosLogoId",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/brand-protection/logos/{logo_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionLogosLogoId",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/logos/{logo_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionMatches",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/matches",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionMatchesDownload",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/matches/download",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "deleteAccountsAccountIdBrandProtectionQueries",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/brand-protection/queries",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionQueries",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/queries",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionQueries",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/queries",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionQueries",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/queries",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionQueriesBulk",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/queries/bulk",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdDismiss",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/queries/{query_id}/matches/{domain_id}/dismiss",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdUndismiss",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/queries/{query_id}/matches/{domain_id}/undismiss",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionRecentSubmissions",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/recent-submissions",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionRefute",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/refute",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionScanLogo",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/scan-logo",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionScanPage",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/scan-page",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionSearch",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/search",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionSubmissionInfo",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/submission-info",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "postAccountsAccountIdBrandProtectionSubmit",
+      "method": "POST",
+      "path": "/accounts/{account_id}/brand-protection/submit",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionTotalQueries",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/total-queries",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionTrackedDomains",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/tracked-domains",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountsAccountIdBrandProtectionUrlInfo",
+      "method": "GET",
+      "path": "/accounts/{account_id}/brand-protection/url-info",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "patchAccountsAccountIdBrandProtectionVerify",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/brand-protection/verify",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "custom-indicator-feeds-update-indicator-feed-data",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "urlscanner-get-scan-screenshot",
+      "method": "GET",
+      "path": "/accounts/{account_id}/urlscanner/scan/{scan_id}/screenshot",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}

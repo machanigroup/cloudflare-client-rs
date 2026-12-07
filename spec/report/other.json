@@ -1,0 +1,12 @@
+{
+  "operations": 25,
+  "generated": 24,
+  "dropped": [
+    {
+      "id": "postInternalSubmit",
+      "method": "POST",
+      "path": "/internal/submit",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}

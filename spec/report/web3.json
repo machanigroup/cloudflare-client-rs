@@ -1,0 +1,54 @@
+{
+  "operations": 12,
+  "generated": 4,
+  "dropped": [
+    {
+      "id": "web3-hostname-create-web3-hostname",
+      "method": "POST",
+      "path": "/zones/{zone_id}/web3/hostnames",
+      "reason": "type error `Web3SingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-web3-hostname-details",
+      "method": "GET",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}",
+      "reason": "type error `Web3SingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-edit-web3-hostname",
+      "method": "PATCH",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}",
+      "reason": "type error `Web3SingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-ipfs-universal-path-gateway-content-list-details",
+      "method": "GET",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list",
+      "reason": "type error `Web3ContentListDetailsResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-update-ipfs-universal-path-gateway-content-list",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list",
+      "reason": "type error `Web3ContentListDetailsResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-create-ipfs-universal-path-gateway-content-list-entry",
+      "method": "POST",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries",
+      "reason": "type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-ipfs-universal-path-gateway-content-list-entry-details",
+      "method": "GET",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}",
+      "reason": "type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "web3-hostname-edit-ipfs-universal-path-gateway-content-list-entry",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}",
+      "reason": "type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    }
+  ]
+}

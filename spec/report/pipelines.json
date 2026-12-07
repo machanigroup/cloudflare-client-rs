@@ -1,0 +1,12 @@
+{
+  "operations": 73,
+  "generated": 72,
+  "dropped": [
+    {
+      "id": "getReady",
+      "method": "GET",
+      "path": "/ready",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}
