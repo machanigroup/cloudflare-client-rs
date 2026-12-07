@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- wiremock tests through the generated clients (`tests/clients.rs`):
+  - every nebulizer gap endpoint
+  - integer pagination parameters
+  - typed API errors
+  - paging through `ResultInfo`
+- `ResultInfo::next` now uses `total_count` with `per_page` when `total_pages` is missing. Before, it kept asking for pages past the end whenever each page was full.
+
 - The large areas radar, magic, gateway and access are generated: 3,363 of 3,976 operations in all. cloudforce_one is not generated, because the generator ran for over 20 minutes on it without finishing.
 - Spec fix: pagination query parameters (`page`, `per_page`, `limit`, `offset` and the like) are integers, so the client sends `page=1`, not `page=1.0`. Every area is regenerated with it.
 

@@ -86,6 +86,8 @@ uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# A local mock server for the tests: no live API calls.
+wiremock = "0.6"
 
 [workspace]
 members = ["xtask"]
