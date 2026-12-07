@@ -66,3 +66,7 @@ pub mod ssl;
 #[cfg(feature = "zone-settings")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod zone_settings;
+
+#[cfg(feature = "cache")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod cache;

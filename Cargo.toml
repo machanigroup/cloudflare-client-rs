@@ -33,6 +33,7 @@ d1 = []
 queues = []
 ssl = []
 zone-settings = []
+cache = []
 # END area features
 
 [dependencies]
