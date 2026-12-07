@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The large areas radar, magic, gateway and access are generated: 3,363 of 3,976 operations in all. cloudforce_one is not generated, because the generator ran for over 20 minutes on it without finishing.
+- Spec fix: pagination query parameters (`page`, `per_page`, `limit`, `offset` and the like) are integers, so the client sends `page=1`, not `page=1.0`. Every area is regenerated with it.
+
 - 40 more areas generated, 2,549 of 3,976 operations in all (see the README's coverage table); the largest five (access, gateway, cloudforce_one, magic, radar) follow.
 - `cargo xtask generate --only <areas> --jobs <n>`: one area at a time, at most two threads by default; per-area reports in `spec/report/`, from which `spec/coverage.md`, `spec/dropped.md`, `src/generated/mod.rs` and the area features in `Cargo.toml` are written.
 - Spec fixes: path parameters are never nullable; components whose names collide as Rust types get a suffix.

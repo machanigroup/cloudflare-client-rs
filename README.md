@@ -7,9 +7,8 @@ BSD-3-Clause), plus hand-written helpers for the response envelope,
 pagination and authentication.
 
 > [!IMPORTANT]
-> Work in progress: 2,549 of 3,976 operations are generated. The five
-> largest areas (access, gateway, cloudforce_one, magic, radar) and GraphQL
-> analytics come in the next releases.
+> 3,363 of 3,976 operations are generated. cloudforce_one (301 operations)
+> is not: the generator does not finish on it (see `spec/areas.toml`).
 
 ## Coverage
 
@@ -40,13 +39,13 @@ Spec: cloudflare/api-schemas commit `4f22ea7c0d279a3b0e4903c04b851d383fc10771`
 | waf | `waf` | 100 | 95 | 5 |
 | api_shield | `api-shield` | 74 | 69 | 5 |
 | load_balancers | `load-balancers` | 78 | 78 | 0 |
-| access | - | 231 | not yet | - |
-| gateway | - | 231 | not yet | - |
+| access | `access` | 231 | 206 | 25 |
+| gateway | `gateway` | 231 | 132 | 99 |
 | devices | `devices` | 152 | 152 | 0 |
 | tunnels | `tunnels` | 49 | 49 | 0 |
 | cloudforce_one | - | 301 | not yet | - |
 | intel | `intel` | 234 | 193 | 41 |
-| magic | - | 197 | not yet | - |
+| magic | `magic` | 197 | 197 | 0 |
 | addressing | `addressing` | 46 | 45 | 1 |
 | ai | `ai` | 138 | 112 | 26 |
 | ai_gateway | `ai-gateway` | 80 | 80 | 0 |
@@ -62,7 +61,7 @@ Spec: cloudflare/api-schemas commit `4f22ea7c0d279a3b0e4903c04b851d383fc10771`
 | alerting | `alerting` | 29 | 29 | 0 |
 | analytics | `analytics` | 32 | 26 | 6 |
 | billing | `billing` | 123 | 106 | 17 |
-| radar | - | 279 | not yet | - |
+| radar | `radar` | 279 | 279 | 0 |
 | spectrum | `spectrum` | 10 | 10 | 0 |
 | waiting_rooms | `waiting-rooms` | 25 | 25 | 0 |
 | page_shield | `page-shield` | 13 | 13 | 0 |
@@ -73,7 +72,7 @@ Spec: cloudflare/api-schemas commit `4f22ea7c0d279a3b0e4903c04b851d383fc10771`
 | web3 | `web3` | 12 | 4 | 8 |
 | other | `other` | 25 | 24 | 1 |
 
-**2549 of 3976 operations generated**; 1239 are in areas not generated yet.
+**3363 of 3976 operations generated**; 301 are in areas not generated yet.
 
 Every operation in a generated area is generated unless progenitor cannot
 take it. Those are listed with the reason in [spec/dropped.md](spec/dropped.md).
