@@ -63,3 +63,13 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | Operation | Method and path | Reason |
 | --- | --- | --- |
 | `put-zones-zone_identifier-zaraz-workflow` | PUT `/zones/{zone_id}/settings/zaraz/workflow` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Reference { reference: "#/components/schemas/zaraz_zaraz-workflow" } |
+
+## waf
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `user-agent-blocking-rules-list-user-agent-blocking-rules` | GET `/zones/{zone_id}/firewall/ua_rules` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-create-a-user-agent-blocking-rule` | POST `/zones/{zone_id}/firewall/ua_rules` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-delete-a-user-agent-blocking-rule` | DELETE `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-get-a-user-agent-blocking-rule` | GET `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+| `user-agent-blocking-rules-update-a-user-agent-blocking-rule` | PUT `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |

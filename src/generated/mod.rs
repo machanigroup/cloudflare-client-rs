@@ -78,3 +78,7 @@ pub mod registrar;
 #[cfg(feature = "email-routing")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod email_routing;
+
+#[cfg(feature = "waf")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod waf;
