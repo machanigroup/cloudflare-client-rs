@@ -2960,8 +2960,8 @@ impl Client {
         zone_id: &'a types::SpectrumConfigZoneIdentifier,
         direction: Option<types::SpectrumApplicationsListSpectrumApplicationsDirection>,
         order: Option<types::SpectrumApplicationsListSpectrumApplicationsOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::SpectrumConfigAppConfigCollection>,
         Error<types::SpectrumConfigApiResponseCommonFailure>,
