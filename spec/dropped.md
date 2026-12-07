@@ -57,3 +57,9 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | Operation | Method and path | Reason |
 | --- | --- | --- |
 | `pages-deployment-create-deployment` | POST `/accounts/{account_id}/pages/projects/{project_name}/deployments` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
+## zone_settings
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `put-zones-zone_identifier-zaraz-workflow` | PUT `/zones/{zone_id}/settings/zaraz/workflow` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Reference { reference: "#/components/schemas/zaraz_zaraz-workflow" } |

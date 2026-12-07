@@ -62,3 +62,7 @@ pub mod queues;
 #[cfg(feature = "ssl")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod ssl;
+
+#[cfg(feature = "zone-settings")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod zone_settings;

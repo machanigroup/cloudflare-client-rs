@@ -1,0 +1,12 @@
+{
+  "operations": 82,
+  "generated": 81,
+  "dropped": [
+    {
+      "id": "put-zones-zone_identifier-zaraz-workflow",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/settings/zaraz/workflow",
+      "reason": "unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Reference { reference: \"#/components/schemas/zaraz_zaraz-workflow\" }"
+    }
+  ]
+}
