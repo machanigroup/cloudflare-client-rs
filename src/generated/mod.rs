@@ -99,6 +99,10 @@ pub mod devices;
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod tunnels;
 
+#[cfg(feature = "intel")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod intel;
+
 #[cfg(feature = "ai")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod ai;

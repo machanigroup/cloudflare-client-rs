@@ -84,6 +84,63 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `token-validation-config-get` | GET `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `token-validation-config-edit` | PATCH `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 
+## intel
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `getAccountsAccountIdBrandProtectionAlerts` | GET `/accounts/{account_id}/brand-protection/alerts` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlerts` | PATCH `/accounts/{account_id}/brand-protection/alerts` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlertsClear` | PATCH `/accounts/{account_id}/brand-protection/alerts/clear` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlertsRefute` | PATCH `/accounts/{account_id}/brand-protection/alerts/refute` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionAlertsVerify` | PATCH `/accounts/{account_id}/brand-protection/alerts/verify` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionBrands` | DELETE `/accounts/{account_id}/brand-protection/brands` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionBrands` | GET `/accounts/{account_id}/brand-protection/brands` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionBrands` | POST `/accounts/{account_id}/brand-protection/brands` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionBrandsPatterns` | DELETE `/accounts/{account_id}/brand-protection/brands/patterns` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionBrandsPatterns` | GET `/accounts/{account_id}/brand-protection/brands/patterns` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionBrandsPatterns` | POST `/accounts/{account_id}/brand-protection/brands/patterns` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionClear` | PATCH `/accounts/{account_id}/brand-protection/clear` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionDomainInfo` | GET `/accounts/{account_id}/brand-protection/domain-info` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogoMatches` | GET `/accounts/{account_id}/brand-protection/logo-matches` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogoMatchesDownload` | GET `/accounts/{account_id}/brand-protection/logo-matches/download` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogos` | GET `/accounts/{account_id}/brand-protection/logos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionLogos` | POST `/accounts/{account_id}/brand-protection/logos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionLogosLogoId` | DELETE `/accounts/{account_id}/brand-protection/logos/{logo_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionLogosLogoId` | GET `/accounts/{account_id}/brand-protection/logos/{logo_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionMatches` | GET `/accounts/{account_id}/brand-protection/matches` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionMatchesDownload` | GET `/accounts/{account_id}/brand-protection/matches/download` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteAccountsAccountIdBrandProtectionQueries` | DELETE `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionQueries` | GET `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionQueries` | PATCH `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueries` | POST `/accounts/{account_id}/brand-protection/queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueriesBulk` | POST `/accounts/{account_id}/brand-protection/queries/bulk` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdDismiss` | POST `/accounts/{account_id}/brand-protection/queries/{query_id}/matches/{domain_id}/dismiss` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdUndismiss` | POST `/accounts/{account_id}/brand-protection/queries/{query_id}/matches/{domain_id}/undismiss` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionRecentSubmissions` | GET `/accounts/{account_id}/brand-protection/recent-submissions` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionRefute` | PATCH `/accounts/{account_id}/brand-protection/refute` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionScanLogo` | POST `/accounts/{account_id}/brand-protection/scan-logo` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionScanPage` | POST `/accounts/{account_id}/brand-protection/scan-page` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionSearch` | POST `/accounts/{account_id}/brand-protection/search` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionSubmissionInfo` | GET `/accounts/{account_id}/brand-protection/submission-info` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `postAccountsAccountIdBrandProtectionSubmit` | POST `/accounts/{account_id}/brand-protection/submit` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionTotalQueries` | GET `/accounts/{account_id}/brand-protection/total-queries` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionTrackedDomains` | GET `/accounts/{account_id}/brand-protection/tracked-domains` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountsAccountIdBrandProtectionUrlInfo` | GET `/accounts/{account_id}/brand-protection/url-info` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `patchAccountsAccountIdBrandProtectionVerify` | PATCH `/accounts/{account_id}/brand-protection/verify` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `custom-indicator-feeds-update-indicator-feed-data` | PUT `/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `sinkhole-config-list-sinkholes` | GET `/accounts/{account_id}/intel/sinkholes` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-create-sinkhole` | POST `/accounts/{account_id}/intel/sinkholes` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-delete-sinkhole` | DELETE `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-get-sinkhole` | GET `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-update-sinkhole` | PUT `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-list-sinkhole-ingresses` | GET `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `urlscanner-get-scan-screenshot` | GET `/accounts/{account_id}/urlscanner/scan/{scan_id}/screenshot` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sinkhole-config-create-ingress` | POST `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-delete-ingress` | DELETE `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-get-ingress` | GET `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `sinkhole-config-update-ingress` | PUT `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+| `generated:get:/account_or_zone/account_or_zone_id/intel/sinkholes/sinkhole_id/ingresses` | GET `/{account_or_zone}/{account_or_zone_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
+
 ## ai
 
 | Operation | Method and path | Reason |
