@@ -1,0 +1,120 @@
+{
+  "operations": 140,
+  "generated": 121,
+  "dropped": [
+    {
+      "id": "listAccountVulnerabilityDiscoveryRepositories",
+      "method": "GET",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/repos",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "createAccountVulnerabilityDiscoveryRepository",
+      "method": "POST",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/repos",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountVulnerabilityDiscoveryRepository",
+      "method": "GET",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountRepositoryVulnerabilityDiscoveryReport",
+      "method": "GET",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/scans/{scan_id}/report",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "createAccountVulnerabilityDiscoveryRepositoryToken",
+      "method": "POST",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/token",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "listAccountVulnerabilityDiscoveryScans",
+      "method": "GET",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/scans",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "createAccountVulnerabilityDiscoveryScan",
+      "method": "POST",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/scans",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountVulnerabilityDiscoveryScan",
+      "method": "GET",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getAccountVulnerabilityDiscoveryConsolidatedReport",
+      "method": "GET",
+      "path": "/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}/report",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "createResourceLibraryApplication",
+      "method": "POST",
+      "path": "/accounts/{account_id}/resource-library/applications",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "deleteResourceLibraryApplication",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/resource-library/applications/{id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "updateResourceLibraryApplication",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/resource-library/applications/{id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "scim-groups-create",
+      "method": "POST",
+      "path": "/accounts/{account_id}/scim/v2/Groups",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json"
+    },
+    {
+      "id": "scim-groups-patch",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/scim/v2/Groups/{group_id}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json"
+    },
+    {
+      "id": "scim-groups-put",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/scim/v2/Groups/{group_id}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json"
+    },
+    {
+      "id": "scim-users-create",
+      "method": "POST",
+      "path": "/accounts/{account_id}/scim/v2/Users",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json"
+    },
+    {
+      "id": "scim-users-patch",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/scim/v2/Users/{user_id}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json"
+    },
+    {
+      "id": "scim-users-put",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/scim/v2/Users/{user_id}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json"
+    },
+    {
+      "id": "Organization_listOrganizations",
+      "method": "GET",
+      "path": "/organizations",
+      "reason": "type error `OrganizationListOrganizationsParentId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    }
+  ]
+}

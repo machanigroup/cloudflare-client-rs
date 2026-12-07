@@ -58,6 +58,7 @@ page-shield = []
 bot-management = []
 rules = []
 custom-pages = []
+iam = []
 web3 = []
 other = []
 # END area features

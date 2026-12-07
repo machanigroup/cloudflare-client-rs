@@ -167,6 +167,30 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | --- | --- | --- |
 | `updateZoneSnippet` | PUT `/zones/{zone_id}/snippets/{snippet_name}` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
 
+## iam
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `listAccountVulnerabilityDiscoveryRepositories` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createAccountVulnerabilityDiscoveryRepository` | POST `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountVulnerabilityDiscoveryRepository` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountRepositoryVulnerabilityDiscoveryReport` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/scans/{scan_id}/report` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createAccountVulnerabilityDiscoveryRepositoryToken` | POST `/accounts/{account_id}/managed-defense/vulnerability-discovery/repos/{repo_id}/token` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `listAccountVulnerabilityDiscoveryScans` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createAccountVulnerabilityDiscoveryScan` | POST `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountVulnerabilityDiscoveryScan` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getAccountVulnerabilityDiscoveryConsolidatedReport` | GET `/accounts/{account_id}/managed-defense/vulnerability-discovery/scans/{scan_id}/report` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `createResourceLibraryApplication` | POST `/accounts/{account_id}/resource-library/applications` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `deleteResourceLibraryApplication` | DELETE `/accounts/{account_id}/resource-library/applications/{id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `updateResourceLibraryApplication` | PATCH `/accounts/{account_id}/resource-library/applications/{id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `scim-groups-create` | POST `/accounts/{account_id}/scim/v2/Groups` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-groups-patch` | PATCH `/accounts/{account_id}/scim/v2/Groups/{group_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-groups-put` | PUT `/accounts/{account_id}/scim/v2/Groups/{group_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-users-create` | POST `/accounts/{account_id}/scim/v2/Users` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-users-patch` | PATCH `/accounts/{account_id}/scim/v2/Users/{user_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `scim-users-put` | PUT `/accounts/{account_id}/scim/v2/Users/{user_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/scim+json |
+| `Organization_listOrganizations` | GET `/organizations` | type error `OrganizationListOrganizationsParentId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+
 ## web3
 
 | Operation | Method and path | Reason |
