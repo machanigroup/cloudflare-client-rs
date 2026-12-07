@@ -3601,8 +3601,8 @@ impl Client {
         direction: Option<types::AccountsTurnstileWidgetsListDirection>,
         filter: Option<&'a str>,
         order: Option<types::AccountsTurnstileWidgetsListOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::AccountsTurnstileWidgetsListResponse>,
         Error<types::TurnstileApiResponseCommonFailure>,
