@@ -110,3 +110,7 @@ pub mod realtime;
 #[cfg(feature = "images")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod images;
+
+#[cfg(feature = "workflows")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod workflows;

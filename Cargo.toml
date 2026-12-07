@@ -44,6 +44,7 @@ ai-gateway = []
 email-security = []
 realtime = []
 images = []
+workflows = []
 # END area features
 
 [dependencies]
