@@ -162,3 +162,7 @@ pub mod custom_pages;
 #[cfg(feature = "web3")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod web3;
+
+#[cfg(feature = "other")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod other;

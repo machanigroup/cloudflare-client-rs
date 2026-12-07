@@ -57,6 +57,7 @@ bot-management = []
 rules = []
 custom-pages = []
 web3 = []
+other = []
 # END area features
 
 [dependencies]

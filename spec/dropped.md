@@ -148,3 +148,9 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `web3-hostname-create-ipfs-universal-path-gateway-content-list-entry` | POST `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries` | type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `web3-hostname-ipfs-universal-path-gateway-content-list-entry-details` | GET `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}` | type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `web3-hostname-edit-ipfs-universal-path-gateway-content-list-entry` | PUT `/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}` | type error `Web3ContentListEntrySingleResponseResultInfo` flattens the property `subtype_1`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+
+## other
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `postInternalSubmit` | POST `/internal/submit` | generator panicked: assertion failed: response_types.len() <= 1 |
