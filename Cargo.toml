@@ -50,6 +50,7 @@ containers = []
 secrets-store = []
 alerting = []
 analytics = []
+spectrum = []
 # END area features
 
 [dependencies]

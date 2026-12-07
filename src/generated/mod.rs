@@ -134,3 +134,7 @@ pub mod alerting;
 #[cfg(feature = "analytics")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod analytics;
+
+#[cfg(feature = "spectrum")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod spectrum;
