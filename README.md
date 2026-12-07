@@ -111,6 +111,40 @@ There are no live API calls.
 | DNS records, including CAA, HTTPS and SVCB | `dns::Client::dns_records_for_a_zone_list_dns_records` | one record type with `type` as a string and typed `data`, so new record types still read |
 
 
+## GraphQL analytics
+
+Cloudflare's analytics are a GraphQL API, not part of the OpenAPI spec. The
+`graphql-analytics` feature adds a small hand-written module,
+`cloudflare_client::graphql`, with three typed queries:
+
+| Method | Dataset | Rows |
+| --- | --- | --- |
+| `Analytics::workers_daily` | `workersInvocationsAdaptive` | requests, errors and subrequests per `scriptName` per day |
+| `Analytics::r2_operations` | `r2OperationsAdaptiveGroups` | requests per bucket, `actionType` and day |
+| `Analytics::r2_storage` | `r2StorageAdaptiveGroups` | objects, uploads, payload and metadata bytes per bucket and day (the day's maximum) |
+
+Each query filters by account and a `[since, until)` datetime range, and
+returns up to 10,000 rows. The module also has helpers for the free tiers:
+
+- `daily_requests` sums all scripts per UTC day, for comparing against
+  `WORKERS_FREE_DAILY_REQUESTS` (100,000 a day, reset at 00:00 UTC).
+- `r2_class` and `r2_operations_by_class` sort R2 actions into Class A,
+  Class B and free operations, for comparing against
+  `R2_FREE_CLASS_A_PER_MONTH` and `R2_FREE_CLASS_B_PER_MONTH`.
+- `r2_latest_storage_bytes` sums the latest day's bytes, for comparing
+  against `R2_FREE_STORAGE_BYTES`.
+- `last_days` and `month_to_date` build UTC windows.
+
+The token needs the Account Analytics read permission. The queries are tested
+against a local mock server with recorded example responses
+(`tests/graphql.rs`), not against the live API.
+
+> [!NOTE]
+> The free-tier numbers are constants in the crate (Workers Free: 100,000
+> requests a day; R2: 10 GB-month, 1 million Class A and 10 million Class B
+> operations a month). Check them against Cloudflare's pricing pages when it
+> matters.
+
 ## Install
 
 As a git dependency, pinned to a tag (not published to crates.io):

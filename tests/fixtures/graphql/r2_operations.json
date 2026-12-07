@@ -1,0 +1,63 @@
+{
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "r2OperationsAdaptiveGroups": [
+            {
+              "sum": {
+                "requests": 1200
+              },
+              "dimensions": {
+                "date": "2026-03-14",
+                "bucketName": "example-media",
+                "actionType": "PutObject"
+              }
+            },
+            {
+              "sum": {
+                "requests": 48000
+              },
+              "dimensions": {
+                "date": "2026-03-14",
+                "bucketName": "example-media",
+                "actionType": "GetObject"
+              }
+            },
+            {
+              "sum": {
+                "requests": 30
+              },
+              "dimensions": {
+                "date": "2026-03-14",
+                "bucketName": "example-media",
+                "actionType": "DeleteObject"
+              }
+            },
+            {
+              "sum": {
+                "requests": 350
+              },
+              "dimensions": {
+                "date": "2026-03-15",
+                "bucketName": "example-backups",
+                "actionType": "ListObjects"
+              }
+            },
+            {
+              "sum": {
+                "requests": 2
+              },
+              "dimensions": {
+                "date": "2026-03-15",
+                "bucketName": "example-backups",
+                "actionType": "HeadBucket"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}

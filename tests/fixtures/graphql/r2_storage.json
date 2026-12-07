@@ -1,0 +1,49 @@
+{
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "r2StorageAdaptiveGroups": [
+            {
+              "max": {
+                "objectCount": 1500,
+                "uploadCount": 0,
+                "payloadSize": 2000000000,
+                "metadataSize": 150000
+              },
+              "dimensions": {
+                "date": "2026-03-14",
+                "bucketName": "example-media"
+              }
+            },
+            {
+              "max": {
+                "objectCount": 1510,
+                "uploadCount": 1,
+                "payloadSize": 2100000000,
+                "metadataSize": 151000
+              },
+              "dimensions": {
+                "date": "2026-03-15",
+                "bucketName": "example-media"
+              }
+            },
+            {
+              "max": {
+                "objectCount": 40,
+                "uploadCount": 0,
+                "payloadSize": 900000000,
+                "metadataSize": 4000
+              },
+              "dimensions": {
+                "date": "2026-03-15",
+                "bucketName": "example-backups"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}
