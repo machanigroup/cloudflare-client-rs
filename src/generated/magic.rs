@@ -17946,7 +17946,7 @@ impl Client {
         cursor: Option<&'a str>,
         from: f64,
         k: Option<&'a str>,
-        limit: Option<f64>,
+        limit: Option<i64>,
         to: f64,
     ) -> Result<
         ResponseValue<types::MconnTelemetryCustomerEventsListSuccess>,
@@ -18148,7 +18148,7 @@ impl Client {
         connector_id: &'a str,
         cursor: Option<&'a str>,
         from: f64,
-        limit: Option<f64>,
+        limit: Option<i64>,
         to: f64,
     ) -> Result<
         ResponseValue<types::MconnTelemetryCustomerSnapshotsListSuccess>,
