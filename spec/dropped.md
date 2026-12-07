@@ -100,3 +100,15 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `get_one_recording` | GET `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
 | `pause_resume_stop_recording` | PUT `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
 | `getAllWebhooks` | GET `/accounts/{account_id}/realtime/kit/{app_id}/webhooks` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {         "default": Item(             Example {                 summary: None,                 description: None,                 value: Some(                      |
+
+## images
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `cloudflare-images-list-images` | GET `/accounts/{account_id}/images/v1` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-upload-an-image-via-url` | POST `/accounts/{account_id}/images/v1` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `cloudflare-images-image-details` | GET `/accounts/{account_id}/images/v1/{image_id}` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-update-image` | PATCH `/accounts/{account_id}/images/v1/{image_id}` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-base-image` | GET `/accounts/{account_id}/images/v1/{image_id}/blob` | type error `CloudflareImagesBaseImageResponse` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-list-images-v2` | GET `/accounts/{account_id}/images/v2` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `cloudflare-images-create-authenticated-direct-upload-url-v-2` | POST `/accounts/{account_id}/images/v2/direct_upload` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |

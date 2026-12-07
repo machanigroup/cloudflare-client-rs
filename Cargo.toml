@@ -43,6 +43,7 @@ tunnels = []
 ai-gateway = []
 email-security = []
 realtime = []
+images = []
 # END area features
 
 [dependencies]

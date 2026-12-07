@@ -106,3 +106,7 @@ pub mod email_security;
 #[cfg(feature = "realtime")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod realtime;
+
+#[cfg(feature = "images")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod images;
