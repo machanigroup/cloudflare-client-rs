@@ -129,3 +129,9 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `sql-api-query-get` | GET `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
 | `sql-api-query-post` | POST `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
 | `sql-api-introspection` | GET `/analytics/sql/introspection` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## rules
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `updateZoneSnippet` | PUT `/zones/{zone_id}/snippets/{snippet_name}` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |

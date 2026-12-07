@@ -54,6 +54,7 @@ spectrum = []
 waiting-rooms = []
 page-shield = []
 bot-management = []
+rules = []
 # END area features
 
 [dependencies]
