@@ -5738,9 +5738,9 @@ pub mod types {
         ///Whether the API call was successful.
         pub success: bool,
     }
-    ///`TlsCertificatesAndHostnamesCustomhostname`
+    ///`TlsCertificatesAndHostnamesCustomhostname2`
     #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
-    pub struct TlsCertificatesAndHostnamesCustomhostname {
+    pub struct TlsCertificatesAndHostnamesCustomhostname2 {
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub created_at: ::std::option::Option<TlsCertificatesAndHostnamesCreatedAt>,
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
