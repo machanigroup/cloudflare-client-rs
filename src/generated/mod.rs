@@ -142,3 +142,7 @@ pub mod spectrum;
 #[cfg(feature = "waiting-rooms")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod waiting_rooms;
+
+#[cfg(feature = "page-shield")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod page_shield;

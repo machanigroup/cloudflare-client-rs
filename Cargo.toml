@@ -52,6 +52,7 @@ alerting = []
 analytics = []
 spectrum = []
 waiting-rooms = []
+page-shield = []
 # END area features
 
 [dependencies]
