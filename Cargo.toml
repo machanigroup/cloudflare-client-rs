@@ -53,6 +53,7 @@ analytics = []
 spectrum = []
 waiting-rooms = []
 page-shield = []
+bot-management = []
 # END area features
 
 [dependencies]

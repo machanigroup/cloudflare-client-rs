@@ -146,3 +146,7 @@ pub mod waiting_rooms;
 #[cfg(feature = "page-shield")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod page_shield;
+
+#[cfg(feature = "bot-management")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod bot_management;
