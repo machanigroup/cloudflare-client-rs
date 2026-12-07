@@ -58,3 +58,7 @@ pub mod d1;
 #[cfg(feature = "queues")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod queues;
+
+#[cfg(feature = "ssl")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod ssl;
