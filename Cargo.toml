@@ -47,6 +47,7 @@ images = []
 workflows = []
 pipelines = []
 containers = []
+secrets-store = []
 # END area features
 
 [dependencies]

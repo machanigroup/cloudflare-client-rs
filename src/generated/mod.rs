@@ -122,3 +122,7 @@ pub mod pipelines;
 #[cfg(feature = "containers")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod containers;
+
+#[cfg(feature = "secrets-store")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod secrets_store;
