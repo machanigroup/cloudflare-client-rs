@@ -30,6 +30,7 @@ hyperdrive = []
 rulesets = []
 pages = []
 d1 = []
+queues = []
 # END area features
 
 [dependencies]
