@@ -91,6 +91,10 @@ pub mod api_shield;
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod load_balancers;
 
+#[cfg(feature = "gateway")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod gateway;
+
 #[cfg(feature = "devices")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod devices;

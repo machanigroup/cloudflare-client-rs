@@ -1,0 +1,600 @@
+{
+  "operations": 231,
+  "generated": 132,
+  "dropped": [
+    {
+      "id": "ListAssetSchemas",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/asset_schemas",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetAssetSchema",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/asset_schemas/{asset_class}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateContentExport",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/content/export",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListExportJobs",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/exports",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetExportJob",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/exports/{id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListFindingTypes",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateFindingType",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ValidateFindingType",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types/validate",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "DeleteFindingType",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetFindingType",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "UpdateFindingType",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetRemediationTypesForFindingType",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}/remediation_types",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListFindings",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/findings",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateFindingExportCSV",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/export",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "IgnoreFinding",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/ignore",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "UnIgnoreFinding",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/unignore",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetFinding",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListFindingInstances",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ArchiveFindingInstance",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances/archive",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "UnarchiveFindingInstance",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances/unarchive",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetFindingInstance",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances/{instance_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ResetFindingSeverity",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}/reset_finding_severity",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ChangeFindingSeverity",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{finding_id}/tune_finding_severity",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateFindingInstancesExportCSV",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/findings/{storage_namespace_id}/instances/export",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListPolicies",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/policies",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreatePolicy",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/policies",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "DeletePolicy",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/data-security/posture/policies/{policy_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetPolicyByID",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/policies/{policy_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "UpdatePolicy",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/data-security/posture/policies/{policy_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListPolicyLogEntries",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/policy_logs",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListRemediationJobs",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/remediations/jobs",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateRemediationJobs",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/remediations/jobs",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateRemediationJobsExportCSV",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/remediations/jobs/export",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "ListWebhooks",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateWebhook",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "EvaluateNewWebhook",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks/evaluate",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "CreateWebhookJobs",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks/jobs",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "DeleteWebhook",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "GetWebhookConfigByID",
+      "method": "GET",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "UpdateWebhook",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "EvaluateExistingWebhook",
+      "method": "POST",
+      "path": "/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}/evaluate",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "dlp-document-fingerprints-upload",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "zero-trust-accounts-get-zero-trust-account-information",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-create-zero-trust-account",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-application-and-application-type-mappings-list-application-and-application-type-mappings",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/app_types",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-applications-review-status-list",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/apps/review_status",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-applications-review-status-update",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/apps/review_status",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-get-audit-ssh-settings",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/audit_ssh_settings",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-update-audit-ssh-settings",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/audit_ssh_settings",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-rotate-ssh-account-seed",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/audit_ssh_settings/rotate_seed",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-categories-list-categories",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/categories",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-certificates-list-zero-trust-certificates",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/certificates",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-certificates-create-zero-trust-certificate",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/certificates",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-certificates-delete-zero-trust-certificate",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/gateway/certificates/{certificate_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-certificates-zero-trust-certificate-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/certificates/{certificate_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-certificates-activate-zero-trust-certificate",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/certificates/{certificate_id}/activate",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-certificates-deactivate-zero-trust-certificate",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/certificates/{certificate_id}/deactivate",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-get-zero-trust-account-configuration",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/configuration",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-patch-zero-trust-account-configuration",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/gateway/configuration",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-update-zero-trust-account-configuration.",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/configuration",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-get-zero-trust-certificate-configuration",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/configuration/custom_certificate",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-dns-destination-ips-list-dns-destination-ips",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/dns_destination_ips",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-get-egress-cidr-pairs",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/egress_cidr_pairs",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-list-zero-trust-lists",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/lists",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-create-zero-trust-list",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/lists",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-create-zero-trust-list-from-csv",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/lists/upload",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "zero-trust-lists-delete-zero-trust-list",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/gateway/lists/{list_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-zero-trust-list-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/lists/{list_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-patch-zero-trust-list",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/gateway/lists/{list_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-update-zero-trust-list",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/lists/{list_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-lists-zero-trust-list-items",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/lists/{list_id}/items",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-locations-list-zero-trust-gateway-locations",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/locations",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-locations-create-zero-trust-gateway-location",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/locations",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-locations-delete-zero-trust-gateway-location",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/gateway/locations/{location_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-locations-zero-trust-gateway-location-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/locations/{location_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-locations-update-zero-trust-gateway-location",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/locations/{location_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-get-logging-settings-for-the-zero-trust-account",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/logging",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-accounts-update-logging-settings-for-the-zero-trust-account",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/logging",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-operations-list-zero-trust-gateway-operations",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/operations",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-operations-zero-trust-gateway-operation-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/operations/{operation_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-pacfiles-list",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/pacfiles",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-pacfiles-create-pacfile",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/pacfiles",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-pacfiles-delete",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/gateway/pacfiles/{pacfile_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-pacfiles-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/pacfiles/{pacfile_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-pacfiles-update",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/pacfiles/{pacfile_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-proxy-endpoints-list-proxy-endpoints",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/proxy_endpoints",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-proxy-endpoints-create-proxy-endpoint",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/proxy_endpoints",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-proxy-endpoints-delete-proxy-endpoint",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-proxy-endpoints-proxy-endpoint-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-proxy-endpoints-update-proxy-endpoint",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-list-zero-trust-gateway-rules",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/rules",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-patch-multiple-zero-trust-gateway-rules",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/gateway/rules",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-create-zero-trust-gateway-rule",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/rules",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-list-zero-trust-gateway-rules-tenant",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/rules/tenant",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-delete-zero-trust-gateway-rule",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/gateway/rules/{rule_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-zero-trust-gateway-rule-details",
+      "method": "GET",
+      "path": "/accounts/{account_id}/gateway/rules/{rule_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-patch-zero-trust-gateway-rule",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/gateway/rules/{rule_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-update-zero-trust-gateway-rule",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/gateway/rules/{rule_id}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    },
+    {
+      "id": "zero-trust-gateway-rules-reset-expiration-zero-trust-gateway-rule",
+      "method": "POST",
+      "path": "/accounts/{account_id}/gateway/rules/{rule_id}/reset_expiration",
+      "reason": "the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors"
+    }
+  ]
+}

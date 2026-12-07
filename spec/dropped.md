@@ -84,6 +84,110 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `token-validation-config-get` | GET `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `token-validation-config-edit` | PATCH `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 
+## gateway
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `ListAssetSchemas` | GET `/accounts/{account_id}/data-security/posture/asset_schemas` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetAssetSchema` | GET `/accounts/{account_id}/data-security/posture/asset_schemas/{asset_class}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateContentExport` | POST `/accounts/{account_id}/data-security/posture/content/export` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListExportJobs` | GET `/accounts/{account_id}/data-security/posture/exports` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetExportJob` | GET `/accounts/{account_id}/data-security/posture/exports/{id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListFindingTypes` | GET `/accounts/{account_id}/data-security/posture/finding_types` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateFindingType` | POST `/accounts/{account_id}/data-security/posture/finding_types` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ValidateFindingType` | POST `/accounts/{account_id}/data-security/posture/finding_types/validate` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `DeleteFindingType` | DELETE `/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetFindingType` | GET `/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `UpdateFindingType` | PUT `/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetRemediationTypesForFindingType` | GET `/accounts/{account_id}/data-security/posture/finding_types/{finding_type_id}/remediation_types` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListFindings` | GET `/accounts/{account_id}/data-security/posture/findings` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateFindingExportCSV` | POST `/accounts/{account_id}/data-security/posture/findings/export` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `IgnoreFinding` | POST `/accounts/{account_id}/data-security/posture/findings/ignore` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `UnIgnoreFinding` | POST `/accounts/{account_id}/data-security/posture/findings/unignore` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetFinding` | GET `/accounts/{account_id}/data-security/posture/findings/{finding_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListFindingInstances` | GET `/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ArchiveFindingInstance` | POST `/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances/archive` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `UnarchiveFindingInstance` | POST `/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances/unarchive` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetFindingInstance` | GET `/accounts/{account_id}/data-security/posture/findings/{finding_id}/instances/{instance_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ResetFindingSeverity` | POST `/accounts/{account_id}/data-security/posture/findings/{finding_id}/reset_finding_severity` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ChangeFindingSeverity` | POST `/accounts/{account_id}/data-security/posture/findings/{finding_id}/tune_finding_severity` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateFindingInstancesExportCSV` | POST `/accounts/{account_id}/data-security/posture/findings/{storage_namespace_id}/instances/export` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListPolicies` | GET `/accounts/{account_id}/data-security/posture/policies` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreatePolicy` | POST `/accounts/{account_id}/data-security/posture/policies` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `DeletePolicy` | DELETE `/accounts/{account_id}/data-security/posture/policies/{policy_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetPolicyByID` | GET `/accounts/{account_id}/data-security/posture/policies/{policy_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `UpdatePolicy` | PUT `/accounts/{account_id}/data-security/posture/policies/{policy_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListPolicyLogEntries` | GET `/accounts/{account_id}/data-security/posture/policy_logs` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListRemediationJobs` | GET `/accounts/{account_id}/data-security/posture/remediations/jobs` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateRemediationJobs` | POST `/accounts/{account_id}/data-security/posture/remediations/jobs` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateRemediationJobsExportCSV` | POST `/accounts/{account_id}/data-security/posture/remediations/jobs/export` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `ListWebhooks` | GET `/accounts/{account_id}/data-security/posture/webhooks` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateWebhook` | POST `/accounts/{account_id}/data-security/posture/webhooks` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `EvaluateNewWebhook` | POST `/accounts/{account_id}/data-security/posture/webhooks/evaluate` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `CreateWebhookJobs` | POST `/accounts/{account_id}/data-security/posture/webhooks/jobs` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `DeleteWebhook` | DELETE `/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `GetWebhookConfigByID` | GET `/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `UpdateWebhook` | PUT `/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `EvaluateExistingWebhook` | POST `/accounts/{account_id}/data-security/posture/webhooks/{webhook_id}/evaluate` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `dlp-document-fingerprints-upload` | PUT `/accounts/{account_id}/dlp/document_fingerprints/{document_fingerprint_id}` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `zero-trust-accounts-get-zero-trust-account-information` | GET `/accounts/{account_id}/gateway` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-create-zero-trust-account` | POST `/accounts/{account_id}/gateway` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-application-and-application-type-mappings-list-application-and-application-type-mappings` | GET `/accounts/{account_id}/gateway/app_types` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-applications-review-status-list` | GET `/accounts/{account_id}/gateway/apps/review_status` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-applications-review-status-update` | PUT `/accounts/{account_id}/gateway/apps/review_status` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-get-audit-ssh-settings` | GET `/accounts/{account_id}/gateway/audit_ssh_settings` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-update-audit-ssh-settings` | PUT `/accounts/{account_id}/gateway/audit_ssh_settings` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-rotate-ssh-account-seed` | POST `/accounts/{account_id}/gateway/audit_ssh_settings/rotate_seed` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-categories-list-categories` | GET `/accounts/{account_id}/gateway/categories` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-certificates-list-zero-trust-certificates` | GET `/accounts/{account_id}/gateway/certificates` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-certificates-create-zero-trust-certificate` | POST `/accounts/{account_id}/gateway/certificates` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-certificates-delete-zero-trust-certificate` | DELETE `/accounts/{account_id}/gateway/certificates/{certificate_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-certificates-zero-trust-certificate-details` | GET `/accounts/{account_id}/gateway/certificates/{certificate_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-certificates-activate-zero-trust-certificate` | POST `/accounts/{account_id}/gateway/certificates/{certificate_id}/activate` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-certificates-deactivate-zero-trust-certificate` | POST `/accounts/{account_id}/gateway/certificates/{certificate_id}/deactivate` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-get-zero-trust-account-configuration` | GET `/accounts/{account_id}/gateway/configuration` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-patch-zero-trust-account-configuration` | PATCH `/accounts/{account_id}/gateway/configuration` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-update-zero-trust-account-configuration.` | PUT `/accounts/{account_id}/gateway/configuration` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-get-zero-trust-certificate-configuration` | GET `/accounts/{account_id}/gateway/configuration/custom_certificate` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-dns-destination-ips-list-dns-destination-ips` | GET `/accounts/{account_id}/gateway/dns_destination_ips` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-get-egress-cidr-pairs` | GET `/accounts/{account_id}/gateway/egress_cidr_pairs` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-list-zero-trust-lists` | GET `/accounts/{account_id}/gateway/lists` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-create-zero-trust-list` | POST `/accounts/{account_id}/gateway/lists` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-create-zero-trust-list-from-csv` | POST `/accounts/{account_id}/gateway/lists/upload` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `zero-trust-lists-delete-zero-trust-list` | DELETE `/accounts/{account_id}/gateway/lists/{list_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-zero-trust-list-details` | GET `/accounts/{account_id}/gateway/lists/{list_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-patch-zero-trust-list` | PATCH `/accounts/{account_id}/gateway/lists/{list_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-update-zero-trust-list` | PUT `/accounts/{account_id}/gateway/lists/{list_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-lists-zero-trust-list-items` | GET `/accounts/{account_id}/gateway/lists/{list_id}/items` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-locations-list-zero-trust-gateway-locations` | GET `/accounts/{account_id}/gateway/locations` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-locations-create-zero-trust-gateway-location` | POST `/accounts/{account_id}/gateway/locations` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-locations-delete-zero-trust-gateway-location` | DELETE `/accounts/{account_id}/gateway/locations/{location_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-locations-zero-trust-gateway-location-details` | GET `/accounts/{account_id}/gateway/locations/{location_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-locations-update-zero-trust-gateway-location` | PUT `/accounts/{account_id}/gateway/locations/{location_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-get-logging-settings-for-the-zero-trust-account` | GET `/accounts/{account_id}/gateway/logging` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-accounts-update-logging-settings-for-the-zero-trust-account` | PUT `/accounts/{account_id}/gateway/logging` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-operations-list-zero-trust-gateway-operations` | GET `/accounts/{account_id}/gateway/operations` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-operations-zero-trust-gateway-operation-details` | GET `/accounts/{account_id}/gateway/operations/{operation_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-pacfiles-list` | GET `/accounts/{account_id}/gateway/pacfiles` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-pacfiles-create-pacfile` | POST `/accounts/{account_id}/gateway/pacfiles` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-pacfiles-delete` | DELETE `/accounts/{account_id}/gateway/pacfiles/{pacfile_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-pacfiles-details` | GET `/accounts/{account_id}/gateway/pacfiles/{pacfile_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-pacfiles-update` | PUT `/accounts/{account_id}/gateway/pacfiles/{pacfile_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-proxy-endpoints-list-proxy-endpoints` | GET `/accounts/{account_id}/gateway/proxy_endpoints` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-proxy-endpoints-create-proxy-endpoint` | POST `/accounts/{account_id}/gateway/proxy_endpoints` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-proxy-endpoints-delete-proxy-endpoint` | DELETE `/accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-proxy-endpoints-proxy-endpoint-details` | GET `/accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-proxy-endpoints-update-proxy-endpoint` | PATCH `/accounts/{account_id}/gateway/proxy_endpoints/{proxy_endpoint_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-list-zero-trust-gateway-rules` | GET `/accounts/{account_id}/gateway/rules` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-patch-multiple-zero-trust-gateway-rules` | PATCH `/accounts/{account_id}/gateway/rules` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-create-zero-trust-gateway-rule` | POST `/accounts/{account_id}/gateway/rules` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-list-zero-trust-gateway-rules-tenant` | GET `/accounts/{account_id}/gateway/rules/tenant` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-delete-zero-trust-gateway-rule` | DELETE `/accounts/{account_id}/gateway/rules/{rule_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-zero-trust-gateway-rule-details` | GET `/accounts/{account_id}/gateway/rules/{rule_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-patch-zero-trust-gateway-rule` | PATCH `/accounts/{account_id}/gateway/rules/{rule_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-update-zero-trust-gateway-rule` | PUT `/accounts/{account_id}/gateway/rules/{rule_id}` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+| `zero-trust-gateway-rules-reset-expiration-zero-trust-gateway-rule` | POST `/accounts/{account_id}/gateway/rules/{rule_id}/reset_expiration` | the schema makes a type with no values (a contradictory allOf): ZeroTrustGatewayApiResponseCommonFailureErrors |
+
 ## intel
 
 | Operation | Method and path | Reason |
