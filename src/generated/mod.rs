@@ -123,6 +123,10 @@ pub mod email_security;
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod realtime;
 
+#[cfg(feature = "stream")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod stream;
+
 #[cfg(feature = "images")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod images;

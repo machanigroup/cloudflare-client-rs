@@ -195,6 +195,18 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `pause_resume_stop_recording` | PUT `/accounts/{account_id}/realtime/kit/{app_id}/recordings/{recording_id}` | the schema makes a type with no values (a contradictory allOf): StorageConfigVariant1, StorageConfigVariant2, StorageConfigVariant3 |
 | `getAllWebhooks` | GET `/accounts/{account_id}/realtime/kit/{app_id}/webhooks` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {         "default": Item(             Example {                 summary: None,                 description: None,                 value: Some(                      |
 
+## stream
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `stream-live-inputs-delete-a-live-input` | DELETE `/accounts/{account_id}/stream/live_inputs/{live_input_identifier}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `stream-live-inputs-delete-an-output` | DELETE `/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs/{output_identifier}` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, } |
+| `stream-webhook-view-webhooks` | GET `/accounts/{account_id}/stream/webhook` | type error in `StreamWebhookResponseSingleResult`, the Rust name `notification_url` is used by more than one property |
+| `stream-webhook-create-webhooks` | PUT `/accounts/{account_id}/stream/webhook` | type error in `StreamWebhookResponseSingleResult`, the Rust name `notification_url` is used by more than one property |
+| `stream-subtitles/-captions-upload-captions-or-subtitles` | PUT `/accounts/{account_id}/stream/{identifier}/captions/{language}` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `getLive` | GET `/live` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `getSignedUrl` | GET `/signed-url` | generator panicked: assertion failed: response_types.len() <= 1 |
+
 ## images
 
 | Operation | Method and path | Reason |

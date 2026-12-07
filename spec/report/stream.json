@@ -1,0 +1,48 @@
+{
+  "operations": 56,
+  "generated": 49,
+  "dropped": [
+    {
+      "id": "stream-live-inputs-delete-a-live-input",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/stream/live_inputs/{live_input_identifier}",
+      "reason": "generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, }"
+    },
+    {
+      "id": "stream-live-inputs-delete-an-output",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/stream/live_inputs/{live_input_identifier}/outputs/{output_identifier}",
+      "reason": "generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: None,     examples: {},     encoding: {},     extensions: {}, }"
+    },
+    {
+      "id": "stream-webhook-view-webhooks",
+      "method": "GET",
+      "path": "/accounts/{account_id}/stream/webhook",
+      "reason": "type error in `StreamWebhookResponseSingleResult`, the Rust name `notification_url` is used by more than one property"
+    },
+    {
+      "id": "stream-webhook-create-webhooks",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/stream/webhook",
+      "reason": "type error in `StreamWebhookResponseSingleResult`, the Rust name `notification_url` is used by more than one property"
+    },
+    {
+      "id": "stream-subtitles/-captions-upload-captions-or-subtitles",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/stream/{identifier}/captions/{language}",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "getLive",
+      "method": "GET",
+      "path": "/live",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getSignedUrl",
+      "method": "GET",
+      "path": "/signed-url",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}
