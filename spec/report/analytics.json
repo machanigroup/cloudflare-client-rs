@@ -1,0 +1,42 @@
+{
+  "operations": 32,
+  "generated": 26,
+  "dropped": [
+    {
+      "id": "sql-api-query-get-account-scoped",
+      "method": "GET",
+      "path": "/accounts/{account_id}/analytics/sql",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "sql-api-query-post-account-scoped",
+      "method": "POST",
+      "path": "/accounts/{account_id}/analytics/sql",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "sql-api-introspection-account-scoped",
+      "method": "GET",
+      "path": "/accounts/{account_id}/analytics/sql/introspection",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "sql-api-query-get",
+      "method": "GET",
+      "path": "/analytics/sql",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "sql-api-query-post",
+      "method": "POST",
+      "path": "/analytics/sql",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "sql-api-introspection",
+      "method": "GET",
+      "path": "/analytics/sql/introspection",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}

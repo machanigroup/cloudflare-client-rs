@@ -118,3 +118,14 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | Operation | Method and path | Reason |
 | --- | --- | --- |
 | `getReady` | GET `/ready` | generator panicked: assertion failed: response_types.len() <= 1 |
+
+## analytics
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `sql-api-query-get-account-scoped` | GET `/accounts/{account_id}/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-query-post-account-scoped` | POST `/accounts/{account_id}/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-introspection-account-scoped` | GET `/accounts/{account_id}/analytics/sql/introspection` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-query-get` | GET `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-query-post` | POST `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `sql-api-introspection` | GET `/analytics/sql/introspection` | generator panicked: assertion failed: response_types.len() <= 1 |

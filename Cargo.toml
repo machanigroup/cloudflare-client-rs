@@ -49,6 +49,7 @@ pipelines = []
 containers = []
 secrets-store = []
 alerting = []
+analytics = []
 # END area features
 
 [dependencies]

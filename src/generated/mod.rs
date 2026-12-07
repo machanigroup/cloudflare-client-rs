@@ -130,3 +130,7 @@ pub mod secrets_store;
 #[cfg(feature = "alerting")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod alerting;
+
+#[cfg(feature = "analytics")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod analytics;
