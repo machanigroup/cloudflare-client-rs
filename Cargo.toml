@@ -29,6 +29,7 @@ kv = []
 hyperdrive = []
 rulesets = []
 pages = []
+d1 = []
 # END area features
 
 [dependencies]

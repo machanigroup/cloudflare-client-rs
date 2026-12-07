@@ -50,3 +50,7 @@ pub mod rulesets;
 #[cfg(feature = "pages")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod pages;
+
+#[cfg(feature = "d1")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod d1;
