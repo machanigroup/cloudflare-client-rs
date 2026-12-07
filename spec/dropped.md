@@ -141,6 +141,12 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `sinkhole-config-update-ingress` | PUT `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
 | `generated:get:/account_or_zone/account_or_zone_id/intel/sinkholes/sinkhole_id/ingresses` | GET `/{account_or_zone}/{account_or_zone_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
 
+## addressing
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `ip-address-management-prefixes-upload-loa-document` | POST `/accounts/{account_id}/addressing/loa_documents` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
 ## ai
 
 | Operation | Method and path | Reason |

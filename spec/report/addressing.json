@@ -1,0 +1,12 @@
+{
+  "operations": 46,
+  "generated": 45,
+  "dropped": [
+    {
+      "id": "ip-address-management-prefixes-upload-loa-document",
+      "method": "POST",
+      "path": "/accounts/{account_id}/addressing/loa_documents",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    }
+  ]
+}
