@@ -16,6 +16,8 @@ name = "cloudflare_client"
 
 [features]
 default = ["accounts", "zones", "dns", "workers", "r2", "kv", "hyperdrive", "rulesets", "pages"]
+# Hand-written: Cloudflare's GraphQL Analytics API (src/graphql.rs).
+graphql-analytics = []
 # BEGIN area features (cargo xtask generate)
 tokens = []
 members = []
@@ -80,12 +82,14 @@ progenitor-client = "0.17"
 reqwest = { version = "0.13", default-features = false, features = ["json", "query", "stream", "rustls"] }
 # What the generated code names.
 bytes = "1"
-chrono = { version = "0.4", default-features = false, features = ["serde", "std"] }
+chrono = { version = "0.4", default-features = false, features = ["serde", "std", "clock"] }
 regress = "0.12"
 uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# A local mock server for the tests: no live API calls.
+wiremock = "0.6"
 
 [workspace]
 members = ["xtask"]

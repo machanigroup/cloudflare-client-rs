@@ -22,6 +22,8 @@
 pub mod auth;
 pub mod envelope;
 mod generated;
+#[cfg(feature = "graphql-analytics")]
+pub mod graphql;
 
 #[allow(unused_imports)]
 pub use generated::*;
