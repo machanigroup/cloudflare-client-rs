@@ -90,8 +90,14 @@ with `-` for `_`). Default features: `accounts`, `zones`, `dns`, `workers`, `r2`
 ## Verified covered
 
 These endpoints were missing from, or broken in, the third-party `cloudflare`
-0.14 crate. Each one is generated here, and `tests/gaps.rs` reads a
-recorded response for each into the generated type.
+0.14 crate. Each one is generated here, and two kinds of test cover them:
+
+- `tests/gaps.rs` reads a recorded response for each one into the generated type.
+- `tests/clients.rs` calls each generated method against a local mock server
+  (wiremock) with the recorded response. It checks the path, the Bearer token
+  and the query that each method sends, and the value it returns.
+
+There are no live API calls.
 
 | Endpoint | Method | Notes |
 | --- | --- | --- |

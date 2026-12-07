@@ -86,9 +86,19 @@ impl ResultInfo {
             return Some(Page::Cursor(c.to_owned()));
         }
         let page = self.page?;
-        match (self.total_pages, self.count, self.per_page) {
-            (Some(total), _, _) if page < total => Some(Page::Number(page + 1)),
-            (None, Some(count), Some(per)) if count >= per && count > 0 => {
+        // Best evidence first: total_pages, then total_count with per_page,
+        // then a full page (count == per_page) when neither total is given.
+        match (
+            self.total_pages,
+            self.total_count,
+            self.count,
+            self.per_page,
+        ) {
+            (Some(total), ..) => (page < total).then_some(Page::Number(page + 1)),
+            (None, Some(total), _, Some(per)) if per > 0 => {
+                (page.saturating_mul(per) < total).then_some(Page::Number(page + 1))
+            }
+            (None, None, Some(count), Some(per)) if count >= per && count > 0 => {
                 Some(Page::Number(page + 1))
             }
             _ => None,
@@ -179,6 +189,23 @@ mod tests {
             serde_json::from_str(r#"{"success":true,"errors":[],"messages":["ok"],"result":null}"#)
                 .unwrap();
         assert_eq!(env.messages[0].message, "ok");
+    }
+
+    #[test]
+    fn total_count_without_total_pages() {
+        let more = ResultInfo {
+            page: Some(1),
+            per_page: Some(1),
+            count: Some(1),
+            total_count: Some(2),
+            ..Default::default()
+        };
+        assert_eq!(more.next(), Some(Page::Number(2)));
+        let last = ResultInfo {
+            page: Some(2),
+            ..more
+        };
+        assert_eq!(last.next(), None);
     }
 
     #[test]
