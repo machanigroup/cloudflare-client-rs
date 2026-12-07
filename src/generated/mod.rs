@@ -154,3 +154,7 @@ pub mod bot_management;
 #[cfg(feature = "rules")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod rules;
+
+#[cfg(feature = "custom-pages")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod custom_pages;

@@ -55,6 +55,7 @@ waiting-rooms = []
 page-shield = []
 bot-management = []
 rules = []
+custom-pages = []
 # END area features
 
 [dependencies]
