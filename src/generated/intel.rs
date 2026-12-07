@@ -37831,8 +37831,8 @@ impl Client {
         &'a self,
         account_id: &'a types::IntelIdentifier,
         ipv4: Option<&'a str>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<i64>,
         start_end_params: Option<&'a types::IntelStartEndParams>,
     ) -> Result<
         ResponseValue<types::IntelComponentsSchemasSingleResponse>,
