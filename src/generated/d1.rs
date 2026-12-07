@@ -2684,8 +2684,8 @@ impl Client {
         account_id: &'a types::D1AccountIdentifier,
         fields: Option<&'a ::std::vec::Vec<types::D1ListDatabasesFieldsItem>>,
         name: Option<&'a str>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::D1ListDatabasesResponse>,
         Error<types::D1ApiResponseCommonFailure>,
