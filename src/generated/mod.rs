@@ -118,3 +118,7 @@ pub mod workflows;
 #[cfg(feature = "pipelines")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod pipelines;
+
+#[cfg(feature = "containers")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod containers;

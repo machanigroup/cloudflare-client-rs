@@ -46,6 +46,7 @@ realtime = []
 images = []
 workflows = []
 pipelines = []
+containers = []
 # END area features
 
 [dependencies]
