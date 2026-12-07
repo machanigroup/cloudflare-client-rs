@@ -37,6 +37,7 @@ cache = []
 registrar = []
 email-routing = []
 waf = []
+api-shield = []
 # END area features
 
 [dependencies]

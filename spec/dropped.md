@@ -73,3 +73,13 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `user-agent-blocking-rules-delete-a-user-agent-blocking-rule` | DELETE `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
 | `user-agent-blocking-rules-get-a-user-agent-blocking-rule` | GET `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
 | `user-agent-blocking-rules-update-a-user-agent-blocking-rule` | PUT `/zones/{zone_id}/firewall/ua_rules/{ua_rule_id}` | generator panicked: not yet implemented: invalid (or unexpected) schema: {   "description": "The action to apply to a matched request.",   "examples": [     "js_challenge"   ],   "enum": [     "block",     "challenge",     "js_challenge",     "managed_challenge"   ],   "maxLength": 12 } |
+
+## api_shield
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `api-shield-schema-validation-post-schema` | POST `/zones/{zone_id}/api_gateway/user_schemas` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+| `token-validation-config-list` | GET `/zones/{zone_id}/token_validation/config` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `token-validation-config-create` | POST `/zones/{zone_id}/token_validation/config` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `token-validation-config-get` | GET `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
+| `token-validation-config-edit` | PATCH `/zones/{zone_id}/token_validation/config/{config_id}` | type error `ApiShieldTokenSourcesItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |

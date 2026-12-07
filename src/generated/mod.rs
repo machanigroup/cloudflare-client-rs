@@ -82,3 +82,7 @@ pub mod email_routing;
 #[cfg(feature = "waf")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod waf;
+
+#[cfg(feature = "api-shield")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod api_shield;
