@@ -12,7 +12,7 @@ fmt:
 # The default areas and Workers Builds, with the tests. Checking every area
 # in one build needs a lot of memory: clippy-areas checks them one by one.
 clippy:
-    cargo clippy --workspace --all-targets --features workers-builds -- -D warnings
+    cargo clippy --workspace --all-targets --features workers-builds,graphql-analytics -- -D warnings
 
 # Each generated area alone (library only), two jobs at a time.
 clippy-areas:
@@ -24,7 +24,7 @@ clippy-areas:
     done
 
 test:
-    cargo test --workspace --features workers-builds
+    cargo test --workspace --features workers-builds,graphql-analytics
 
 deny:
     cargo deny check
