@@ -4188,7 +4188,7 @@ impl Client {
         &'a self,
         account_id: &'a types::AaaAccountId,
         before: Option<&'a types::AaaBefore>,
-        page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
         per_page: Option<&'a types::AaaPerPage>,
         since: Option<&'a ::chrono::DateTime<::chrono::offset::Utc>>,
     ) -> Result<
