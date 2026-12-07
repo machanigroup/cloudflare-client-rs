@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "errors": [],
+  "messages": [
+    "Successful request"
+  ],
+  "result": [
+    {
+      "trigger_uuid": "69a7e2ad-e43b-4b3e-8a4c-1a2b3c4d5e6f",
+      "trigger_name": "Deploy production",
+      "external_script_id": "2f3c9b1e6d4a4f0e8b7c5a9d1e2f3a4b",
+      "build_command": "npm run build",
+      "deploy_command": "npx wrangler deploy",
+      "root_directory": "/",
+      "branch_includes": [
+        "main"
+      ],
+      "branch_excludes": [],
+      "path_includes": [
+        "*"
+      ],
+      "path_excludes": [],
+      "build_caching_enabled": true,
+      "build_token_name": "Example build token",
+      "build_token_uuid": "5b6c7d8e-9f0a-4b1c-8d2e-3f4a5b6c7d8e",
+      "created_on": "2026-01-01T00:00:00Z",
+      "modified_on": "2026-01-01T00:00:00Z",
+      "deleted_on": null,
+      "repo_connection": {
+        "repo_connection_uuid": "7c8d9e0f-1a2b-4c3d-9e4f-5a6b7c8d9e0f",
+        "provider_type": "github",
+        "provider_account_id": "1000001",
+        "provider_account_name": "example-org",
+        "repo_id": "2000002",
+        "repo_name": "example-worker",
+        "created_on": "2026-01-01T00:00:00Z",
+        "modified_on": "2026-01-01T00:00:00Z",
+        "deleted_on": null
+      }
+    }
+  ],
+  "result_info": {
+    "page": 1,
+    "per_page": 50,
+    "count": 1,
+    "total_count": 1,
+    "total_pages": 1
+  }
+}
