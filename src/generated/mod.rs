@@ -103,6 +103,10 @@ pub mod tunnels;
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod intel;
 
+#[cfg(feature = "magic")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod magic;
+
 #[cfg(feature = "addressing")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod addressing;
