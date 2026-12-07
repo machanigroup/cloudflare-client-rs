@@ -7155,8 +7155,8 @@ impl Client {
     pub async fn smart_shield_list_health_checks<'a>(
         &'a self,
         zone_id: &'a types::SmartshieldIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::SmartshieldResponseCollection>,
         Error<types::SmartshieldApiResponseCommonFailure>,
