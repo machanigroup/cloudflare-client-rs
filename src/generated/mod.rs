@@ -86,3 +86,7 @@ pub mod waf;
 #[cfg(feature = "api-shield")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod api_shield;
+
+#[cfg(feature = "load-balancers")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod load_balancers;

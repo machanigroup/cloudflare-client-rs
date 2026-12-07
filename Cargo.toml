@@ -38,6 +38,7 @@ registrar = []
 email-routing = []
 waf = []
 api-shield = []
+load-balancers = []
 # END area features
 
 [dependencies]
