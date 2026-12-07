@@ -47445,8 +47445,8 @@ impl Client {
     pub async fn workers_ai_list_public_finetunes<'a>(
         &'a self,
         account_id: &'a str,
-        limit: Option<f64>,
-        offset: Option<f64>,
+        limit: Option<i64>,
+        offset: Option<i64>,
         order_by: Option<&'a str>,
     ) -> Result<
         ResponseValue<types::WorkersAiListPublicFinetunesResponse>,
@@ -49090,8 +49090,8 @@ impl Client {
     pub async fn brapi_get_devtools_session_list<'a>(
         &'a self,
         account_id: &'a str,
-        limit: Option<f64>,
-        offset: Option<f64>,
+        limit: Option<::std::num::NonZeroU64>,
+        offset: Option<u64>,
     ) -> Result<
         ResponseValue<::std::vec::Vec<types::BrapiGetDevtoolsSessionListResponseItem>>,
         Error<()>,
