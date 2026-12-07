@@ -35,6 +35,7 @@ ssl = []
 zone-settings = []
 cache = []
 registrar = []
+email-routing = []
 # END area features
 
 [dependencies]

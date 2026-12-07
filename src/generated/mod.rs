@@ -74,3 +74,7 @@ pub mod cache;
 #[cfg(feature = "registrar")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod registrar;
+
+#[cfg(feature = "email-routing")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod email_routing;
