@@ -138,3 +138,7 @@ pub mod analytics;
 #[cfg(feature = "spectrum")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod spectrum;
+
+#[cfg(feature = "waiting-rooms")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod waiting_rooms;

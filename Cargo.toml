@@ -51,6 +51,7 @@ secrets-store = []
 alerting = []
 analytics = []
 spectrum = []
+waiting-rooms = []
 # END area features
 
 [dependencies]
