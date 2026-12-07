@@ -1,6 +1,6 @@
 {
   "operations": 234,
-  "generated": 182,
+  "generated": 193,
   "dropped": [
     {
       "id": "getAccountsAccountIdBrandProtectionAlerts",
@@ -243,76 +243,10 @@
       "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
     },
     {
-      "id": "sinkhole-config-list-sinkholes",
-      "method": "GET",
-      "path": "/accounts/{account_id}/intel/sinkholes",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-create-sinkhole",
-      "method": "POST",
-      "path": "/accounts/{account_id}/intel/sinkholes",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-delete-sinkhole",
-      "method": "DELETE",
-      "path": "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-get-sinkhole",
-      "method": "GET",
-      "path": "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-update-sinkhole",
-      "method": "PUT",
-      "path": "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-list-sinkhole-ingresses",
-      "method": "GET",
-      "path": "/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
       "id": "urlscanner-get-scan-screenshot",
       "method": "GET",
       "path": "/accounts/{account_id}/urlscanner/scan/{scan_id}/screenshot",
       "reason": "generator panicked: assertion failed: response_types.len() <= 1"
-    },
-    {
-      "id": "sinkhole-config-create-ingress",
-      "method": "POST",
-      "path": "/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-delete-ingress",
-      "method": "DELETE",
-      "path": "/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-get-ingress",
-      "method": "GET",
-      "path": "/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "sinkhole-config-update-ingress",
-      "method": "PUT",
-      "path": "/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
-    },
-    {
-      "id": "generated:get:/account_or_zone/account_or_zone_id/intel/sinkholes/sinkhole_id/ingresses",
-      "method": "GET",
-      "path": "/{account_or_zone}/{account_or_zone_id}/intel/sinkholes/{sinkhole_id}/ingresses",
-      "reason": "type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure`"
     }
   ]
 }

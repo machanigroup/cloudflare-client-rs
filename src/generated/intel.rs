@@ -19656,6 +19656,65 @@ pub mod types {
         ///Whether the API call was successful.
         pub success: bool,
     }
+    ///`GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone`
+    #[derive(
+        ::serde::Deserialize,
+        ::serde::Serialize,
+        Clone,
+        Copy,
+        Debug,
+        Eq,
+        Hash,
+        Ord,
+        PartialEq,
+        PartialOrd,
+    )]
+    pub enum GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone {
+        #[serde(rename = "accounts")]
+        Accounts,
+        #[serde(rename = "zones")]
+        Zones,
+    }
+    impl ::std::fmt::Display
+        for GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone
+    {
+        fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+            match *self {
+                Self::Accounts => f.write_str("accounts"),
+                Self::Zones => f.write_str("zones"),
+            }
+        }
+    }
+    impl ::std::str::FromStr
+        for GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone
+    {
+        type Err = self::error::ConversionError;
+        fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+            match value {
+                "accounts" => Ok(Self::Accounts),
+                "zones" => Ok(Self::Zones),
+                _ => Err("invalid value".into()),
+            }
+        }
+    }
+    impl ::std::convert::TryFrom<&str>
+        for GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone
+    {
+        type Error = self::error::ConversionError;
+        fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String>
+        for GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone
+    {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            value.parse()
+        }
+    }
     ///`GeneratedGetAccountOrZoneAccountOrZoneIdSecurityCenterInsightsAccountOrZone`
     #[derive(
         ::serde::Deserialize,
@@ -22751,6 +22810,280 @@ pub mod types {
         pub messages: ::std::option::Option<IntelSchemasMessages>,
         #[serde(skip_serializing_if = "::std::option::Option::is_none")]
         pub result: ::std::option::Option<IntelDomain>,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///`IntelSinkholesApiResponseCommon`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesApiResponseCommon {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub errors: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///`IntelSinkholesApiResponseCommonFailure`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesApiResponseCommonFailure {
+        #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+        pub errors: ::std::vec::Vec<IntelSinkholesApiResponseCommonFailureErrorsItem>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        pub result: ::serde_json::Value,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///`IntelSinkholesApiResponseCommonFailure2`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[serde(transparent)]
+    pub struct IntelSinkholesApiResponseCommonFailure2(pub IntelSinkholesApiResponseCommonFailure);
+    impl ::std::ops::Deref for IntelSinkholesApiResponseCommonFailure2 {
+        type Target = IntelSinkholesApiResponseCommonFailure;
+        fn deref(&self) -> &IntelSinkholesApiResponseCommonFailure {
+            &self.0
+        }
+    }
+    impl ::std::convert::From<IntelSinkholesApiResponseCommonFailure2>
+        for IntelSinkholesApiResponseCommonFailure
+    {
+        fn from(value: IntelSinkholesApiResponseCommonFailure2) -> Self {
+            value.0
+        }
+    }
+    impl ::std::convert::From<IntelSinkholesApiResponseCommonFailure>
+        for IntelSinkholesApiResponseCommonFailure2
+    {
+        fn from(value: IntelSinkholesApiResponseCommonFailure) -> Self {
+            Self(value)
+        }
+    }
+    ///`IntelSinkholesApiResponseCommonFailureErrorsItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesApiResponseCommonFailureErrorsItem {
+        pub code: i64,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub documentation_url: ::std::option::Option<::std::string::String>,
+        pub message: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub source: ::std::option::Option<IntelSinkholesApiResponseCommonFailureErrorsItemSource>,
+    }
+    ///`IntelSinkholesApiResponseCommonFailureErrorsItemSource`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct IntelSinkholesApiResponseCommonFailureErrorsItemSource {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub pointer: ::std::option::Option<::std::string::String>,
+    }
+    ///`IntelSinkholesApiResponseSingleEmpty`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesApiResponseSingleEmpty {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub errors: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(default, skip_serializing_if = "::serde_json::Map::is_empty")]
+        pub result: ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///An identifier for the resource.
+    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+    #[serde(transparent)]
+    pub struct IntelSinkholesIdentifier(::std::string::String);
+    impl ::std::ops::Deref for IntelSinkholesIdentifier {
+        type Target = ::std::string::String;
+        fn deref(&self) -> &::std::string::String {
+            &self.0
+        }
+    }
+    impl ::std::convert::From<IntelSinkholesIdentifier> for ::std::string::String {
+        fn from(value: IntelSinkholesIdentifier) -> Self {
+            value.0
+        }
+    }
+    impl ::std::str::FromStr for IntelSinkholesIdentifier {
+        type Err = self::error::ConversionError;
+        fn from_str(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+            ::std::convert::TryFrom::try_from(value)
+        }
+    }
+    impl ::std::convert::TryFrom<&str> for IntelSinkholesIdentifier {
+        type Error = self::error::ConversionError;
+        fn try_from(value: &str) -> ::std::result::Result<Self, self::error::ConversionError> {
+            if value.chars().count() > 32usize {
+                return Err("longer than 32 characters".into());
+            }
+            Ok(Self(value.to_string()))
+        }
+    }
+    impl ::std::convert::TryFrom<::std::string::String> for IntelSinkholesIdentifier {
+        type Error = self::error::ConversionError;
+        fn try_from(
+            value: ::std::string::String,
+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
+            ::std::convert::TryFrom::try_from(value.as_str())
+        }
+    }
+    impl<'de> ::serde::Deserialize<'de> for IntelSinkholesIdentifier {
+        fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+        where
+            D: ::serde::Deserializer<'de>,
+        {
+            ::std::convert::TryFrom::try_from(::std::string::String::deserialize(deserializer)?)
+                .map_err(|e: self::error::ConversionError| {
+                    <D::Error as ::serde::de::Error>::custom(e.to_string())
+                })
+        }
+    }
+    ///`IntelSinkholesIngressCollectionResponse`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesIngressCollectionResponse {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub errors: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+        pub result: ::std::vec::Vec<IntelSinkholesIngressItem>,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///`IntelSinkholesIngressCreateParams`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesIngressCreateParams {
+        ///The CIDR block for the ingress rule in IPv4 or IPv6 notation (e.g., 192.0.2.0/24). Provide a Cloudflare BYOIP CIDR that your account owns.
+        pub cidr: ::std::string::String,
+    }
+    ///`IntelSinkholesIngressItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct IntelSinkholesIngressItem {
+        ///The CIDR block for the ingress rule.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub cidr: ::std::option::Option<::std::string::String>,
+        ///The date and time when the ingress rule was created.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub created_on: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        ///The unique identifier for the ingress rule.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub id: ::std::option::Option<::std::string::String>,
+        ///The date and time when the ingress rule was last modified.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub modified_on: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        ///The sinkhole this ingress rule belongs to.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub sinkhole_id: ::std::option::Option<::std::string::String>,
+        ///The zone tag associated with this ingress rule.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub zone_tag: ::std::option::Option<::std::string::String>,
+    }
+    ///`IntelSinkholesIngressSingleResponse`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesIngressSingleResponse {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub errors: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub result: ::std::option::Option<IntelSinkholesIngressItem>,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///`IntelSinkholesMessages`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    #[serde(transparent)]
+    pub struct IntelSinkholesMessages(pub ::std::vec::Vec<IntelSinkholesMessagesItem>);
+    impl ::std::ops::Deref for IntelSinkholesMessages {
+        type Target = ::std::vec::Vec<IntelSinkholesMessagesItem>;
+        fn deref(&self) -> &::std::vec::Vec<IntelSinkholesMessagesItem> {
+            &self.0
+        }
+    }
+    impl ::std::convert::From<IntelSinkholesMessages> for ::std::vec::Vec<IntelSinkholesMessagesItem> {
+        fn from(value: IntelSinkholesMessages) -> Self {
+            value.0
+        }
+    }
+    impl ::std::convert::From<::std::vec::Vec<IntelSinkholesMessagesItem>> for IntelSinkholesMessages {
+        fn from(value: ::std::vec::Vec<IntelSinkholesMessagesItem>) -> Self {
+            Self(value)
+        }
+    }
+    ///`IntelSinkholesMessagesItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesMessagesItem {
+        pub code: i64,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub documentation_url: ::std::option::Option<::std::string::String>,
+        pub message: ::std::string::String,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub source: ::std::option::Option<IntelSinkholesMessagesItemSource>,
+    }
+    ///`IntelSinkholesMessagesItemSource`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct IntelSinkholesMessagesItemSource {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub pointer: ::std::option::Option<::std::string::String>,
+    }
+    ///`IntelSinkholesSinkholeCollectionResponse`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesSinkholeCollectionResponse {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub errors: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+        pub result: ::std::vec::Vec<IntelSinkholesSinkholeItem>,
+        ///Whether the API call was successful.
+        pub success: bool,
+    }
+    ///`IntelSinkholesSinkholeCreateParams`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesSinkholeCreateParams {
+        ///The name of the sinkhole.
+        pub name: ::std::string::String,
+        ///The name of the R2 bucket to store results. Required if you want to store large request bodies in R2.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub r2_bucket: ::std::option::Option<::std::string::String>,
+        ///The id of the R2 instance. Required if you want to store large request bodies in R2.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub r2_id: ::std::option::Option<::std::string::String>,
+        ///The secret key for the R2 API token. Required if you want to store large request bodies in R2.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub r2_secret: ::std::option::Option<::std::string::String>,
+    }
+    ///`IntelSinkholesSinkholeItem`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default)]
+    pub struct IntelSinkholesSinkholeItem {
+        ///The account tag that owns this sinkhole.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub account_tag: ::std::option::Option<::std::string::String>,
+        ///The date and time when the sinkhole was created.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub created_on: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        ///The unique identifier for the sinkhole.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub id: ::std::option::Option<::std::string::String>,
+        ///The date and time when the sinkhole was last modified.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub modified_on: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
+        ///The name of the sinkhole.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub name: ::std::option::Option<::std::string::String>,
+        ///The name of the R2 bucket to store results.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub r2_bucket: ::std::option::Option<::std::string::String>,
+        ///The id of the R2 instance.
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub r2_id: ::std::option::Option<::std::string::String>,
+    }
+    ///`IntelSinkholesSinkholeSingleResponse`
+    #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug)]
+    pub struct IntelSinkholesSinkholeSingleResponse {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub errors: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub messages: ::std::option::Option<IntelSinkholesMessages>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        pub result: ::std::option::Option<IntelSinkholesSinkholeItem>,
         ///Whether the API call was successful.
         pub success: bool,
     }
@@ -38424,6 +38757,327 @@ impl Client {
             _ => Err(Error::UnexpectedResponse(response)),
         }
     }
+    ///List sinkholes owned by this account
+    ///
+    ///Lists sinkholes owned by the account for redirecting malicious traffic.
+    ///
+    ///Sends a `GET` request to `/accounts/{account_id}/intel/sinkholes`
+    ///
+    ///Arguments:
+    ///- `account_id`: The unique identifier for the Cloudflare account.
+    pub async fn sinkhole_config_list_sinkholes<'a>(
+        &'a self,
+        account_id: &'a types::IntelSinkholesIdentifier,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesSinkholeCollectionResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/accounts/{}/intel/sinkholes",
+            self.baseurl,
+            encode_path(&account_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_list_sinkholes",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Create a new sinkhole for your account
+    ///
+    ///Create a new sinkhole. Logs of large request bodies will be truncated, but the full request body can be recorded in R2. If you wish to record large request bodies in R2, include the R2 key ID, key secret, and bucket name in the request body.
+    ///
+    ///Sends a `POST` request to `/accounts/{account_id}/intel/sinkholes`
+    ///
+    ///Arguments:
+    ///- `account_id`: The unique identifier for the Cloudflare account.
+    ///- `body`
+    pub async fn sinkhole_config_create_sinkhole<'a>(
+        &'a self,
+        account_id: &'a types::IntelSinkholesIdentifier,
+        body: &'a types::IntelSinkholesSinkholeCreateParams,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesSinkholeSingleResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/accounts/{}/intel/sinkholes",
+            self.baseurl,
+            encode_path(&account_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_create_sinkhole",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            201u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Get a sinkhole
+    ///
+    ///Get the specified sinkhole by its unique identifier.
+    ///
+    ///Sends a `GET` request to `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}`
+    ///
+    ///Arguments:
+    ///- `account_id`: The unique identifier for the Cloudflare account.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    pub async fn sinkhole_config_get_sinkhole<'a>(
+        &'a self,
+        account_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesSinkholeSingleResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/accounts/{}/intel/sinkholes/{}",
+            self.baseurl,
+            encode_path(&account_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_get_sinkhole",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Update a sinkhole
+    ///
+    ///Replaces the name or R2 configuration of the specified sinkhole. This is a full replacement. All fields, including r2_secret, must be re-supplied. Omitting r2_secret overwrites the stored value with an empty string.
+    ///
+    ///Sends a `PUT` request to `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}`
+    ///
+    ///Arguments:
+    ///- `account_id`: The unique identifier for the Cloudflare account.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    ///- `body`
+    pub async fn sinkhole_config_update_sinkhole<'a>(
+        &'a self,
+        account_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+        body: &'a types::IntelSinkholesSinkholeCreateParams,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesApiResponseSingleEmpty>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/accounts/{}/intel/sinkholes/{}",
+            self.baseurl,
+            encode_path(&account_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .put(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_update_sinkhole",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Delete a sinkhole
+    ///
+    ///Delete the specified sinkhole. The sinkhole must not have any active ingress rules defined. A 409 response code indicates that this condition is not met.
+    ///
+    ///Sends a `DELETE` request to `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}`
+    ///
+    ///Arguments:
+    ///- `account_id`: The unique identifier for the Cloudflare account.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    pub async fn sinkhole_config_delete_sinkhole<'a>(
+        &'a self,
+        account_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesApiResponseSingleEmpty>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/accounts/{}/intel/sinkholes/{}",
+            self.baseurl,
+            encode_path(&account_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .delete(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_delete_sinkhole",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            409u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///List ingresses for a sinkhole
+    ///
+    ///Returns all ingress rules associated with the specified sinkhole.
+    ///
+    ///Sends a `GET` request to `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses`
+    ///
+    ///Arguments:
+    ///- `account_id`: The unique identifier for the Cloudflare account.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    pub async fn sinkhole_config_list_sinkhole_ingresses<'a>(
+        &'a self,
+        account_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesIngressCollectionResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/accounts/{}/intel/sinkholes/{}/ingresses",
+            self.baseurl,
+            encode_path(&account_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_list_sinkhole_ingresses",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
     ///Get URL Intelligence
     ///
     ///Gets security information about a URL, including content categories and risk types. The URL must be provided as a query parameter.
@@ -41859,6 +42513,233 @@ impl Client {
             _ => Err(Error::UnexpectedResponse(response)),
         }
     }
+    ///Create an ingress rule
+    ///
+    ///Create a new ingress rule for the specified sinkhole. The CIDR block must be a Cloudflare BYOIP associated with your account. The zone_id must be a zone with the ability to create Spectrum Apps. The sinkhole must belong to the same account as the zone.
+    ///
+    ///Sends a `POST` request to `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses`
+    ///
+    ///Arguments:
+    ///- `zone_id`: The unique identifier for the Cloudflare zone.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    ///- `body`
+    pub async fn sinkhole_config_create_ingress<'a>(
+        &'a self,
+        zone_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+        body: &'a types::IntelSinkholesIngressCreateParams,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesIngressSingleResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/zones/{}/intel/sinkholes/{}/ingresses",
+            self.baseurl,
+            encode_path(&zone_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .post(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_create_ingress",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            201u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Get an ingress rule
+    ///
+    ///Get the specified ingress rule associated with a sinkhole. The sinkhole must belong to the same account as the zone.
+    ///
+    ///Sends a `GET` request to `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}`
+    ///
+    ///Arguments:
+    ///- `zone_id`: The unique identifier for the Cloudflare zone.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    ///- `ingress_id`: The unique identifier for the ingress rule.
+    pub async fn sinkhole_config_get_ingress<'a>(
+        &'a self,
+        zone_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+        ingress_id: &'a str,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesIngressSingleResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/zones/{}/intel/sinkholes/{}/ingresses/{}",
+            self.baseurl,
+            encode_path(&zone_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+            encode_path(&ingress_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_get_ingress",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Update an ingress rule
+    ///
+    ///Replaces the specified ingress rule. The sinkhole must belong to the same account as the zone.
+    ///
+    ///Sends a `PUT` request to `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}`
+    ///
+    ///Arguments:
+    ///- `zone_id`: The unique identifier for the Cloudflare zone.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    ///- `ingress_id`: The unique identifier for the ingress rule.
+    ///- `body`
+    pub async fn sinkhole_config_update_ingress<'a>(
+        &'a self,
+        zone_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+        ingress_id: &'a str,
+        body: &'a types::IntelSinkholesIngressCreateParams,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesApiResponseSingleEmpty>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/zones/{}/intel/sinkholes/{}/ingresses/{}",
+            self.baseurl,
+            encode_path(&zone_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+            encode_path(&ingress_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .put(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .json(&body)
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_update_ingress",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///Delete an ingress rule
+    ///
+    ///Delete the specified ingress rule. The sinkhole must belong to the same account as the zone.
+    ///
+    ///Sends a `DELETE` request to `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}`
+    ///
+    ///Arguments:
+    ///- `zone_id`: The unique identifier for the Cloudflare zone.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    ///- `ingress_id`: The unique identifier for the ingress rule.
+    pub async fn sinkhole_config_delete_ingress<'a>(
+        &'a self,
+        zone_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+        ingress_id: &'a str,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesApiResponseSingleEmpty>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/zones/{}/intel/sinkholes/{}/ingresses/{}",
+            self.baseurl,
+            encode_path(&zone_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+            encode_path(&ingress_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .delete(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "sinkhole_config_delete_ingress",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
     ///Retrieves Zone Security Center Insights
     ///
     ///Lists Security Center insights for a specific zone, showing zone-level security findings.
@@ -42728,6 +43609,64 @@ impl Client {
             .build()?;
         let info = OperationInfo {
             operation_id: "delete_security_txt",
+        };
+        self.pre(&mut request, &info).await?;
+        let result = self.exec(request, &info).await;
+        self.post(&result, &info).await?;
+        let response = result?;
+        match response.status().as_u16() {
+            200u16 => ResponseValue::from_response(response).await,
+            400u16..=499u16 => Err(Error::ErrorResponse(
+                ResponseValue::from_response(response).await?,
+            )),
+            _ => Err(Error::UnexpectedResponse(response)),
+        }
+    }
+    ///List ingresses for a sinkhole
+    ///
+    ///Returns all ingress rules associated with the specified sinkhole.
+    ///
+    ///Sends a `GET` request to `/{account_or_zone}/{account_or_zone_id}/intel/sinkholes/{sinkhole_id}/ingresses`
+    ///
+    ///Arguments:
+    ///- `account_or_zone`: Whether ${account_or_zone} is an account ID (`accounts`) or a zone ID (`zones`).
+    ///- `account_or_zone_id`: The account ID or zone ID, as selected by ${account_or_zone}.
+    ///- `sinkhole_id`: The unique identifier for the sinkhole.
+    pub async fn generated_get_account_or_zone_account_or_zone_id_intel_sinkholes_sinkhole_id_ingresses<
+        'a,
+    >(
+        &'a self,
+        account_or_zone: types::GeneratedGetAccountOrZoneAccountOrZoneIdIntelSinkholesSinkholeIdIngressesAccountOrZone,
+        account_or_zone_id: &'a types::IntelSinkholesIdentifier,
+        sinkhole_id: &'a str,
+    ) -> Result<
+        ResponseValue<types::IntelSinkholesIngressCollectionResponse>,
+        Error<types::IntelSinkholesApiResponseCommonFailure2>,
+    > {
+        let url = format!(
+            "{}/{}/{}/intel/sinkholes/{}/ingresses",
+            self.baseurl,
+            encode_path(&account_or_zone.to_string()),
+            encode_path(&account_or_zone_id.to_string()),
+            encode_path(&sinkhole_id.to_string()),
+        );
+        let mut header_map = ::reqwest::header::HeaderMap::with_capacity(1usize);
+        header_map.append(
+            ::reqwest::header::HeaderName::from_static("api-version"),
+            ::reqwest::header::HeaderValue::from_static(Self::api_version()),
+        );
+        #[allow(unused_mut)]
+        let mut request = self
+            .client
+            .get(url)
+            .header(
+                ::reqwest::header::ACCEPT,
+                ::reqwest::header::HeaderValue::from_static("application/json"),
+            )
+            .headers(header_map)
+            .build()?;
+        let info = OperationInfo {
+            operation_id: "generated_get_account_or_zone_account_or_zone_id_intel_sinkholes_sinkhole_id_ingresses",
         };
         self.pre(&mut request, &info).await?;
         let result = self.exec(request, &info).await;

@@ -128,18 +128,7 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `getAccountsAccountIdBrandProtectionUrlInfo` | GET `/accounts/{account_id}/brand-protection/url-info` | generator panicked: assertion failed: response_types.len() <= 1 |
 | `patchAccountsAccountIdBrandProtectionVerify` | PATCH `/accounts/{account_id}/brand-protection/verify` | generator panicked: assertion failed: response_types.len() <= 1 |
 | `custom-indicator-feeds-update-indicator-feed-data` | PUT `/accounts/{account_id}/intel/indicator-feeds/{feed_id}/snapshot` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
-| `sinkhole-config-list-sinkholes` | GET `/accounts/{account_id}/intel/sinkholes` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-create-sinkhole` | POST `/accounts/{account_id}/intel/sinkholes` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-delete-sinkhole` | DELETE `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-get-sinkhole` | GET `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-update-sinkhole` | PUT `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-list-sinkhole-ingresses` | GET `/accounts/{account_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
 | `urlscanner-get-scan-screenshot` | GET `/accounts/{account_id}/urlscanner/scan/{scan_id}/screenshot` | generator panicked: assertion failed: response_types.len() <= 1 |
-| `sinkhole-config-create-ingress` | POST `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-delete-ingress` | DELETE `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-get-ingress` | GET `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `sinkhole-config-update-ingress` | PUT `/zones/{zone_id}/intel/sinkholes/{sinkhole_id}/ingresses/{ingress_id}` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
-| `generated:get:/account_or_zone/account_or_zone_id/intel/sinkholes/sinkhole_id/ingresses` | GET `/{account_or_zone}/{account_or_zone_id}/intel/sinkholes/{sinkhole_id}/ingresses` | type error the types with ids `1` and `2` are both named `IntelSinkholesApiResponseCommonFailure` |
 
 ## addressing
 
