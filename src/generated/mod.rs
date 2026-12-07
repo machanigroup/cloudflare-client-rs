@@ -23,6 +23,10 @@ pub mod dns;
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod zones;
 
+#[cfg(feature = "workers-builds")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod workers_builds;
+
 #[cfg(feature = "workers")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod workers;

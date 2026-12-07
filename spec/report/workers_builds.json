@@ -1,0 +1,12 @@
+{
+  "operations": 41,
+  "generated": 40,
+  "dropped": [
+    {
+      "id": "deleteWorkerBuild",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/builds/workers/{script_tag}",
+      "reason": "the schema makes a type with no values (a contradictory allOf): DeleteWorkerBuildResponse"
+    }
+  ]
+}

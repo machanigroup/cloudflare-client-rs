@@ -15,6 +15,12 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | --- | --- | --- |
 | `entitlements-get-zone-entitlements` | GET `/zones/{zone_id}/entitlements` | generator panicked: assertion failed: response_types.len() <= 1 |
 
+## workers_builds
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `deleteWorkerBuild` | DELETE `/accounts/{account_id}/builds/workers/{script_tag}` | the schema makes a type with no values (a contradictory allOf): DeleteWorkerBuildResponse |
+
 ## workers
 
 | Operation | Method and path | Reason |
