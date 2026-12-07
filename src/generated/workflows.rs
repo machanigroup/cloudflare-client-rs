@@ -8746,8 +8746,8 @@ impl Client {
     pub async fn wor_list_workflows<'a>(
         &'a self,
         account_id: &'a str,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
         search: Option<&'a types::WorListWorkflowsSearch>,
     ) -> Result<
         ResponseValue<types::WorListWorkflowsResponse>,
@@ -8799,8 +8799,8 @@ impl Client {
     pub async fn wor_list_concurrency_keys<'a>(
         &'a self,
         account_id: &'a str,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::WorListConcurrencyKeysResponse>,
         Error<types::WorListConcurrencyKeysResponse>,
@@ -9361,8 +9361,8 @@ impl Client {
         date_end: Option<&'a ::chrono::DateTime<::chrono::offset::Utc>>,
         date_start: Option<&'a ::chrono::DateTime<::chrono::offset::Utc>>,
         direction: Option<types::WorListWorkflowInstancesDirection>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
         status: Option<types::WorListWorkflowInstancesStatus>,
     ) -> Result<
         ResponseValue<types::WorListWorkflowInstancesResponse>,
@@ -10081,8 +10081,8 @@ impl Client {
         &'a self,
         account_id: &'a str,
         workflow_name: &'a types::WorListWorkflowVersionsWorkflowName,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::WorListWorkflowVersionsResponse>,
         Error<types::WorListWorkflowVersionsResponse>,
