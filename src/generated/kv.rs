@@ -1352,8 +1352,8 @@ impl Client {
         account_id: &'a types::WorkersKvIdentifier,
         direction: Option<types::WorkersKvNamespaceListNamespacesDirection>,
         order: Option<types::WorkersKvNamespaceListNamespacesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::WorkersKvNamespaceListNamespacesResponse>,
         Error<types::WorkersKvApiResponseCommonFailure>,
@@ -1809,7 +1809,7 @@ impl Client {
         account_id: &'a types::WorkersKvIdentifier,
         namespace_id: &'a types::WorkersKvNamespaceIdentifier,
         cursor: Option<&'a str>,
-        limit: Option<f64>,
+        limit: Option<i64>,
         prefix: Option<&'a str>,
     ) -> Result<
         ResponseValue<types::WorkersKvNamespaceListANamespaceSKeysResponse>,
