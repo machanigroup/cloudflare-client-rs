@@ -41,6 +41,7 @@ api-shield = []
 load-balancers = []
 tunnels = []
 ai-gateway = []
+email-security = []
 # END area features
 
 [dependencies]

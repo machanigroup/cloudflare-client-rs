@@ -98,3 +98,7 @@ pub mod tunnels;
 #[cfg(feature = "ai-gateway")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod ai_gateway;
+
+#[cfg(feature = "email-security")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod email_security;
