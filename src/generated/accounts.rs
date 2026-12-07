@@ -2242,8 +2242,8 @@ impl Client {
         &'a self,
         direction: Option<types::AccountsListAccountsDirection>,
         name: Option<&'a str>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::IamResponseCollectionAccounts>,
         Error<types::IamApiResponseCommonFailure>,
@@ -2656,8 +2656,8 @@ impl Client {
     pub async fn account_roles_list_roles<'a>(
         &'a self,
         account_id: &'a types::IamAccountIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::IamCollectionRoleResponse>,
         Error<types::IamApiResponseCommonFailure>,
