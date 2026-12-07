@@ -112,3 +112,9 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `cloudflare-images-base-image` | GET `/accounts/{account_id}/images/v1/{image_id}/blob` | type error `CloudflareImagesBaseImageResponse` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `cloudflare-images-list-images-v2` | GET `/accounts/{account_id}/images/v2` | type error `ImagesImageVariantsItem` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map |
 | `cloudflare-images-create-authenticated-direct-upload-url-v-2` | POST `/accounts/{account_id}/images/v2/direct_upload` | unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data |
+
+## pipelines
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `getReady` | GET `/ready` | generator panicked: assertion failed: response_types.len() <= 1 |

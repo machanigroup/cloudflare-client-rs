@@ -45,6 +45,7 @@ email-security = []
 realtime = []
 images = []
 workflows = []
+pipelines = []
 # END area features
 
 [dependencies]
