@@ -3430,8 +3430,8 @@ impl Client {
     pub async fn waiting_room_list_waiting_rooms_account<'a>(
         &'a self,
         account_id: &'a types::WaitingroomIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::WaitingroomResponseCollection>,
         Error<types::WaitingroomApiResponseCommonFailure>,
@@ -3486,8 +3486,8 @@ impl Client {
     pub async fn waiting_room_list_waiting_rooms<'a>(
         &'a self,
         zone_id: &'a types::WaitingroomIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::WaitingroomResponseCollection>,
         Error<types::WaitingroomApiResponseCommonFailure>,
@@ -4004,8 +4004,8 @@ impl Client {
         &'a self,
         zone_id: &'a types::WaitingroomIdentifier,
         waiting_room_id: &'a types::WaitingroomWaitingRoomId,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::WaitingroomEventResponseCollection>,
         Error<types::WaitingroomApiResponseCommonFailure>,
@@ -4686,8 +4686,8 @@ impl Client {
         &'a self,
         account_or_zone: types::GeneratedGetAccountOrZoneAccountOrZoneIdWaitingRoomsAccountOrZone,
         account_or_zone_id: &'a types::WaitingroomIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::WaitingroomResponseCollection>,
         Error<types::WaitingroomApiResponseCommonFailure>,

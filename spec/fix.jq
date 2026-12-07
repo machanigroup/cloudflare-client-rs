@@ -2,6 +2,12 @@
 # progenitor can take more of it. Each is generic (no operation is named) and
 # keeps the meaning of the schema for a client.
 
+def int_param:
+  if type == "object" and .in? == "query"
+     and (.name | IN("page", "per_page", "perPage", "page_size", "pageSize", "limit", "offset", "count", "per_page_count"))
+     and (.schema?.type? == "number")
+  then .schema.type = "integer" | .schema |= del(.format) else . end;
+
 def scalar: type == "object" and (.type | IN("string", "number", "integer", "boolean"))
   and (has("properties") | not) and (has("$ref") | not) and (has("items") | not);
 
@@ -72,3 +78,13 @@ walk(
                | if $kinds > 1 then with_entries(if (.key | error_code) then .value |= del(.content) else . end) else . end)
            else . end))
     else . end))
+# 6. Pagination parameters (page, per_page and the like) are counts:
+#    integers, not the spec's "number", which the generated client would send
+#    as page=1.0.
+| .paths |= map_values(
+    (if (.parameters? | type) == "array" then .parameters |= map(int_param) else . end)
+    | with_entries(
+        if (.key | IN("get", "put", "post", "delete", "patch", "head", "options"))
+           and ((.value.parameters? | type) == "array")
+        then .value.parameters |= map(int_param) else . end))
+| (if (.components.parameters? | type) == "object" then .components.parameters |= map_values(int_param) else . end)

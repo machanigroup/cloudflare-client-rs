@@ -12273,8 +12273,8 @@ impl Client {
         account_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
         direction: Option<types::CustomCsrsForAnAccountListCustomCsrsDirection>,
         order: Option<types::CustomCsrsForAnAccountListCustomCsrsOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCustomCsrResponseCollection2>,
         Error<types::TlsCertificatesAndHostnamesApiResponseCommonFailure>,
@@ -12735,8 +12735,8 @@ impl Client {
     ///Sends a `GET` request to `/certificates`
     pub async fn origin_ca_list_certificates<'a>(
         &'a self,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCertificateResponseCollection2>,
@@ -12936,8 +12936,8 @@ impl Client {
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
         limit: Option<i64>,
         offset: Option<i64>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCustomTrustStoreResponseCollection>,
         Error<types::TlsCertificatesAndHostnamesApiResponseCommonFailure>,
@@ -13337,8 +13337,8 @@ impl Client {
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
         limit: Option<i64>,
         offset: Option<i64>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         status: Option<types::ClientCertificateForAZoneListClientCertificatesStatus>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesClientCertificateResponseCollection>,
@@ -13692,8 +13692,8 @@ impl Client {
         &'a self,
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
         match_: Option<types::CustomSslForAZoneListSslConfigurationsMatch>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         status: Option<types::CustomSslForAZoneListSslConfigurationsStatus>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCertificateResponseCollection>,
@@ -13993,8 +13993,8 @@ impl Client {
     pub async fn custom_csrs_for_a_zone_list_custom_csrs<'a>(
         &'a self,
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCustomCsrResponseCollection>,
         Error<types::TlsCertificatesAndHostnamesApiResponseCommonFailure>,
@@ -14207,8 +14207,8 @@ impl Client {
         hostname_status: Option<types::CustomHostnameForAZoneListCustomHostnamesHostnameStatus>,
         id: Option<&'a types::CustomHostnameForAZoneListCustomHostnamesId>,
         order: Option<types::CustomHostnameForAZoneListCustomHostnamesOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         ssl: Option<&'a types::CustomHostnameForAZoneListCustomHostnamesSsl>,
         ssl_status: Option<types::CustomHostnameForAZoneListCustomHostnamesSslStatus>,
         wildcard: Option<bool>,
@@ -15425,8 +15425,8 @@ impl Client {
     pub async fn per_hostname_authenticated_origin_pull_list_hostname_associations<'a>(
         &'a self,
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
         status: Option<types::PerHostnameAuthenticatedOriginPullListHostnameAssociationsStatus>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesHostnameAssocResponseCollection>,
@@ -16035,8 +16035,8 @@ impl Client {
         &'a self,
         zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
         deploy: Option<types::CertificatePacksListCertificatePacksDeploy>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         status: Option<types::CertificatePacksListCertificatePacksStatus>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCertificatePackResponseCollection>,
@@ -16595,8 +16595,8 @@ impl Client {
         account_or_zone_id: &'a types::TlsCertificatesAndHostnamesIdentifier,
         direction: Option<types::GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsDirection>,
         order: Option<types::GeneratedGetAccountOrZoneAccountOrZoneIdCustomCsrsOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::TlsCertificatesAndHostnamesCustomCsrResponseCollection2>,
         Error<types::TlsCertificatesAndHostnamesApiResponseCommonFailure>,

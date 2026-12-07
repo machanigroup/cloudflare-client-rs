@@ -13974,8 +13974,8 @@ impl Client {
     pub async fn dns_firewall_list_dns_firewall_clusters<'a>(
         &'a self,
         account_id: &'a types::DnsFirewallIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::DnsFirewallDnsFirewallResponseCollection>,
         Error<types::DnsFirewallApiResponseCommonFailure>,

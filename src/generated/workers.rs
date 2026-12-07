@@ -31680,7 +31680,7 @@ impl Client {
         account_id: &'a types::WorkersIdentifier,
         id: &'a types::WorkersSchemasId,
         cursor: Option<&'a str>,
-        limit: Option<f64>,
+        limit: Option<i64>,
     ) -> Result<
         ResponseValue<types::DurableObjectsNamespaceListObjectsResponse>,
         Error<types::WorkersApiResponseCommonFailure>,
@@ -31986,8 +31986,8 @@ impl Client {
         account_id: &'a types::WorkersObservabilityIdentifier,
         order: Option<types::DestinationListOrder>,
         order_by: Option<types::DestinationListOrderBy>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<ResponseValue<types::DestinationListResponse>, Error<()>> {
         let url = format!(
             "{}/accounts/{}/workers/observability/destinations",
@@ -33166,8 +33166,8 @@ impl Client {
         account_id: &'a types::WorkersObservabilityIdentifier,
         order: Option<types::QueriesListOrder>,
         order_by: Option<types::QueriesListOrderBy>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<ResponseValue<types::QueriesListResponse>, Error<()>> {
         let url = format!(
             "{}/accounts/{}/workers/observability/queries",

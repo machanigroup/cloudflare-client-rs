@@ -15017,7 +15017,7 @@ impl Client {
         app_id: &'a types::RealtimekitAppId,
         meeting_id: &'a ::uuid::Uuid,
         page_no: Option<f64>,
-        per_page: Option<f64>,
+        per_page: Option<u64>,
     ) -> Result<
         ResponseValue<types::GetMeetingParticipantsResponse>,
         Error<types::RealtimekitGenericErrorResponse>,
@@ -15530,7 +15530,7 @@ impl Client {
         account_id: &'a types::RealtimekitAccountIdentifier,
         app_id: &'a types::RealtimekitAppId,
         page_no: Option<f64>,
-        per_page: Option<f64>,
+        per_page: Option<u64>,
         search: Option<&'a str>,
     ) -> Result<
         ResponseValue<types::GetPresetsResponse>,
@@ -15995,7 +15995,7 @@ impl Client {
         end_time: Option<&'a ::chrono::DateTime<::chrono::offset::Utc>>,
         page_no: Option<f64>,
         participants: Option<&'a str>,
-        per_page: Option<f64>,
+        per_page: Option<u64>,
         search: Option<&'a str>,
         sort_by: Option<types::GetSessionsSortBy>,
         sort_order: Option<types::GetSessionsSortOrder>,
@@ -16253,7 +16253,7 @@ impl Client {
         app_id: &'a types::RealtimekitAppId,
         session_id: &'a ::uuid::Uuid,
         page_no: Option<f64>,
-        per_page: Option<f64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<
         ResponseValue<types::GetV2LivestreamsessionSessionMeetingIdActiveLivestreamResponse>,
         Error<types::RealtimekitGenericErrorResponse>,

@@ -1,0 +1,156 @@
+{
+  "operations": 231,
+  "generated": 206,
+  "dropped": [
+    {
+      "id": "access-applications-list-access-applications",
+      "method": "GET",
+      "path": "/accounts/{account_id}/access/apps",
+      "reason": "the schema makes a type with no values (a contradictory allOf): AccessTargetCriteriaBaseVariant1Variant1, AccessTargetCriteriaBaseVariant1Variant2, AccessTargetCriteriaInfraAppVariant1Variant1, AccessTargetCriteriaInfraAppVariant1Variant2, AccessTargetCriteriaSelfHostedAppVariant1Variant1, AccessTar"
+    },
+    {
+      "id": "access-applications-add-an-application",
+      "method": "POST",
+      "path": "/accounts/{account_id}/access/apps",
+      "reason": "the schema makes a type with no values (a contradictory allOf): AccessTargetCriteriaBaseVariant1Variant1, AccessTargetCriteriaBaseVariant1Variant2, AccessTargetCriteriaInfraAppVariant1Variant1, AccessTargetCriteriaInfraAppVariant1Variant2, AccessTargetCriteriaSelfHostedAppVariant1Variant1, AccessTar"
+    },
+    {
+      "id": "access-applications-delete-an-access-application",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "access-applications-get-an-access-application",
+      "method": "GET",
+      "path": "/accounts/{account_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "access-applications-update-an-access-application",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "access-applications-revoke-service-tokens",
+      "method": "POST",
+      "path": "/accounts/{account_id}/access/apps/{app_id}/revoke_tokens",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "access-applications-patch-update-access-application-settings",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/access/apps/{app_id}/settings",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "access-applications-put-update-access-application-settings",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/access/apps/{app_id}/settings",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "access-applications-test-access-policies",
+      "method": "GET",
+      "path": "/accounts/{account_id}/access/apps/{app_id}/user_policy_checks",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-delete-an-access-application",
+      "method": "DELETE",
+      "path": "/zones/{zone_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-get-an-access-application",
+      "method": "GET",
+      "path": "/zones/{zone_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-update-a-bookmark-application",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-revoke-service-tokens",
+      "method": "POST",
+      "path": "/zones/{zone_id}/access/apps/{app_id}/revoke_tokens",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-patch-update-access-application-settings",
+      "method": "PATCH",
+      "path": "/zones/{zone_id}/access/apps/{app_id}/settings",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-put-update-access-application-settings",
+      "method": "PUT",
+      "path": "/zones/{zone_id}/access/apps/{app_id}/settings",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "zone-level-access-applications-test-access-policies",
+      "method": "GET",
+      "path": "/zones/{zone_id}/access/apps/{app_id}/user_policy_checks",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:get:/account_or_zone/account_or_zone_id/access/apps",
+      "method": "GET",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps",
+      "reason": "the schema makes a type with no values (a contradictory allOf): AccessTargetCriteriaBaseVariant1Variant1, AccessTargetCriteriaBaseVariant1Variant2, AccessTargetCriteriaInfraAppVariant1Variant1, AccessTargetCriteriaInfraAppVariant1Variant2, AccessTargetCriteriaSelfHostedAppVariant1Variant1, AccessTar"
+    },
+    {
+      "id": "generated:post:/account_or_zone/account_or_zone_id/access/apps",
+      "method": "POST",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps",
+      "reason": "the schema makes a type with no values (a contradictory allOf): AccessTargetCriteriaBaseVariant1Variant1, AccessTargetCriteriaBaseVariant1Variant2, AccessTargetCriteriaInfraAppVariant1Variant1, AccessTargetCriteriaInfraAppVariant1Variant2, AccessTargetCriteriaSelfHostedAppVariant1Variant1, AccessTar"
+    },
+    {
+      "id": "generated:delete:/account_or_zone/account_or_zone_id/access/apps/app_id",
+      "method": "DELETE",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:get:/account_or_zone/account_or_zone_id/access/apps/app_id",
+      "method": "GET",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:put:/account_or_zone/account_or_zone_id/access/apps/app_id",
+      "method": "PUT",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:post:/account_or_zone/account_or_zone_id/access/apps/app_id/revoke_tokens",
+      "method": "POST",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}/revoke_tokens",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:patch:/account_or_zone/account_or_zone_id/access/apps/app_id/settings",
+      "method": "PATCH",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}/settings",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:put:/account_or_zone/account_or_zone_id/access/apps/app_id/settings",
+      "method": "PUT",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}/settings",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    },
+    {
+      "id": "generated:get:/account_or_zone/account_or_zone_id/access/apps/app_id/user_policy_checks",
+      "method": "GET",
+      "path": "/{account_or_zone}/{account_or_zone_id}/access/apps/{app_id}/user_policy_checks",
+      "reason": "type error `AccessAppId` flattens the property `subtype_0`, whose type does not serialize as an object; serde can flatten only a struct, an enum, or a map"
+    }
+  ]
+}

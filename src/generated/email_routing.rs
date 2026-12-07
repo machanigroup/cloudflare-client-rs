@@ -7428,8 +7428,8 @@ impl Client {
         &'a self,
         account_id: &'a types::EmailIdentifier,
         direction: Option<types::EmailRoutingDestinationAddressesListDestinationAddressesDirection>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         verified: Option<bool>,
     ) -> Result<ResponseValue<types::EmailDestinationAddressesResponseCollection>, Error<()>> {
         let url = format!(
@@ -7656,8 +7656,8 @@ impl Client {
         &'a self,
         account_id: &'a types::EmailIdentifier,
         enabled: Option<bool>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<ResponseValue<types::EmailAccountRulesResponseCollection>, Error<()>> {
         let url = format!(
             "{}/accounts/{}/email/routing/rules",
@@ -8878,8 +8878,8 @@ impl Client {
         &'a self,
         zone_id: &'a types::EmailIdentifier,
         enabled: Option<bool>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<ResponseValue<types::EmailRulesResponseCollection>, Error<()>> {
         let url = format!(
             "{}/zones/{}/email/routing/rules",
@@ -9697,8 +9697,8 @@ impl Client {
         account_or_zone: types::GeneratedGetAccountOrZoneAccountOrZoneIdEmailRoutingRulesAccountOrZone,
         account_or_zone_id: &'a types::EmailIdentifier,
         enabled: Option<bool>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<ResponseValue<types::EmailAccountRulesResponseCollection>, Error<()>> {
         let url = format!(
             "{}/{}/{}/email/routing/rules",

@@ -3332,8 +3332,8 @@ impl Client {
         match_: Option<types::ZonesGetMatch>,
         name: Option<&'a types::ZonesGetName>,
         order: Option<types::ZonesGetOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         status: Option<types::ZonesGetStatus>,
         type_: Option<&'a ::std::vec::Vec<types::ZonesGetTypeItem>>,
     ) -> Result<ResponseValue<types::ZonesGetResponse>, Error<types::ZonesApiResponseCommonFailure>>

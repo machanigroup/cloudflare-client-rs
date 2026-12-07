@@ -6981,7 +6981,7 @@ impl Client {
         direction: Option<types::R2ListBucketsDirection>,
         name_contains: Option<&'a str>,
         order: Option<types::R2ListBucketsOrder>,
-        per_page: Option<f64>,
+        per_page: Option<::std::num::NonZeroU64>,
         start_after: Option<&'a str>,
         cf_r2_jurisdiction: Option<types::R2ListBucketsCfR2Jurisdiction>,
     ) -> Result<ResponseValue<types::R2ListBucketsResponse>, Error<types::R2V4ResponseFailure>>

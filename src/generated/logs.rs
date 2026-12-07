@@ -13905,7 +13905,7 @@ impl Client {
         direction: Option<types::AuditLogsV2GetAccountAuditLogsDirection>,
         id: Option<&'a ::std::vec::Vec<::std::string::String>>,
         id_not: Option<&'a ::std::vec::Vec<::std::string::String>>,
-        limit: Option<f64>,
+        limit: Option<::std::num::NonZeroU64>,
         product_category: Option<&'a ::std::vec::Vec<::std::string::String>>,
         raw_cf_ray_id: Option<&'a ::std::vec::Vec<::std::string::String>>,
         raw_cf_ray_id_not: Option<&'a ::std::vec::Vec<::std::string::String>>,
@@ -14111,7 +14111,7 @@ impl Client {
         before: &'a ::chrono::naive::NaiveDate,
         cursor: Option<&'a str>,
         direction: Option<types::AuditLogsV2GetAccountAuditLogHistoryDirection>,
-        limit: Option<f64>,
+        limit: Option<::std::num::NonZeroU64>,
         since: &'a ::chrono::naive::NaiveDate,
     ) -> Result<ResponseValue<types::AaaAuditLogsV2HistoryResponseCollection>, Error<()>> {
         let url = format!(

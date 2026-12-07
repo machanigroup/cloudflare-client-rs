@@ -13477,8 +13477,8 @@ impl Client {
         action: Option<&'a types::UserBillingHistoryDeprecatedBillingHistoryDetailsAction>,
         occurred_at: Option<&'a types::BillSubsOccurredAt>,
         order: Option<types::UserBillingHistoryDeprecatedBillingHistoryDetailsOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         type_: Option<&'a types::UserBillingHistoryDeprecatedBillingHistoryDetailsType>,
     ) -> Result<
         ResponseValue<types::BillSubsBillingHistoryCollection>,

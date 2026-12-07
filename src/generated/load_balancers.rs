@@ -8534,8 +8534,8 @@ impl Client {
     pub async fn account_load_balancer_search_search_resources<'a>(
         &'a self,
         account_id: &'a types::LoadBalancingComponentsSchemasIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<::std::num::NonZeroU64>,
         query: Option<&'a str>,
         references: Option<&'a str>,
     ) -> Result<
@@ -9831,8 +9831,8 @@ impl Client {
     pub async fn health_checks_list_health_checks<'a>(
         &'a self,
         zone_id: &'a types::HealthchecksIdentifier,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
     ) -> Result<
         ResponseValue<types::HealthchecksResponseCollection>,
         Error<types::HealthchecksApiResponseCommonFailure>,

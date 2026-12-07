@@ -5,8 +5,7 @@
 # whose pattern matches its path; in patterns every path parameter is written
 # as {}. An area with generate = true is generated into src/generated/.
 # Areas listed in the README as default are the crate's default features.
-# generate = false: not generated yet (the largest areas come in a later
-# release).
+# generate = false: not generated.
 
 [[area]]
 name = "tokens"
@@ -157,7 +156,7 @@ paths = [
 
 [[area]]
 name = "access"
-generate = false
+generate = true
 paths = [
   '^/accounts/{}/(access)(/|$)',
   '^/zones/{}/(access)(/|$)',
@@ -166,7 +165,7 @@ paths = [
 
 [[area]]
 name = "gateway"
-generate = false
+generate = true
 paths = [
   '^/accounts/{}/(gateway|dlp|data-security|zt_risk_scoring|browser-extension)(/|$)',
 ]
@@ -188,6 +187,9 @@ paths = [
 
 [[area]]
 name = "cloudforce_one"
+# Not generated: the generator ran for over 20 minutes on this area without
+# finishing (one of its schemas is pathological for typify). Revisit with a
+# narrower cut or a newer progenitor.
 generate = false
 paths = [
   '^/accounts/{}/(cloudforce-one)(/|$)',
@@ -206,7 +208,7 @@ paths = [
 
 [[area]]
 name = "magic"
-generate = false
+generate = true
 paths = [
   '^/accounts/{}/(magic|cni|mnm|pcaps|networkquality|infrastructure)(/|$)',
 ]
@@ -337,7 +339,7 @@ paths = [
 
 [[area]]
 name = "radar"
-generate = false
+generate = true
 paths = [
   '^/radar(/|$)',
 ]

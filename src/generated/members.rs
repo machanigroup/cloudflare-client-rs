@@ -1529,8 +1529,8 @@ impl Client {
         account_id: &'a types::IamAccountIdentifier,
         direction: Option<types::AccountMembersListMembersDirection>,
         order: Option<types::AccountMembersListMembersOrder>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<::std::num::NonZeroU64>,
+        per_page: Option<i64>,
         status: Option<types::AccountMembersListMembersStatus>,
     ) -> Result<
         ResponseValue<types::IamCollectionMemberResponseWithPolicies>,

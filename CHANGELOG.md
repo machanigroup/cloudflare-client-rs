@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The large areas radar, magic, gateway and access are generated: 3,363 of 3,976 operations in all. cloudforce_one is not generated, because the generator ran for over 20 minutes on it without finishing.
+- Spec fix: pagination query parameters (`page`, `per_page`, `limit`, `offset` and the like) are integers, so the client sends `page=1`, not `page=1.0`. Every area is regenerated with it.
 - `graphql-analytics` feature: `cloudflare_client::graphql` with typed queries for daily Worker invocations per script, and for R2 operations and storage. It also has free-tier helpers: Workers Free daily requests and R2 Class A/B and storage. Tested with wiremock against recorded fixtures.
 - chrono's `clock` feature is on, so callers can use `Utc::now()`.
 

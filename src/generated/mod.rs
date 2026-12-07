@@ -91,6 +91,14 @@ pub mod api_shield;
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod load_balancers;
 
+#[cfg(feature = "access")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod access;
+
+#[cfg(feature = "gateway")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod gateway;
+
 #[cfg(feature = "devices")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod devices;
@@ -102,6 +110,10 @@ pub mod tunnels;
 #[cfg(feature = "intel")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod intel;
+
+#[cfg(feature = "magic")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod magic;
 
 #[cfg(feature = "addressing")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
@@ -162,6 +174,10 @@ pub mod analytics;
 #[cfg(feature = "billing")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod billing;
+
+#[cfg(feature = "radar")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod radar;
 
 #[cfg(feature = "spectrum")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]

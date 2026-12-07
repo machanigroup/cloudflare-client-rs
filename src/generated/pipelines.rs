@@ -11235,7 +11235,7 @@ impl Client {
         &'a self,
         account_id: &'a types::CloudflarePipelinesWorkersPipelinesAccountId,
         page: Option<&'a str>,
-        per_page: Option<f64>,
+        per_page: Option<::std::num::NonZeroU64>,
         search: Option<&'a str>,
     ) -> Result<
         ResponseValue<types::GetV4AccountsByAccountIdPipelinesDeprecatedResponse>,
@@ -11343,8 +11343,8 @@ impl Client {
         &'a self,
         account_id: &'a types::CloudflarePipelinesWorkersPipelinesAccountId,
         name: Option<&'a types::GetV4AccountsByAccountIdPipelinesV1PipelinesName>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
     ) -> Result<ResponseValue<types::GetV4AccountsByAccountIdPipelinesV1PipelinesResponse>, Error<()>>
     {
         let url = format!(
@@ -11595,8 +11595,8 @@ impl Client {
         direction: Option<types::GetV4AccountsByAccountIdPipelinesV1SinksDirection>,
         name: Option<&'a types::GetV4AccountsByAccountIdPipelinesV1SinksName>,
         order_by: Option<types::GetV4AccountsByAccountIdPipelinesV1SinksOrderBy>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
         pipeline_id: Option<&'a str>,
     ) -> Result<ResponseValue<types::GetV4AccountsByAccountIdPipelinesV1SinksResponse>, Error<()>>
     {
@@ -11847,8 +11847,8 @@ impl Client {
         direction: Option<types::GetV4AccountsByAccountIdPipelinesV1StreamsDirection>,
         name: Option<&'a types::GetV4AccountsByAccountIdPipelinesV1StreamsName>,
         order_by: Option<types::GetV4AccountsByAccountIdPipelinesV1StreamsOrderBy>,
-        page: Option<f64>,
-        per_page: Option<f64>,
+        page: Option<i64>,
+        per_page: Option<::std::num::NonZeroU64>,
         pipeline_id: Option<&'a types::CloudflarePipelinesWorkersPipelinesPipelineId>,
     ) -> Result<ResponseValue<types::GetV4AccountsByAccountIdPipelinesV1StreamsResponse>, Error<()>>
     {
