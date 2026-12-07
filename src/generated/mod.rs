@@ -94,3 +94,7 @@ pub mod load_balancers;
 #[cfg(feature = "tunnels")]
 #[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
 pub mod tunnels;
+
+#[cfg(feature = "ai-gateway")]
+#[allow(warnings, clippy::all, clippy::pedantic, rustdoc::all)]
+pub mod ai_gateway;

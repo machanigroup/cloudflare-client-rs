@@ -40,6 +40,7 @@ waf = []
 api-shield = []
 load-balancers = []
 tunnels = []
+ai-gateway = []
 # END area features
 
 [dependencies]
