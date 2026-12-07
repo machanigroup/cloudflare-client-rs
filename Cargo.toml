@@ -16,17 +16,19 @@ name = "cloudflare_client"
 
 [features]
 default = ["accounts", "zones", "dns", "workers", "r2", "kv", "hyperdrive", "rulesets", "pages"]
-accounts = []
-members = []
+# BEGIN area features (cargo xtask generate)
 tokens = []
-zones = []
+members = []
+accounts = []
 dns = []
+zones = []
 workers = []
 r2 = []
 kv = []
 hyperdrive = []
 rulesets = []
 pages = []
+# END area features
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

@@ -1,0 +1,126 @@
+{
+  "operations": 148,
+  "generated": 128,
+  "dropped": [
+    {
+      "id": "worker-assets-upload",
+      "method": "POST",
+      "path": "/accounts/{account_id}/workers/assets/upload",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "namespace-worker-script-upload-worker-module",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}",
+      "reason": "generator panicked: not yet implemented: more media types than expected for namespace-worker-script-upload-worker-module: 3"
+    },
+    {
+      "id": "namespace-worker-get-script-content",
+      "method": "GET",
+      "path": "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "namespace-worker-put-script-content",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/content",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "namespace-worker-patch-script-settings",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/settings",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "worker-script-download-worker",
+      "method": "GET",
+      "path": "/accounts/{account_id}/workers/scripts/{script_name}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "worker-script-upload-worker-module",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/workers/scripts/{script_name}",
+      "reason": "generator panicked: not yet implemented: more media types than expected for worker-script-upload-worker-module: 3"
+    },
+    {
+      "id": "worker-script-put-content",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/workers/scripts/{script_name}/content",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "worker-script-get-content",
+      "method": "GET",
+      "path": "/accounts/{account_id}/workers/scripts/{script_name}/content/v2",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "worker-script-patch-settings",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/workers/scripts/{script_name}/settings",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "worker-versions-upload-version",
+      "method": "POST",
+      "path": "/accounts/{account_id}/workers/scripts/{script_name}/versions",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "worker-environment-get-script-content",
+      "method": "GET",
+      "path": "/accounts/{account_id}/workers/services/{service_name}/environments/{environment_name}/content",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "worker-environment-put-script-content",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/workers/services/{service_name}/environments/{environment_name}/content",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: multipart/form-data"
+    },
+    {
+      "id": "createWorker",
+      "method": "POST",
+      "path": "/accounts/{account_id}/workers/workers",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "deleteWorker",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/workers/workers/{worker_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "getWorker",
+      "method": "GET",
+      "path": "/accounts/{account_id}/workers/workers/{worker_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "editWorker",
+      "method": "PATCH",
+      "path": "/accounts/{account_id}/workers/workers/{worker_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "updateWorker",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/workers/workers/{worker_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "profileWorkerPreviewDeployment",
+      "method": "POST",
+      "path": "/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}/profile",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "profileWorkerVersion",
+      "method": "POST",
+      "path": "/accounts/{account_id}/workers/workers/{worker_id}/versions/{version_id}/profile",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}

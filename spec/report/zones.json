@@ -1,0 +1,12 @@
+{
+  "operations": 18,
+  "generated": 17,
+  "dropped": [
+    {
+      "id": "entitlements-get-zone-entitlements",
+      "method": "GET",
+      "path": "/zones/{zone_id}/entitlements",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}
