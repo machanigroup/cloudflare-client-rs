@@ -161,6 +161,28 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | `sql-api-query-post` | POST `/analytics/sql` | generator panicked: assertion failed: response_types.len() <= 1 |
 | `sql-api-introspection` | GET `/analytics/sql/introspection` | generator panicked: assertion failed: response_types.len() <= 1 |
 
+## billing
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `spend-policies-activity` | GET `/accounts/{account_id}/billing/spend-policies/activity` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `entitlements-get-account-entitlements` | GET `/accounts/{account_id}/entitlements` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUBuyerUsageStats` | GET `/accounts/{account_id}/pay-per-use/buyer/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherBalance` | GET `/accounts/{account_id}/pay-per-use/publisher/balance` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherConfiguration` | GET `/accounts/{account_id}/pay-per-use/publisher/configuration` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherSuggestedPricing` | GET `/accounts/{account_id}/pay-per-use/publisher/suggested-pricing` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.putPPUPublisherSuggestedPricing` | PUT `/accounts/{account_id}/pay-per-use/publisher/suggested-pricing` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUPublisherUsageStats` | GET `/accounts/{account_id}/pay-per-use/publisher/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.listPPUPublisherCatalog` | GET `/accounts/{account_id}/pay-per-use/publishers` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-use.submitUsageReport` | POST `/accounts/{account_id}/pay-per-use/usage-reports` | unexpected or unhandled format in the OpenAPI document unexpected content type: application/jsonl |
+| `pay-per-crawl.getPPUUsageStats` | GET `/accounts/{account_id}/pay-per-use/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `account-billing-delete-payment-method` | DELETE `/accounts/{account_id}/payment-methods/{payment_method_id}` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `account-billing-set-default-payment-method` | POST `/accounts/{account_id}/payment-methods/{payment_method_id}/set-as-default` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `account-subscriptions-cancel-delayed-downgrade` | POST `/accounts/{account_id}/subscriptions/cancel-downgrade` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `pay-per-crawl.getPPUZoneUsageStats` | GET `/zones/{zone_id}/pay-per-use/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `generated:get:/account_or_zone/account_or_zone_id/entitlements` | GET `/{account_or_zone}/{account_or_zone_id}/entitlements` | generator panicked: assertion failed: response_types.len() <= 1 |
+| `generated:get:/account_or_zone/account_or_zone_id/pay-per-use/usage-stats` | GET `/{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats` | generator panicked: assertion failed: response_types.len() <= 1 |
+
 ## rules
 
 | Operation | Method and path | Reason |

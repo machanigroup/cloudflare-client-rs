@@ -1,0 +1,108 @@
+{
+  "operations": 123,
+  "generated": 106,
+  "dropped": [
+    {
+      "id": "spend-policies-activity",
+      "method": "GET",
+      "path": "/accounts/{account_id}/billing/spend-policies/activity",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "entitlements-get-account-entitlements",
+      "method": "GET",
+      "path": "/accounts/{account_id}/entitlements",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.getPPUBuyerUsageStats",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/buyer/usage-stats",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.getPPUPublisherBalance",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/publisher/balance",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.getPPUPublisherConfiguration",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/publisher/configuration",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.getPPUPublisherSuggestedPricing",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/publisher/suggested-pricing",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.putPPUPublisherSuggestedPricing",
+      "method": "PUT",
+      "path": "/accounts/{account_id}/pay-per-use/publisher/suggested-pricing",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.getPPUPublisherUsageStats",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/publisher/usage-stats",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.listPPUPublisherCatalog",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/publishers",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-use.submitUsageReport",
+      "method": "POST",
+      "path": "/accounts/{account_id}/pay-per-use/usage-reports",
+      "reason": "unexpected or unhandled format in the OpenAPI document unexpected content type: application/jsonl"
+    },
+    {
+      "id": "pay-per-crawl.getPPUUsageStats",
+      "method": "GET",
+      "path": "/accounts/{account_id}/pay-per-use/usage-stats",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "account-billing-delete-payment-method",
+      "method": "DELETE",
+      "path": "/accounts/{account_id}/payment-methods/{payment_method_id}",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "account-billing-set-default-payment-method",
+      "method": "POST",
+      "path": "/accounts/{account_id}/payment-methods/{payment_method_id}/set-as-default",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "account-subscriptions-cancel-delayed-downgrade",
+      "method": "POST",
+      "path": "/accounts/{account_id}/subscriptions/cancel-downgrade",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "pay-per-crawl.getPPUZoneUsageStats",
+      "method": "GET",
+      "path": "/zones/{zone_id}/pay-per-use/usage-stats",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "generated:get:/account_or_zone/account_or_zone_id/entitlements",
+      "method": "GET",
+      "path": "/{account_or_zone}/{account_or_zone_id}/entitlements",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    },
+    {
+      "id": "generated:get:/account_or_zone/account_or_zone_id/pay-per-use/usage-stats",
+      "method": "GET",
+      "path": "/{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats",
+      "reason": "generator panicked: assertion failed: response_types.len() <= 1"
+    }
+  ]
+}
