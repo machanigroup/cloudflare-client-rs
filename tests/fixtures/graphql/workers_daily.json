@@ -1,0 +1,57 @@
+{
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "workersInvocationsAdaptive": [
+            {
+              "sum": {
+                "requests": 61234,
+                "errors": 12,
+                "subrequests": 30411
+              },
+              "dimensions": {
+                "date": "2026-03-14",
+                "scriptName": "example-site"
+              }
+            },
+            {
+              "sum": {
+                "requests": 20511,
+                "errors": 0,
+                "subrequests": 0
+              },
+              "dimensions": {
+                "date": "2026-03-14",
+                "scriptName": "example-api"
+              }
+            },
+            {
+              "sum": {
+                "requests": 88020,
+                "errors": 41,
+                "subrequests": 42800
+              },
+              "dimensions": {
+                "date": "2026-03-15",
+                "scriptName": "example-site"
+              }
+            },
+            {
+              "sum": {
+                "requests": 19987,
+                "errors": 3,
+                "subrequests": 5
+              },
+              "dimensions": {
+                "date": "2026-03-15",
+                "scriptName": "example-api"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "errors": null
+}
