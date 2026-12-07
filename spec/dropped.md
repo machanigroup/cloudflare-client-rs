@@ -213,6 +213,15 @@ Operations in the generated areas that progenitor cannot take, with the reason. 
 | --- | --- | --- |
 | `getReady` | GET `/ready` | generator panicked: assertion failed: response_types.len() <= 1 |
 
+## logs
+
+| Operation | Method and path | Reason |
+| --- | --- | --- |
+| `accounts-logs-explorer-query-post` | POST `/accounts/{account_id}/logs/explorer/query/sql` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some("SQL query to execute."), discrimi |
+| `logpull-retrieve-logs` | GET `/accounts/{account_id}/logs/retrieve` | generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: Some(         String("{\"ClientIP\":\"1.1.1.1\",\"ClientRequestHost\":\"example.com\",\"ClientRequestMethod\":\"GET\",\"ClientRequestURI\":\"/\",\"EdgeEndTimestamp\":\"2022-05-11T09:59 |
+| `zones-logs-explorer-query-post` | POST `/zones/{zone_id}/logs/explorer/query/sql` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some("SQL query to execute."), discrimi |
+| `generated:post:/account_or_zone/account_or_zone_id/logs/explorer/query/sql` | POST `/{account_or_zone}/{account_or_zone_id}/logs/explorer/query/sql` | unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some("SQL query to execute."), discrimi |
+
 ## analytics
 
 | Operation | Method and path | Reason |

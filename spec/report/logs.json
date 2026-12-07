@@ -1,0 +1,30 @@
+{
+  "operations": 94,
+  "generated": 90,
+  "dropped": [
+    {
+      "id": "accounts-logs-explorer-query-post",
+      "method": "POST",
+      "path": "/accounts/{account_id}/logs/explorer/query/sql",
+      "reason": "unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some(\"SQL query to execute.\"), discrimi"
+    },
+    {
+      "id": "logpull-retrieve-logs",
+      "method": "GET",
+      "path": "/accounts/{account_id}/logs/retrieve",
+      "reason": "generator panicked: not yet implemented: media type encoding, no schema: MediaType {     schema: None,     example: Some(         String(\"{\\\"ClientIP\\\":\\\"1.1.1.1\\\",\\\"ClientRequestHost\\\":\\\"example.com\\\",\\\"ClientRequestMethod\\\":\\\"GET\\\",\\\"ClientRequestURI\\\":\\\"/\\\",\\\"EdgeEndTimestamp\\\":\\\"2022-05-11T09:59"
+    },
+    {
+      "id": "zones-logs-explorer-query-post",
+      "method": "POST",
+      "path": "/zones/{zone_id}/logs/explorer/query/sql",
+      "reason": "unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some(\"SQL query to execute.\"), discrimi"
+    },
+    {
+      "id": "generated:post:/account_or_zone/account_or_zone_id/logs/explorer/query/sql",
+      "method": "POST",
+      "path": "/{account_or_zone}/{account_or_zone_id}/logs/explorer/query/sql",
+      "reason": "unexpected or unhandled format in the OpenAPI document invalid schema for text/plain: Item(Schema { schema_data: SchemaData { nullable: false, read_only: false, write_only: false, deprecated: false, external_docs: None, example: None, title: None, description: Some(\"SQL query to execute.\"), discrimi"
+    }
+  ]
+}
